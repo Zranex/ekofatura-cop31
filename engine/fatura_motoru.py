@@ -506,35 +506,142 @@ def hesapla_tam_hane(
     esdeger_agac = int(round((yillik_ist_ton_co2 * 1000.0) / agac_kg))
 
     oneriler = []
+    aksiyonlu_oneriler = []
+
     if dg["kademe_ucurum_farki_tl"] > 0:
+        hedef_sm3 = max(10, int(dg["ay_siniri_sm3"]) - 2)
+        yeni_dg = hesapla_dogalgaz(hedef_sm3, ay=ay, tarifeler=t)
+        fark_tl = round(max(0.0, dg["tutar_tl"] - yeni_dg["tutar_tl"]), 0)
+        fark_co2 = round(max(0.0, dg["co2_kg"] - yeni_dg["co2_kg"]), 1)
         oneriler.append(
             f"KRİTİK DOĞALGAZ UÇURUMU: {dg['ay_siniri_sm3']:.0f} Sm³ sınırını aştınız! "
             f"Tüketimi sınır altına çekmek tek başına ~{dg['kademe_ucurum_farki_tl']:.0f} TL kademe farkını önler."
         )
+        aksiyonlu_oneriler.append({
+            "id": "dg_ucurum",
+            "seviye": "kritik",
+            "etiket": "Kritik",
+            "kaynak": f"İGDAŞ 2026 ({dg['ay_siniri_sm3']:.2f} Sm³ eşiği)",
+            "baslik": "Doğalgaz Kademe Uçurumu Aşıldı",
+            "aciklama": f"Tüketimi {hedef_sm3} Sm³ altına çekmek tüm faturayı tekrar 17,22 TL/Sm³ kademesine indirerek ayda {fark_tl:.0f} TL ve {fark_co2:.1f} kg CO₂e kurtarır.",
+            "etki_tl": fark_tl,
+            "etki_co2_kg": fark_co2,
+            "aksiyon_tipi": "set_values",
+            "aksiyon_etiket": f"{hedef_sm3} Sm³'e Çek (-{fark_tl:.0f} TL)",
+            "hedef": {"dogalgaz": hedef_sm3},
+        })
     elif dg["kademe_asim_riski"]:
+        hedef_sm3 = max(10, int(round(dogalgaz_sm3 * 0.935)))
+        yeni_dg = hesapla_dogalgaz(hedef_sm3, ay=ay, tarifeler=t)
+        fark_tl = round(max(0.0, dg["tutar_tl"] - yeni_dg["tutar_tl"]), 0)
+        fark_co2 = round(max(0.0, dg["co2_kg"] - yeni_dg["co2_kg"]), 1)
         oneriler.append(
             f"DOĞALGAZ SINIRA YAKIN: Üst kademeye sadece {dg['sinira_kalan_sm3']:.1f} Sm³ kaldı. "
             f"Aşılırsa tüm faturanız 17,22 TL yerine 26,33 TL/Sm³ üzerinden hesaplanır!"
         )
+        aksiyonlu_oneriler.append({
+            "id": "dg_yakin",
+            "seviye": "dikkat",
+            "etiket": "Dikkat",
+            "kaynak": "İGDAŞ 2026 · ERA5 Isıtma",
+            "baslik": "Doğalgaz Üst Kademeye Çok Yakın",
+            "aciklama": f"Sınıra yalnızca {dg['sinira_kalan_sm3']:.1f} Sm³ kaldı. Kombiyi 1°C düşürmek tüketimi {hedef_sm3} Sm³'e çekerek {fark_tl:.0f} TL ve {fark_co2:.1f} kg CO₂e kazandırır.",
+            "etki_tl": fark_tl,
+            "etki_co2_kg": fark_co2,
+            "aksiyon_tipi": "set_values",
+            "aksiyon_etiket": f"Kombi -1°C Uygula (-{fark_tl:.0f} TL)",
+            "hedef": {"dogalgaz": hedef_sm3},
+        })
 
-    if el["kademe_asim_riski"] and tarife_tipi == "tek_zamanli":
-        oneriler.append(
-            "ELEKTRİK KADEME UYARISI: 240 kWh üstü tüketim %50 zamlı (4,86 TL/kWh). "
-            "Cihaz & Yeşil Saat sekmesinden puant yüklerinizi optimize edin."
-        )
+    if el["kademe_asim_riski"]:
+        hedef_kwh = 235 if elektrik_kwh > 240 else max(40, int(round(elektrik_kwh * 0.9)))
+        yeni_el = hesapla_elektrik(hedef_kwh, tarife_tipi=tarife_tipi, tarifeler=t)
+        fark_tl = round(max(0.0, el["tutar_tl"] - yeni_el["tutar_tl"]), 0)
+        fark_co2 = round(max(0.0, el["co2_kg"] - yeni_el["co2_kg"]), 1)
+        if tarife_tipi == "tek_zamanli":
+            oneriler.append(
+                "ELEKTRİK KADEME UYARISI: 240 kWh üstü tüketim %50 zamlı (4,86 TL/kWh). "
+                "Cihaz & Yeşil Saat sekmesinden puant yüklerinizi optimize edin."
+            )
+        aksiyonlu_oneriler.append({
+            "id": "el_kademe",
+            "seviye": "kritik" if elektrik_kwh > 240 else "dikkat",
+            "etiket": "Dikkat",
+            "kaynak": "EPDK 2026 (240 kWh eşiği)",
+            "baslik": "Elektrik 2. Kademe Eşiği Uyarısı",
+            "aciklama": f"240 kWh üstü %50 zamlı (4,86 TL/kWh). Tüketimi {hedef_kwh} kWh seviyesine indirmek ayda {fark_tl:.0f} TL ve {fark_co2:.1f} kg CO₂e tasarruf sağlar.",
+            "etki_tl": fark_tl,
+            "etki_co2_kg": fark_co2,
+            "aksiyon_tipi": "set_values",
+            "aksiyon_etiket": f"{hedef_kwh} kWh'e İndir (-{fark_tl:.0f} TL)",
+            "hedef": {"elektrik": hedef_kwh},
+        })
 
     if su["kademe_asim_riski"]:
+        dus_kazanc_m3 = max(2, int(round(kisi * 0.5)))
+        hedef_su = max(3, min(14, int(round(su_m3 - dus_kazanc_m3))))
+        yeni_su = hesapla_su(hedef_su, tarifeler=t)
+        fark_tl = round(max(0.0, su["tutar_tl"] - yeni_su["tutar_tl"]), 0)
+        fark_co2 = round(max(0.0, su["co2_kg"] - yeni_su["co2_kg"]), 1)
         oneriler.append(
             "SU KADEME UYARISI: İSKİ 2. kademede su fiyatı %52 artıyor (64,26 → 97,91 TL/m³). "
             "Duş süresini 2 dk kısaltmak 4 kişilik ailede ayda ~2 m³ su tasarrufu sağlar."
         )
-
-    oneriler.append(
-        f"YEŞİL SAAT FIRSATI (EPİAŞ 52.584 SAAT): 20:00 puantı en pahalı dönemdir (7,00 TL/kWh; toptan +%55). "
-        f"Kaydırılabilir cihazları geceye (3,26 TL) almak ayda ~{el['puant_kaydirma_kazanc_tl']:.0f} TL kazandırır."
-    )
+        aksiyonlu_oneriler.append({
+            "id": "su_kademe",
+            "seviye": "kritik" if su_m3 > 15 else "dikkat",
+            "etiket": "Dikkat",
+            "kaynak": "İSKİ 2026 (15 m³ eşiği)",
+            "baslik": "Su (İSKİ) 2. Kademe Riski",
+            "aciklama": f"15 m³ üstünde birim fiyat %52 artar (97,91 TL/m³). Duşu 2 dk kısaltarak {hedef_su} m³'e inmek ayda {fark_tl:.0f} TL kazandırır.",
+            "etki_tl": fark_tl,
+            "etki_co2_kg": fark_co2,
+            "aksiyon_tipi": "set_values",
+            "aksiyon_etiket": f"Duş -2 dk → {hedef_su} m³ (-{fark_tl:.0f} TL)",
+            "hedef": {"su": hedef_su},
+        })
 
     butce_durum = "AŞILDI" if kalan_butce_tl < 0 else ("RİSKLİ" if butce_orani_pct >= 85.0 else "GÜVENLİ")
+
+    if butce_durum == "AŞILDI":
+        tb = hesapla_tersine_butce(butce, kisi_sayisi=kisi, ay=ay)
+        asim_tl = round(abs(kalan_butce_tl), 0)
+        aksiyonlu_oneriler.append({
+            "id": "butce_asimi",
+            "seviye": "kritik",
+            "etiket": "Bütçe Aşımı",
+            "kaynak": "Tersine Bütçe Çözücü",
+            "baslik": f"Aylık Bütçe {asim_tl:.0f} TL Aşılıyor",
+            "aciklama": f"{butce:.0f} TL sınırında kalmak için en fazla {tb['elektrik']['max_kwh']:.0f} kWh elektrik, {tb['dogalgaz']['max_sm3']:.0f} Sm³ doğalgaz ve {tb['su']['max_m3']:.0f} m³ su hedefleyin.",
+            "etki_tl": asim_tl,
+            "etki_co2_kg": round(max(0.0, toplam_co2_kg - tb["max_co2_kg"]), 1),
+            "aksiyon_tipi": "set_values",
+            "aksiyon_etiket": f"Bütçeye Sığdır ({butce:.0f} TL)",
+            "hedef": {
+                "elektrik": max(40, int(round(tb["elektrik"]["max_kwh"]))),
+                "dogalgaz": max(10, int(tb["dogalgaz"]["max_sm3"])),
+                "su": max(3, int(round(tb["su"]["max_m3"]))),
+            },
+        })
+
+    ys_tl = round(el["puant_kaydirma_kazanc_tl"], 0)
+    oneriler.append(
+        f"YEŞİL SAAT FIRSATI (EPİAŞ 52.584 SAAT): 20:00 puantı en pahalı dönemdir (7,00 TL/kWh; toptan +%55). "
+        f"Kaydırılabilir cihazları geceye (3,26 TL) almak ayda ~{ys_tl:.0f} TL kazandırır."
+    )
+    aksiyonlu_oneriler.append({
+        "id": "yesil_saat",
+        "seviye": "oneri",
+        "etiket": "Öneri",
+        "kaynak": "EPİAŞ 52.584 Saat · EPDK 3Z",
+        "baslik": "Yeşil Saat Fırsatı (Geceye Kaydır)",
+        "aciklama": f"20:00 puantı (7,00 TL/kWh; toptan +%55) yerine çamaşır, bulaşık, kurutma ve fırını gece 22–06 (3,26 TL) dilimine kaydırmak ayda ~{ys_tl:.0f} TL kazandırır.",
+        "etki_tl": ys_tl,
+        "etki_co2_kg": round(elektrik_kwh * 0.25 * 0.045, 1),
+        "aksiyon_tipi": "apply_yesil_saat",
+        "aksiyon_etiket": f"Gece Saatine Kaydır (-{ys_tl:.0f} TL/ay)",
+        "hedef": {},
+    })
 
     return {
         "elektrik": el,
@@ -573,4 +680,5 @@ def hesapla_tam_hane(
             "esdeger_agac": esdeger_agac,
         },
         "oneriler": oneriler,
+        "aksiyonlu_oneriler": aksiyonlu_oneriler,
     }

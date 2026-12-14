@@ -14,6 +14,9 @@ let katilimPct = 5;
 let sonSayac = null;
 let sonTersine = null;
 let sonCihaz = null;
+let sonAksiyonlar = [];
+let undoSnapshot = null;
+let toastTimer = null;
 
 const elIn = {
   butce: document.getElementById("in-butce"),
@@ -133,7 +136,8 @@ async function guncelleOzet() {
     katilim: katilimPct,
   });
   const d = await (await fetch(`/api/hesapla?${qs}`)).json();
-  const { elektrik: el, dogalgaz: dg, su, ozet, tasarruf_simulasyonu: ts, istanbul_etki: ist, oneriler } = d;
+  const { elektrik: el, dogalgaz: dg, su, ozet, tasarruf_simulasyonu: ts, istanbul_etki: ist, aksiyonlu_oneriler = [] } = d;
+  sonAksiyonlar = aksiyonlu_oneriler;
 
   document.getElementById("hero-tl").innerHTML = `${fmt(ozet.toplam_tl)}<span>TL</span>`;
   const st = document.getElementById("hero-status");
@@ -207,33 +211,19 @@ async function guncelleOzet() {
     su.m3 >= 13
   );
 
-  // Soft Kırmızı / Yeşil Ünlemli ve Dikey Ayrımlı Uyarı Kartları
-  const prettyTitle = (raw) => {
-    const map = {
-      "KRİTİK DOĞALGAZ UÇURUMU": "Kritik Doğalgaz Kademe Sınırı",
-      "DOĞALGAZ SINIRA YAKIN": "Doğalgaz Kademesine Çok Yakın",
-      "ELEKTRİK KADEME UYARISI": "Elektrik 2. Kademe Uyarısı",
-      "SU KADEME UYARISI": "Su (İSKİ) 2. Kademe Uyarısı",
-    };
-    if (map[raw]) return map[raw];
-    if (raw.startsWith("YEŞİL SAAT")) return "Yeşil Saat Fırsatı (EPİAŞ)";
-    return raw.charAt(0) + raw.slice(1).toLocaleLowerCase("tr-TR");
-  };
-
+  // Canlı Aksiyonlu Kademe Radarı ve Öneriler Kartları (Sol Soft Ünlem + Dikey Ayrım + 1 Tıkla Uygula)
   let seriousCount = 0;
+  let hasBulkFix = false;
   const grid = document.getElementById("alert-grid");
   grid.innerHTML = "";
-  oneriler.forEach((msg) => {
-    const isCritical = msg.startsWith("KRİTİK");
-    const serious = isCritical || msg.includes("UYARI") || msg.includes("YAKIN");
+  aksiyonlu_oneriler.forEach((item) => {
+    const serious = item.seviye === "kritik" || item.seviye === "dikkat";
     if (serious) seriousCount += 1;
-    const colonIdx = msg.indexOf(":");
-    const rawHead = colonIdx > 0 ? msg.slice(0, colonIdx).trim() : (serious ? "Kademe Uyarısı" : "Tasarruf Önerisi");
-    const body = colonIdx > 0 ? msg.slice(colonIdx + 1).trim() : msg;
-    const tagTxt = isCritical ? "Kritik" : serious ? "Dikkat" : "Öneri";
+    if (item.aksiyon_tipi === "set_values") hasBulkFix = true;
 
     const div = document.createElement("div");
     div.className = `alert-item ${serious ? "danger" : "safe"}`;
+    const co2Pill = item.etki_co2_kg > 0 ? `<span class="alert-co2-pill">-${fmt(item.etki_co2_kg, 1)} kg CO₂e</span>` : "";
     div.innerHTML = `
       <div class="alert-left">
         <span class="excl-ic ${serious ? "red" : "green"}">${EXCL_SVG}</span>
@@ -241,17 +231,25 @@ async function guncelleOzet() {
       <div class="alert-sep" aria-hidden="true"></div>
       <div class="alert-body">
         <div class="alert-top">
-          <span class="alert-title">${prettyTitle(rawHead)}</span>
-          <span class="alert-tag ${serious ? "red" : "green"}">${tagTxt}</span>
+          <span class="alert-title">${item.baslik}</span>
+          <span class="alert-tag ${serious ? "red" : "green"}">${item.etiket}</span>
         </div>
-        <p class="alert-desc">${body}</p>
+        <p class="alert-desc">${item.aciklama}</p>
+        <div class="alert-footer">
+          <span class="alert-src">${item.kaynak} ${co2Pill}</span>
+          <button type="button" class="alert-act-btn" data-aid="${item.id}">${item.aksiyon_etiket}</button>
+        </div>
       </div>`;
+    div.querySelector(".alert-act-btn").addEventListener("click", () => uygulaAksiyon(item));
     grid.appendChild(div);
   });
 
   const sumPill = document.getElementById("radar-count-pill");
   sumPill.textContent = seriousCount > 0 ? `${seriousCount} aktif kademe uyarısı` : "Tüm kademeler güvenli";
   sumPill.className = `radar-summary-pill ${seriousCount > 0 ? "warn" : ""}`;
+
+  const allBtn = document.getElementById("btn-apply-all-radar");
+  allBtn.style.display = hasBulkFix ? "inline-flex" : "none";
 
   // İstanbul Etkisi
   document.getElementById("ist-badge").textContent = `${fmt(ist.katilim_hane)} hane (%${ist.katilim_pct})`;
@@ -260,6 +258,77 @@ async function guncelleOzet() {
   document.getElementById("i-su").innerHTML = `${fmt(ist.yillik_su_tasarruf_m3)}<span>m³</span>`;
   document.getElementById("i-co2").innerHTML = `${fmt(ist.yillik_co2_azaltim_ton)}<span>ton</span>`;
   document.getElementById("i-agac").textContent = `~${fmt(ist.esdeger_agac)} ağaç / yıl`;
+}
+
+function showToast(msg, showUndo = true) {
+  const toast = document.getElementById("action-toast");
+  document.getElementById("toast-msg").textContent = msg;
+  document.getElementById("btn-toast-undo").style.display = showUndo ? "inline-block" : "none";
+  toast.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove("show"), 6500);
+}
+
+function flashSliders(ids) {
+  ids.forEach((id) => {
+    const box = document.getElementById(id)?.closest(".s-item");
+    if (!box) return;
+    box.classList.remove("pulse-hit");
+    void box.offsetWidth;
+    box.classList.add("pulse-hit");
+    setTimeout(() => box.classList.remove("pulse-hit"), 1200);
+  });
+}
+
+function uygulaAksiyon(item) {
+  if (item.aksiyon_tipi === "apply_yesil_saat") {
+    ["camasir", "bulasik", "kurutma", "firin"].forEach((id) => {
+      const s = document.querySelector(`.d-dilim[data-id="${id}"]`);
+      if (s) s.value = "gece";
+    });
+    guncelleCihazlar();
+    setTab("cihaz");
+    showToast(`Kaydırılabilir cihazlar Gece saatine (3,26 TL) alındı · Aylık ~${fmtTL(item.etki_tl)} fırsat`, false);
+    return;
+  }
+
+  undoSnapshot = { el: elIn.el.value, dg: elIn.dg.value, su: elIn.su.value };
+  const touched = [];
+  if (item.hedef?.elektrik != null) { elIn.el.value = Math.min(600, Math.max(40, item.hedef.elektrik)); touched.push("in-el"); }
+  if (item.hedef?.dogalgaz != null) { elIn.dg.value = Math.min(400, Math.max(10, item.hedef.dogalgaz)); touched.push("in-dg"); }
+  if (item.hedef?.su != null) { elIn.su.value = Math.min(40, Math.max(3, item.hedef.su)); touched.push("in-su"); }
+
+  flashSliders(touched);
+  guncelleOzet();
+  guncelleCihazlar();
+  showToast(`${item.baslik} uygulandı · Ayda ~${fmtTL(item.etki_tl)} ve ${fmt(item.etki_co2_kg, 1)} kg CO₂e kazanç`, true);
+}
+
+function uygulaTumAksiyonlar() {
+  const fixes = sonAksiyonlar.filter((a) => a.aksiyon_tipi === "set_values");
+  if (!fixes.length) return;
+  undoSnapshot = { el: elIn.el.value, dg: elIn.dg.value, su: elIn.su.value };
+  const touched = [];
+  fixes.forEach((a) => {
+    if (a.hedef?.elektrik != null) { elIn.el.value = Math.min(600, Math.max(40, a.hedef.elektrik)); touched.push("in-el"); }
+    if (a.hedef?.dogalgaz != null) { elIn.dg.value = Math.min(400, Math.max(10, a.hedef.dogalgaz)); touched.push("in-dg"); }
+    if (a.hedef?.su != null) { elIn.su.value = Math.min(40, Math.max(3, a.hedef.su)); touched.push("in-su"); }
+  });
+  flashSliders(touched);
+  guncelleOzet();
+  guncelleCihazlar();
+  showToast("Tüm kademe önlemleri canlı uygulandı · Faturan güvenli sınıra çekildi", true);
+}
+
+function geriAlAksiyon() {
+  if (!undoSnapshot) return;
+  elIn.el.value = undoSnapshot.el;
+  elIn.dg.value = undoSnapshot.dg;
+  elIn.su.value = undoSnapshot.su;
+  undoSnapshot = null;
+  document.getElementById("action-toast").classList.remove("show");
+  guncelleOzet();
+  guncelleCihazlar();
 }
 
 async function guncelleSayac() {
@@ -503,6 +572,9 @@ async function init() {
     guncelleOzet();
     setTab("ozet");
   });
+
+  document.getElementById("btn-apply-all-radar").addEventListener("click", uygulaTumAksiyonlar);
+  document.getElementById("btn-toast-undo").addEventListener("click", geriAlAksiyon);
 
   document.querySelectorAll(".scale-btn").forEach((b) => {
     b.addEventListener("click", () => {

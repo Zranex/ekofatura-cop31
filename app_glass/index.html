@@ -359,9 +359,12 @@
             <div class="bento-head">
               <div class="radar-title-wrap">
                 <h3>Kademe Radarı ve Öneriler</h3>
-                <span class="radar-sub">2026 EPDK · İGDAŞ · İSKİ eşik takibi</span>
+                <span class="radar-sub">2026 EPDK · İGDAŞ · İSKİ eşik takibi — tek tıkla canlı uygula</span>
               </div>
-              <span class="radar-summary-pill" id="radar-count-pill">Durum izleniyor</span>
+              <div class="radar-head-actions">
+                <span class="radar-summary-pill" id="radar-count-pill">Durum izleniyor</span>
+                <button class="radar-apply-all" id="btn-apply-all-radar" style="display:none;">Tümünü Uygula</button>
+              </div>
             </div>
 
             <div class="radar-strip">
@@ -547,6 +550,19 @@
           <div class="svg-box svg-box-lg" id="chart-ist-full"></div>
           <div style="font-size:12.4px; font-weight:300; color:#b8c2ce;" id="ana-ist-note">—</div>
         </article>
+
+        <article class="bento-card glass">
+          <div class="bento-head">
+            <h3>Veri Kaynakları ve Doğrulama Şeffaflığı</h3>
+            <span class="lime-pill">61.370 Satır Gerçek Veri</span>
+          </div>
+          <div class="src-grid">
+            <div class="src-item"><b>EPİAŞ Saatlik Türkiye (2018–2023)</b><small>Kaggle · CC BY-SA 4.0 · 52.584 saat · PTF fiyat, yakıt miksi, karbon yoğunluğu</small></div>
+            <div class="src-item"><b>OWID / Ember Türkiye (2000–2025)</b><small>GitHub OWID · CC BY 4.0 · 26 yıl · Güneş (%10,53) ve yenilenebilir (%43,26) trendi</small></div>
+            <div class="src-item"><b>Open-Meteo ERA5 İstanbul</b><small>ERA5 Reanalysis · CC BY 4.0 · 8.760 saat · Sıcaklık, ısıtma yükü (HDD), güneş</small></div>
+            <div class="src-item"><b>EPDK · İGDAŞ · İSKİ (2026) &amp; ETKB (2024)</b><small>Resmî Kamu Bilgisi · 240 kWh, 259,35 Sm³, 15 m³ kademeleri &amp; 0,462 kg CO₂e/kWh</small></div>
+          </div>
+        </article>
       </section>
 
       <!-- ==================== GÖRÜNÜM 5: İSTANBUL ETKİSİ ==================== -->
@@ -577,6 +593,11 @@
         </article>
       </section>
     </div>
+  </div>
+
+  <div class="action-toast glass-strong" id="action-toast" role="status" aria-live="polite">
+    <span id="toast-msg">Öneri uygulandı</span>
+    <button class="toast-undo" id="btn-toast-undo">Geri Al</button>
   </div>
 
   <script src="/app.js"></script>

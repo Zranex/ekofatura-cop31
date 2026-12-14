@@ -91,6 +91,16 @@ def test_tam_hane_kisi_basi():
     assert sonuc["istanbul_etki"]["katilim_hane"] == 250000
 
 
+def test_aksiyonlu_kademe_radari():
+    sonuc = hesapla_tam_hane(280, 265, 18, 6500, ay=12, ayin_gunu=14, kisi_sayisi=4)
+    aks = {a["id"]: a for a in sonuc["aksiyonlu_oneriler"]}
+    assert "dg_ucurum" in aks and aks["dg_ucurum"]["etki_tl"] > 2400
+    assert aks["dg_ucurum"]["hedef"]["dogalgaz"] == 257
+    assert "el_kademe" in aks and aks["el_kademe"]["hedef"]["elektrik"] == 235
+    assert "su_kademe" in aks and aks["su_kademe"]["hedef"]["su"] <= 16
+    assert "butce_asimi" in aks and "yesil_saat" in aks
+
+
 if __name__ == "__main__":
     test_elektrik_kademe()
     test_dogalgaz_aralik_ucurumu()
@@ -100,4 +110,5 @@ if __name__ == "__main__":
     test_cihaz_yesil_saat_kazanci()
     test_cihaz_enerji_sinifi()
     test_tam_hane_kisi_basi()
-    print("TÜM DOĞRULAMA TESTLERİ BAŞARIYLA GEÇTİ (8/8).")
+    test_aksiyonlu_kademe_radari()
+    print("TÜM DOĞRULAMA TESTLERİ BAŞARIYLA GEÇTİ (9/9).")
