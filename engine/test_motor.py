@@ -73,6 +73,18 @@ def test_cihaz_yesil_saat_kazanci():
     assert r["dus"]["kazanc_m3"] == 2.0
 
 
+def test_cihaz_enerji_sinifi():
+    r_appp = hesapla_cihazlar([{"id": "camasir", "adet": 4, "dilim": "puant", "sinif": "A+++"}])
+    r_ap = hesapla_cihazlar([{"id": "camasir", "adet": 4, "dilim": "puant", "sinif": "A+"}])
+    r_d = hesapla_cihazlar([{"id": "camasir", "adet": 4, "dilim": "puant", "sinif": "D"}])
+    kwh_appp = r_appp["cihazlar"][0]["aylik_kwh"]
+    kwh_ap = r_ap["cihazlar"][0]["aylik_kwh"]
+    kwh_d = r_d["cihazlar"][0]["aylik_kwh"]
+    assert kwh_appp < kwh_ap < kwh_d, f"Sıralama hatalı: {kwh_appp}, {kwh_ap}, {kwh_d}"
+    assert r_d["verimlilik_yukseltme"]["aylik_kazanc_tl"] > r_ap["verimlilik_yukseltme"]["aylik_kazanc_tl"]
+    assert r_appp["verimlilik_yukseltme"]["aylik_kazanc_tl"] == 0.0
+
+
 def test_tam_hane_kisi_basi():
     sonuc = hesapla_tam_hane(275, 248, 16, 6500, ay=12, ayin_gunu=14, kisi_sayisi=4)
     assert abs(sonuc["ozet"]["kisi_basi_tl"] - sonuc["ozet"]["toplam_tl"] / 4) < 0.05
@@ -86,5 +98,6 @@ if __name__ == "__main__":
     test_sayac_endeksi_projeksiyon()
     test_tersine_butce_ve_ucurum_korumasi()
     test_cihaz_yesil_saat_kazanci()
+    test_cihaz_enerji_sinifi()
     test_tam_hane_kisi_basi()
-    print("TÜM DOĞRULAMA TESTLERİ BAŞARIYLA GEÇTİ (7/7).")
+    print("TÜM DOĞRULAMA TESTLERİ BAŞARIYLA GEÇTİ (8/8).")

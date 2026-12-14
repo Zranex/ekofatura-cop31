@@ -428,15 +428,30 @@
 
       <!-- ==================== GÖRÜNÜM 3: CİHAZ & YEŞİL SAAT ==================== -->
       <section class="view-panel" id="view-appliances">
-        <div class="two-col">
+        <div class="two-col" style="grid-template-columns: 1.25fr 0.95fr;">
           <div class="bento-card glass">
             <div class="bento-head">
-              <h3>Ev Cihazları ve Saat Dilimi Planlayıcı</h3>
-              <button class="btn-dark" id="btn-yesil-kaydir">Tümünü Gece Saatine Kaydır</button>
+              <h3>Ev Cihazları, Enerji Sınıfı ve Saat Planlayıcı</h3>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button class="glass-btn" id="btn-tum-a3">Tümünü A+++ Simüle Et</button>
+                <button class="btn-dark" id="btn-yesil-kaydir">Tümünü Gece Saatine Kaydır</button>
+              </div>
             </div>
+            <p style="font-size:12.4px; font-weight:300; color:var(--muted);">
+              Her cihazın enerji etiketini (<strong>A+++</strong> ile <strong>D</strong> arası) ve çalıştığı saat dilimini seç; tüketim ve maliyet anlık hesaplansın.
+            </p>
             <div style="overflow-x:auto;">
               <table class="device-table">
-                <thead><tr><th>Cihaz</th><th>Haftalık</th><th>Saat Dilimi</th><th>Aylık kWh</th><th>Maliyet</th></tr></thead>
+                <thead>
+                  <tr>
+                    <th>Cihaz</th>
+                    <th>Enerji Sınıfı</th>
+                    <th>Haftalık</th>
+                    <th>Saat Dilimi</th>
+                    <th>Aylık kWh</th>
+                    <th>Maliyet</th>
+                  </tr>
+                </thead>
                 <tbody id="device-tbody"></tbody>
               </table>
             </div>
@@ -444,7 +459,7 @@
 
           <div class="bento-card glass">
             <div class="bento-head">
-              <h3>Kombi, Duş ve Yeşil Saat Kazancı</h3>
+              <h3>Verimlilik, Kombi, Duş ve Yeşil Saat</h3>
               <span class="lime-pill">COP31 Eylem</span>
             </div>
             <div class="slider-box">
@@ -458,11 +473,12 @@
               <small style="color:var(--muted); font-weight:300;" id="dus-m3-sub">—</small>
             </div>
             <div class="three-col">
-              <div class="slider-box"><small style="color:var(--muted);">Saat Kaydırma</small><div style="font-size:22px; font-weight:400; margin-top:2px;" id="cihaz-el-kazanc">—</div></div>
-              <div class="slider-box"><small style="color:var(--muted);">Toplam Kazanç</small><div style="font-size:22px; font-weight:400; margin-top:2px;" id="cihaz-top-kazanc">—</div></div>
-              <div class="slider-box"><small style="color:var(--muted);">Önlenen CO₂</small><div style="font-size:22px; font-weight:400; margin-top:2px;" id="cihaz-co2-kazanc">—</div></div>
+              <div class="slider-box"><small style="color:var(--muted);">Saat Kaydırma</small><div style="font-size:21px; font-weight:400; margin-top:2px;" id="cihaz-el-kazanc">—</div></div>
+              <div class="slider-box"><small style="color:var(--muted);">A+++ Kazancı</small><div style="font-size:21px; font-weight:400; margin-top:2px;" id="cihaz-verim-kazanc">—</div></div>
+              <div class="slider-box"><small style="color:var(--muted);">Önlenen CO₂</small><div style="font-size:21px; font-weight:400; margin-top:2px;" id="cihaz-co2-kazanc">—</div></div>
             </div>
             <div class="alert-pill" id="cihaz-ozet-not">—</div>
+            <div class="alert-pill warn" id="cihaz-verim-not">—</div>
             <button class="btn-dark" id="btn-cihaz-aktar">Cihaz Yükünü Genel Bakış'a Aktar</button>
           </div>
         </div>

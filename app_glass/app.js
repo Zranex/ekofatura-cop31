@@ -274,13 +274,39 @@ async function guncelleTersineButce() {
   document.getElementById("tb-su-out").innerHTML = `<strong>Su (${fmtTL(sonTersine.su.butce_tl)}):</strong> En fazla <strong>${sonTersine.su.max_m3} m³/ay</strong> (${fmtNum(sonTersine.su.gunluk_max_litre)} L/gün) — ${sonTersine.su.not}`;
 }
 
+const ENERJI_SINIF_SECENEKLERI = [
+  { kod: "A+++", etiket: "A+++ (-%28)" },
+  { kod: "A++",  etiket: "A++ (-%15)" },
+  { kod: "A+",   etiket: "A+ (Baz)" },
+  { kod: "A",    etiket: "A (+%15)" },
+  { kod: "B",    etiket: "B (+%32)" },
+  { kod: "C",    etiket: "C (+%50)" },
+  { kod: "D",    etiket: "D (+%70)" },
+];
+
+function sinifRenk(kod) {
+  if (kod === "A+++" || kod === "A++") return "#10a37f";
+  if (kod === "A+" || kod === "A") return "#65a30d";
+  if (kod === "B") return "#d97706";
+  return "#dc2626";
+}
+
 function renderCihazTablosu() {
   const tbody = document.getElementById("device-tbody");
   tbody.innerHTML = "";
   cihazKatalog.forEach((c) => {
+    const defSinif = c.varsayilan_sinif || "A+";
+    const opts = ENERJI_SINIF_SECENEKLERI.map(
+      (s) => `<option value="${s.kod}" ${s.kod === defSinif ? "selected" : ""}>${s.etiket}</option>`
+    ).join("");
     const tr = document.createElement("tr");
     tr.innerHTML = `
-      <td><span style="font-weight:500;">${c.ad}</span><br><small style="color:var(--muted); font-weight:300;">${c.kwh_birim} kWh</small></td>
+      <td><span style="font-weight:500;">${c.ad}</span><br><small style="color:var(--muted); font-weight:300;">Baz ${c.kwh_birim} kWh</small></td>
+      <td>
+        <select class="dev-sinif" data-id="${c.id}" style="border-left:3px solid ${sinifRenk(defSinif)};">
+          ${opts}
+        </select>
+      </td>
       <td><input type="number" class="dev-adet" data-id="${c.id}" min="0" max="80" value="${c.varsayilan_adet}" /></td>
       <td>
         <select class="dev-dilim" data-id="${c.id}">
@@ -295,7 +321,12 @@ function renderCihazTablosu() {
   });
   tbody.querySelectorAll("input, select").forEach((x) => {
     x.addEventListener("input", guncelleCihazlar);
-    x.addEventListener("change", guncelleCihazlar);
+    x.addEventListener("change", () => {
+      if (x.classList.contains("dev-sinif")) {
+        x.style.borderLeftColor = sinifRenk(x.value);
+      }
+      guncelleCihazlar();
+    });
   });
 }
 
@@ -304,6 +335,7 @@ async function guncelleCihazlar() {
     id: c.id,
     adet: Number(document.querySelector(`.dev-adet[data-id="${c.id}"]`).value || 0),
     dilim: document.querySelector(`.dev-dilim[data-id="${c.id}"]`).value,
+    sinif: document.querySelector(`.dev-sinif[data-id="${c.id}"]`).value,
   }));
   const kDeg = Number(document.getElementById("in-kombi").value);
   const dDk = Number(document.getElementById("in-dus").value);
@@ -317,18 +349,25 @@ async function guncelleCihazlar() {
   })).json();
 
   sonCihaz.cihazlar.forEach((c) => {
-    document.getElementById(`dev-kwh-${c.id}`).textContent = `${c.aylik_kwh} kWh`;
-    document.getElementById(`dev-tl-${c.id}`).innerHTML = `${fmtTL(c.mevcut_tl)}` + (c.kazanc_tl > 0 ? `<br><small style="color:var(--emerald)">-${fmtTL(c.kazanc_tl)}</small>` : "");
+    document.getElementById(`dev-kwh-${c.id}`).innerHTML =
+      `${c.aylik_kwh} kWh<br><small style="color:${sinifRenk(c.sinif)}; font-weight:400;">${c.sinif} (×${c.carpan})</small>`;
+    document.getElementById(`dev-tl-${c.id}`).innerHTML =
+      `${fmtTL(c.mevcut_tl)}` + (c.kazanc_tl > 0 ? `<br><small style="color:var(--emerald)">-${fmtTL(c.kazanc_tl)} gece</small>` : "");
   });
+  const v = sonCihaz.verimlilik_yukseltme;
   document.getElementById("kombi-sm3-sub").textContent = `${sonCihaz.kombi.eski_sm3} → ${sonCihaz.kombi.yeni_sm3} Sm³ (-${sonCihaz.kombi.co2_kazanc_kg} kg CO₂e)`;
   document.getElementById("kombi-tl-sub").textContent = `+${fmtTL(sonCihaz.kombi.kazanc_tl)}/ay`;
   document.getElementById("dus-m3-sub").textContent = `${sonCihaz.dus.kazanc_m3} m³/ay su tasarrufu`;
   document.getElementById("dus-tl-sub").textContent = `+${fmtTL(sonCihaz.dus.kazanc_tl)}/ay`;
   document.getElementById("cihaz-el-kazanc").textContent = fmtTL(sonCihaz.elektrik_saat_kaydirma_kazanc_tl);
-  document.getElementById("cihaz-top-kazanc").textContent = fmtTL(sonCihaz.toplam_aylik_kazanc_tl);
-  document.getElementById("cihaz-co2-kazanc").textContent = `${fmtNum(sonCihaz.toplam_aylik_co2_kazanc_kg)} kg`;
+  document.getElementById("cihaz-verim-kazanc").textContent = fmtTL(v.aylik_kazanc_tl);
+  document.getElementById("cihaz-co2-kazanc").textContent = `${fmtNum(sonCihaz.toplam_aylik_co2_kazanc_kg + v.aylik_co2_kazanc_kg)} kg`;
   document.getElementById("cihaz-ozet-not").innerHTML =
-    `<strong>Toplam Cihaz Yükü:</strong> ${sonCihaz.toplam_aylik_kwh} kWh/ay · Yıllık potansiyel tasarruf: <strong>${fmtTL(sonCihaz.toplam_yillik_kazanc_tl)}</strong>.`;
+    `<strong>Toplam Cihaz Yükü:</strong> ${sonCihaz.toplam_aylik_kwh} kWh/ay · Saat kaydırma + kombi + duş ile toplam <strong>${fmtTL(sonCihaz.toplam_aylik_kazanc_tl)}/ay</strong> (yılda ${fmtTL(sonCihaz.toplam_yillik_kazanc_tl)}) tasarruf.`;
+  document.getElementById("cihaz-verim-not").innerHTML =
+    v.aylik_kazanc_tl > 0
+      ? `<strong>Enerji Sınıfı Etkisi (A+++):</strong> Mevcut cihazların tümü A+++ verimliliğinde olsaydı ayda ek <strong>${v.aylik_kazanc_kwh} kWh (${fmtTL(v.aylik_kazanc_tl)}/ay · yılda ${fmtTL(v.yillik_kazanc_tl)})</strong> ve <strong>${v.aylik_co2_kazanc_kg} kg CO₂e</strong> tasarruf sağlanırdı.`
+      : `<strong>Maksimum Verimlilik:</strong> Seçili tüm cihazlarınız en yüksek A+++ enerji sınıfında çalışıyor.`;
 }
 
 // ui1 tarzı nokta-sütun EPİAŞ grafiği
@@ -537,6 +576,14 @@ async function init() {
     els.su.value = Math.min(45, Math.max(3, Math.round(sonTersine.su.max_m3)));
     guncelleGenel();
     switchView("overview");
+  });
+
+  document.getElementById("btn-tum-a3").addEventListener("click", () => {
+    document.querySelectorAll(".dev-sinif").forEach((sel) => {
+      sel.value = "A+++";
+      sel.style.borderLeftColor = sinifRenk("A+++");
+    });
+    guncelleCihazlar();
   });
 
   document.getElementById("btn-yesil-kaydir").addEventListener("click", () => {

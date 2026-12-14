@@ -10,15 +10,26 @@ ROOT = Path(__file__).resolve().parent.parent
 TARIFE_PATH = ROOT / "data" / "tarifeler_2026.json"
 ANALIZ_PATH = ROOT / "data" / "analiz_ozeti.json"
 
-# Türkiye standart ev cihazları ortalama enerji tüketimi (kWh / kullanım veya saat)
+# Türkiye / AB Enerji Etiketi Verimlilik Sınıfları (A+ = 1.00 referans bazına göre tüketim çarpanı)
+ENERJI_SINIFLARI = {
+    "A+++": {"carpan": 0.72, "etiket": "A+++ (-%28)"},
+    "A++":  {"carpan": 0.85, "etiket": "A++ (-%15)"},
+    "A+":   {"carpan": 1.00, "etiket": "A+ (Baz)"},
+    "A":    {"carpan": 1.15, "etiket": "A (+%15)"},
+    "B":    {"carpan": 1.32, "etiket": "B (+%32)"},
+    "C":    {"carpan": 1.50, "etiket": "C (+%50)"},
+    "D":    {"carpan": 1.70, "etiket": "D (+%70)"},
+}
+
+# Türkiye standart ev cihazları ortalama enerji tüketimi (A+ bazında kWh / kullanım veya saat)
 CIHAZ_KATALOGU = [
-    {"id": "camasir",  "ad": "Çamaşır Makinesi",  "birim": "program/hafta", "kwh_birim": 1.15, "varsayilan_adet": 4, "varsayilan_dilim": "puant"},
-    {"id": "bulasik",  "ad": "Bulaşık Makinesi",  "birim": "program/hafta", "kwh_birim": 1.25, "varsayilan_adet": 5, "varsayilan_dilim": "puant"},
-    {"id": "kurutma",  "ad": "Kurutma Makinesi",  "birim": "program/hafta", "kwh_birim": 2.40, "varsayilan_adet": 2, "varsayilan_dilim": "puant"},
-    {"id": "firin",    "ad": "Elektrikli Fırın",  "birim": "saat/hafta",    "kwh_birim": 1.80, "varsayilan_adet": 3, "varsayilan_dilim": "puant"},
-    {"id": "klima",    "ad": "Klima / Isıtıcı",   "birim": "saat/hafta",    "kwh_birim": 1.30, "varsayilan_adet": 6, "varsayilan_dilim": "gunduz"},
-    {"id": "supurge",  "ad": "Elektrikli Süpürge","birim": "kullanım/hafta","kwh_birim": 0.85, "varsayilan_adet": 3, "varsayilan_dilim": "gunduz"},
-    {"id": "tv_pc",    "ad": "TV + Bilgisayar",   "birim": "saat/hafta",    "kwh_birim": 0.25, "varsayilan_adet": 35,"varsayilan_dilim": "puant"},
+    {"id": "camasir",  "ad": "Çamaşır Makinesi",  "birim": "program/hafta", "kwh_birim": 1.15, "varsayilan_adet": 4,  "varsayilan_dilim": "puant",  "varsayilan_sinif": "A+"},
+    {"id": "bulasik",  "ad": "Bulaşık Makinesi",  "birim": "program/hafta", "kwh_birim": 1.25, "varsayilan_adet": 5,  "varsayilan_dilim": "puant",  "varsayilan_sinif": "A+"},
+    {"id": "kurutma",  "ad": "Kurutma Makinesi",  "birim": "program/hafta", "kwh_birim": 2.40, "varsayilan_adet": 2,  "varsayilan_dilim": "puant",  "varsayilan_sinif": "B"},
+    {"id": "firin",    "ad": "Elektrikli Fırın",  "birim": "saat/hafta",    "kwh_birim": 1.80, "varsayilan_adet": 3,  "varsayilan_dilim": "puant",  "varsayilan_sinif": "A"},
+    {"id": "klima",    "ad": "Klima / Isıtıcı",   "birim": "saat/hafta",    "kwh_birim": 1.30, "varsayilan_adet": 6,  "varsayilan_dilim": "gunduz", "varsayilan_sinif": "A+"},
+    {"id": "supurge",  "ad": "Elektrikli Süpürge","birim": "kullanım/hafta","kwh_birim": 0.85, "varsayilan_adet": 3,  "varsayilan_dilim": "gunduz", "varsayilan_sinif": "B"},
+    {"id": "tv_pc",    "ad": "TV + Bilgisayar",   "birim": "saat/hafta",    "kwh_birim": 0.25, "varsayilan_adet": 35, "varsayilan_dilim": "puant",  "varsayilan_sinif": "A+"},
 ]
 SABIT_BAZ_YUK_KWH_AY = 95.0  # Buzdolabı + aydınlatma + modem + standby ortalama aylık yük
 
@@ -332,7 +343,10 @@ def hesapla_cihazlar(
     toplam_cihaz_kwh = 0.0
     mevcut_3z_tl = 0.0
     optimize_3z_tl = 0.0
+    a3_kwh_toplam = 0.0
+    a3_tl_toplam = 0.0
     puant_kwh = 0.0
+    a3_carpan = ENERJI_SINIFLARI["A+++"]["carpan"]
 
     for item in cihaz_girdileri:
         cid = item.get("id")
@@ -343,15 +357,25 @@ def hesapla_cihazlar(
         dilim = item.get("dilim", meta["varsayilan_dilim"])
         if dilim not in fiyat_map:
             dilim = "gunduz"
+        sinif = str(item.get("sinif", meta.get("varsayilan_sinif", "A+")))
+        if sinif not in ENERJI_SINIFLARI:
+            sinif = "A+"
+        carpan = ENERJI_SINIFLARI[sinif]["carpan"]
 
-        aylik_kwh = haftalik * 4.33 * meta["kwh_birim"]
+        baz_aylik_kwh = haftalik * 4.33 * meta["kwh_birim"]
+        aylik_kwh = baz_aylik_kwh * carpan
+        a3_aylik_kwh = baz_aylik_kwh * a3_carpan
+
         mevcut_tl = aylik_kwh * fiyat_map[dilim]
+        a3_tl = a3_aylik_kwh * fiyat_map[dilim]
         # TV/PC hariç puant veya pahalı saatteki kaydırılabilir cihazları geceye (3,26 TL) kaydır
         hedef_dilim = "gece" if cid in ("camasir", "bulasik", "kurutma", "firin") else dilim
         opt_tl = aylik_kwh * fiyat_map[hedef_dilim]
 
         toplam_cihaz_kwh += aylik_kwh
+        a3_kwh_toplam += a3_aylik_kwh
         mevcut_3z_tl += mevcut_tl
+        a3_tl_toplam += a3_tl
         optimize_3z_tl += opt_tl
         if dilim == "puant":
             puant_kwh += aylik_kwh
@@ -359,12 +383,15 @@ def hesapla_cihazlar(
         detay.append({
             "id": cid,
             "ad": meta["ad"],
+            "sinif": sinif,
+            "carpan": carpan,
             "dilim": dilim,
             "hedef_dilim": hedef_dilim,
             "aylik_kwh": round(aylik_kwh, 1),
             "mevcut_tl": round(mevcut_tl, 2),
             "optimize_tl": round(opt_tl, 2),
             "kazanc_tl": round(mevcut_tl - opt_tl, 2),
+            "verimlilik_fark_tl": round(max(0.0, mevcut_tl - a3_tl), 2),
             "co2_kg": round(aylik_kwh * ef_el, 1),
         })
 
@@ -372,6 +399,9 @@ def hesapla_cihazlar(
     baz_tl = SABIT_BAZ_YUK_KWH_AY * (0.20 * 7.00 + 0.45 * 4.92 + 0.35 * 3.26)
     toplam_kwh_ay = round(toplam_cihaz_kwh + SABIT_BAZ_YUK_KWH_AY, 1)
     el_kaydirma_kazanc_tl = round(mevcut_3z_tl - optimize_3z_tl, 2)
+    verim_kazanc_kwh = round(max(0.0, toplam_cihaz_kwh - a3_kwh_toplam), 1)
+    verim_kazanc_tl = round(max(0.0, mevcut_3z_tl - a3_tl_toplam), 2)
+    verim_kazanc_co2 = round(verim_kazanc_kwh * ef_el, 1)
 
     # Kombi °C tasarrufu (1°C ≈ %6,5 tasarruf, en fazla 4°C)
     derece = max(0.0, min(float(kombi_derece_dusurme), 4.0))
@@ -392,11 +422,18 @@ def hesapla_cihazlar(
 
     return {
         "cihazlar": detay,
+        "enerji_siniflari": ENERJI_SINIFLARI,
         "sabit_baz_yuk_kwh": SABIT_BAZ_YUK_KWH_AY,
         "toplam_aylik_kwh": toplam_kwh_ay,
         "mevcut_elektrik_3z_tl": round(mevcut_3z_tl + baz_tl, 2),
         "optimize_elektrik_3z_tl": round(optimize_3z_tl + baz_tl, 2),
         "elektrik_saat_kaydirma_kazanc_tl": el_kaydirma_kazanc_tl,
+        "verimlilik_yukseltme": {
+            "aylik_kazanc_kwh": verim_kazanc_kwh,
+            "aylik_kazanc_tl": verim_kazanc_tl,
+            "yillik_kazanc_tl": round(verim_kazanc_tl * 12.0, 0),
+            "aylik_co2_kazanc_kg": verim_kazanc_co2,
+        },
         "kombi": {
             "derece_dusurme": derece,
             "eski_sm3": round(mevcut_dogalgaz_sm3, 1),
