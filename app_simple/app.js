@@ -133,7 +133,7 @@ async function guncelleOzet() {
     katilim: katilimPct,
   });
   const d = await (await fetch(`/api/hesapla?${qs}`)).json();
-  const { elektrik: el, dogalgaz: dg, su, ozet, istanbul_etki: ist, oneriler } = d;
+  const { elektrik: el, dogalgaz: dg, su, ozet, tasarruf_simulasyonu: ts, istanbul_etki: ist, oneriler } = d;
 
   document.getElementById("hero-tl").innerHTML = `${fmt(ozet.toplam_tl)}<span>TL</span>`;
   const st = document.getElementById("hero-status");
@@ -148,8 +148,8 @@ async function guncelleOzet() {
   bar.style.background = ozet.butce_durum === "AŞILDI" ? "#dc2626" : ozet.butce_durum === "RİSKLİ" ? "#ee6a33" : "#10a37f";
 
   document.getElementById("st-kota").innerHTML = `${fmt(ozet.kalan_gunluk_kota_tl)}<span>TL</span>`;
-  document.getElementById("st-kisi").innerHTML = `${fmt(ozet.kisi_basi_tl)}<span>TL</span>`;
   document.getElementById("st-co2").innerHTML = `${fmt(ozet.toplam_co2_kg)}<span>kg</span>`;
+  document.getElementById("st-tasarruf").innerHTML = `${fmt(ts.aylik_kazanc_tl)}<span>TL/ay</span>`;
 
   // Baloncuklar ve TL / % dağılım satırları
   const top = Math.max(ozet.toplam_tl, 1);
