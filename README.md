@@ -33,9 +33,9 @@ Tüm kaynaklar, indirme tarihleri ve lisans bilgileri [`docs/VERI_KAYNAKLARI.md`
 
 ## 5. Teknolojiler ve Sürümler
 - **Dil:** Python 3 (harici bağımlılık gerektirmez; saf standart kütüphane) + HTML5 / CSS3 (Liquid Glass, yerel `Outfit` tipografi) / JavaScript (çevrimdışı SVG grafikler)
-- **Veri İşleme & Hesap Motoru:** `analysis/iklim_enerji_analiz.py`, `engine/fatura_motoru.py`, `engine/test_motor.py` (**8/8 birim testi**)
-- **Sürüm 3 — Sade Liquid Glass (`app_simple/`, `http://127.0.0.1:8082`):** 3 sekmeli yüzen üst menü (kayan geçiş animasyonu), soft e-Devlet demo girişi, birleşik renk karıştıran TL baloncukları, dikey ayrımlı Kademe Radarı, açılır Sayaç/Tersine Bütçe çekmeceleri ve A+++–D cihaz verimliliği.
-- **Sürüm 2 — Detaylı Liquid Glass Bento (`app_glass/`, `http://127.0.0.1:8081`):** 5 sekmeli kapsamlı pano, 3D enerji küresi, detaylı Karbon Ayak İzi kırılımı, birleşik baloncuklar, dikey ayrımlı Kademe Radarı ve 3 gerçek veri grafiği.
+- **Veri İşleme & Hesap Motoru:** `analysis/iklim_enerji_analiz.py`, `engine/fatura_motoru.py`, `engine/test_motor.py` (**9/9 birim testi**)
+- **Sürüm 3 — Sade Liquid Glass (`app_simple/`, `http://127.0.0.1:8082`):** 3 sekmeli yüzen üst menü (kayan geçiş animasyonu), soft e-Devlet demo girişi, dengeli renk karıştıran TL baloncukları, **canlı aksiyonlu (1 tıkla uygula + geri al) Kademe Radarı**, açılır Sayaç/Tersine Bütçe çekmeceleri ve A+++–D cihaz verimliliği.
+- **Sürüm 2 — Detaylı Liquid Glass Bento (`app_glass/`, `http://127.0.0.1:8081`):** 5 sekmeli kapsamlı pano, 3D enerji küresi, detaylı Karbon Ayak İzi kırılımı, dengeli baloncuklar, **canlı aksiyonlu Kademe Radarı** ve 3 gerçek veri grafiği.
 - **Sürüm 1 — Klasik Yedek (`app/`, `http://127.0.0.1:8080`):** İlk çalışan çevrimdışı pano (yedek olarak korunur).
 
 ## 6. Kurulum ve Çalıştırma
@@ -48,7 +48,7 @@ cd ekofatura-cop31
 python data/fetch_open_data.py
 python analysis/iklim_enerji_analiz.py
 
-# 3. Hesap motoru doğrulama testlerini çalıştırın (8/8 test)
+# 3. Hesap motoru doğrulama testlerini çalıştırın (9/9 test)
 python engine/test_motor.py
 
 # 4. Sade Liquid Glass v3 uygulamasını başlatın (http://127.0.0.1:8082)
@@ -60,10 +60,10 @@ python app_simple/server.py 8082
 ## 7. Sunum, Demo ve Sürüm Geçmişi
 - **5 Slaytlık Sunum Planı, Konuşma Senaryosu ve Jüri Q&A:** [`docs/SUNUM_SLAYT_PLANI.md`](docs/SUNUM_SLAYT_PLANI.md)
 - **PDF Yazdırılabilir 5 Slayt Görsel Sunum:** [`docs/sunum_5_slayt.html`](docs/sunum_5_slayt.html) *(Chrome/Edge'de aç → `Ctrl+P` → Yatay → Arka Plan Grafikleri Açık → PDF Kaydet)*
-- **Git Sürüm Etiketleri (Her Prompt = Bir Repo Versiyonu):** `v0.1-cekirdek-ve-v2-liquid-glass` → `v0.2-outfit-tipografi` → `v0.3-cihaz-enerji-sinifi` → `v0.4-baloncuk-ve-uyari-ikonlari` → `v0.5-sade-liquid-glass-v3` → `v0.6-karbon-birlesik-baloncuk-kayma` → `v0.7-promptbook-ve-sunum`
+- **Git Sürüm Etiketleri (Her Prompt = Bir Repo Versiyonu):** `v0.1` → `v0.2` → `v0.3` → `v0.4` → `v0.5` → `v0.6` → `v0.7` → `v0.8` → `v0.9` → `v1.0-veri-kaynaklari-sartname-ve-sunum`
 
 ## 8. Yapay Zekâ Kullanımı
-Yapay zekâ kullanımının tüm detayları [`docs/YZ_KULLANIM_BEYANI.md`](docs/YZ_KULLANIM_BEYANI.md) ve her biri Git sürüm etiketleriyle eşlenmiş 13 doğrulanmış istemi içeren [`docs/PROMPT_BOOK.md`](docs/PROMPT_BOOK.md) dosyalarında şeffaf biçimde beyan edilmiştir.
+Yapay zekâ kullanımının tüm detayları [`docs/YZ_KULLANIM_BEYANI.md`](docs/YZ_KULLANIM_BEYANI.md) ve her biri Git sürüm etiketleriyle eşlenmiş 16 doğrulanmış istemi içeren [`docs/PROMPT_BOOK.md`](docs/PROMPT_BOOK.md) dosyalarında şeffaf biçimde beyan edilmiştir.
 
 ## 9. Sınırlılıklar ve Gelecek Adımlar
 - **Sınırlılık:** Türkiye'de konut elektrik/su/doğalgaz dağıtım şirketlerinin bireysel tüketicilere açık anlık sayaç API'si bulunmadığından, e-Devlet girişi ve örnek profiller açıkça *"Örnek / Sentetik Veri"* olarak etiketlenmiştir; gerçek kullanım sensör gerektirmeyen sayaç endeksi ve fatura girişi üzerinden çalışır.

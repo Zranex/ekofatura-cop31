@@ -14,7 +14,18 @@
 | 6 | **İGDAŞ / BOTAŞ İstanbul Konut Doğalgaz Tarifesi (2026)** | `data/tarifeler_2026.json` | https://www.igdas.istanbul | 14.12.2026 | Kamu Açık Resmî Bilgi | Konut kademeli doğalgaz fiyatları (Kademe 1: ~17,22 TL/Sm³, Kademe 2: ~26,33 TL/Sm³ KDV dahil; Kasım 136,01 Sm³ ve Aralık 259,35 Sm³ resmî limitleri). |
 | 7 | **T.C. Enerji ve Tabii Kaynaklar Bakanlığı (ETKB/EVÇED) Emisyon Faktörleri (2024)** | `data/tarifeler_2026.json` | https://enerji.gov.tr | 14.12.2026 | Kamu Açık Resmî Bilgi | Türkiye elektrik tüketim noktası (dağıtım: 0,462 kg CO₂e/kWh, üretim ort.: 0,427 kg CO₂e/kWh) ve yakıt bazlı emisyon faktörleri (linyit 1,133, ithal kömür 0,803, doğalgaz 0,386 kg CO₂e/kWh). |
 
+## Hangi Analiz ve Sayı Hangi Veriden Hesaplandı? (Jüri İzlenebilirlik Tablosu)
+
+| Sunumdaki / Ekrandaki Bulgu | Hesaplanan Veri Dosyası ve Sütunlar | Hesaplayan Betik |
+| :--- | :--- | :--- |
+| **12:00 en ucuz toptan fiyat (`1.730,6 TL/MWh`) vs. 20:00 puant (`2.680,9 TL/MWh`, `+%54,9`)** | `data/epias_turkiye_saatlik_2018_2023.csv` (`Date`, `Hour`, `PTF (TRY/MWh)`, 2023 saatlik ortalaması) | `analysis/iklim_enerji_analiz.py` → `data/analiz_ozeti.json` |
+| **En kirli saat `06:00` (`486,1 gCO₂/kWh`), 20:00'da barajlı hidro etkisiyle `411,3 gCO₂/kWh`** | `data/epias_turkiye_saatlik_2018_2023.csv` (yakıt sütunları: linyit, ithal kömür, doğalgaz, hidro, rüzgar, güneş) × ETKB 2024 yakıt emisyon faktörleri | `analysis/iklim_enerji_analiz.py` |
+| **Türkiye'de güneş payı `%4,05` (2021) → `%10,53` (2025, +2,6 kat); toplam yenilenebilir `%43,26`** | `data/turkiye_enerji_owid.csv` (`iso_code=TUR`, `year`, `solar_share_elec`, `renewables_share_elec`) | `analysis/iklim_enerji_analiz.py` |
+| **İstanbul kış ısıtma yükü (HDD) Aralık–Ocak zirvesi ve güneş radyasyonu profili** | `data/istanbul_saatlik_iklim_2025_2026.csv` (`time`, `temperature_2m`, `shortwave_radiation`, 8.760 saat) | `analysis/iklim_enerji_analiz.py` |
+| **Aralık doğalgaz `258 → 265 Sm³` (+7 Sm³) farkında `+2.534,69 TL` kademe uçurumu** | `data/tarifeler_2026.json` (İGDAŞ Aralık sınırı `259,35 Sm³`; Kademe 1 `17,22`, Kademe 2 `26,33 TL/Sm³`) | `engine/fatura_motoru.py` (`hesapla_dogalgaz`) |
+| **4 kişilik ailede `%15` tasarruf = `11.378 TL/yıl` ve `1.081 kg CO₂e/yıl`; İstanbul `%5` (`250.000` hane) = `270.175 ton CO₂e/yıl` (`~12,3 milyon` ağaç)** | `data/tarifeler_2026.json` (EPDK + İGDAŞ + İSKİ 2026, ETKB 2024 `0,462 kg/kWh`, 1 ağaç = `22 kg CO₂/yıl`, İstanbul `5.000.000` hane) | `engine/fatura_motoru.py` (`hesapla_tam_hane`) |
+
 ## Veri Dürüstlüğü ve Sentetik Veri Beyanı
 - Yukarıdaki 7 kaynak **gerçek açık iklim, enerji ve resmî tarife verileridir**.
-- Prototipte yer alan **"Canlı Akıllı Sayaç Simülasyonu"** modunda gösterilen anlık hanehalkı sayaç akışı kurgusaldır ve arayüzde açıkça **"Örnek / Sentetik Veri"** olarak etiketlenmiştir.
-- Doğalgaz aylık kademe eşiklerinde Kasım ve Aralık resmî İstanbul eşikleri olup diğer aylar mevsimsel örnek eşik olarak işaretlenmiştir.
+- Prototipte yer alan **e-Devlet demo giriş profilleri** (*Yılmaz Ailesi, Öğrenci Evi, Kademe Alarmı*) ve **"Canlı Akıllı Sayaç Simülasyonu"** akışı kurgusaldır; arayüzde açıkça **"Örnek / Sentetik Veri"** olarak etiketlenmiştir ve **gerçek T.C. Kimlik No / kişisel veri içermez**.
+- Doğalgaz aylık kademe eşiklerinde Kasım (`136,01 Sm³`) ve Aralık (`259,35 Sm³`) resmî İstanbul eşikleri olup diğer aylar mevsimsel örnek eşik olarak işaretlenmiştir.

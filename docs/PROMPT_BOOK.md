@@ -12,7 +12,10 @@
 | `v0.4-baloncuk-ve-uyari-ikonlari` | `5d639d3` | Prompt 9 | Fatura dağılımında hover renk karışımı, Genel Bakış'tan iklim kartının kaldırılması, soft kırmızı/yeşil ünlem uyarıları |
 | `v0.5-sade-liquid-glass-v3` | `23d9237` | Prompt 10 | `app_glass` yedek korunarak daha sade 3 sekmeli Liquid Glass v3 (`app_simple/` — yüzen üst menü, açılır sayaç/tersine bütçe çekmeceleri) |
 | `v0.6-karbon-birlesik-baloncuk-kayma` | `0a5c696` | Prompt 11–12 | `8081`'de detaylı Karbon Ayak İzi kartı (`Kişi Başı Pay` kaldırıldı); her iki sürümde birleşik renk karıştıran baloncuklar + TL tutarları + dikey ayrımlı Kademe Radarı; `8082`'de kayan sekme animasyonu ve `Kaç Kez` başlığı |
-| `v0.7-promptbook-ve-sunum` | *(bu sürüm)* | Prompt 13 | Tüm promptların Git sürüm etiketleriyle eşlenmesi, 5 slaytlık sunum planı + konuşma metni + yazdırılabilir 5 slayt PDF taslağı |
+| `v0.7-promptbook-ve-sunum` | `3752c6e` | Prompt 13 | Tüm promptların Git sürüm etiketleriyle eşlenmesi, 5 slaytlık sunum planı + konuşma metni + PDF taslağı |
+| `v0.8-kisi-basi-kaldir-baloncuk-dengeli` | `d5aa24a` | Prompt 14 | Sade sürümde `Kişi Başı Pay` kaldırılıp `Tasarruf Potansiyeli` eklendi; her iki sürümde baloncuk mesafesi dengelendi ve renk karışımı iyileştirildi |
+| `v0.9-canli-aksiyonlu-kademe-radari` | `52f65ac` | Prompt 15 | Kademe Radarı ve Öneriler canlı hesap motoruna bağlandı (1 tıkla uygula, tümünü uygula, geri al toast, veri kaynakları kartı, **9/9 test**) |
+| `v1.0-veri-kaynaklari-sartname-ve-sunum` | *(bu sürüm)* | Prompt 16 | Veri analiz izlenebilirlik tablosu, YZ Kullanım Beyanı güncellemesi, şartname kontrolü ve saf metin 5 slayt sunum planı |
 
 ---
 
@@ -148,3 +151,36 @@
   > *"Bundan sonra yaptığımız her şeyi repo olarak GitHub'a ekle ve her promptu repo versiyonu olarak kaydet, en sonda da slayt metni ve planı çıkar."*
 - **Çıktı Özeti:** Tüm geçmiş ve yeni commit'lere anlamlı Git sürüm etiketleri (`v0.1`–`v0.7`) eklendi; `docs/SUNUM_SLAYT_PLANI.md` (5 slayt metni, 3 dakikalık rol paylaşımlı konuşma senaryosu, canlı demo akışı ve jüri soru-cevap rehberi) ile yazdırılabilir `docs/sunum_5_slayt.html` PDF sunum taslağı oluşturuldu.
 - **Nasıl Doğruladık / Neden Değiştirdik:** Sunumun tam 5 slayt sınırına uyduğu, tüm rakamların canlı hesap motoru ve gerçek CSV dosyalarından doğrulandığı ve repoda kişisel veri bulunmadığı kontrol edildi.
+
+---
+
+## Prompt 14 — Kişi Başı Pay Kaldırılması ve Dengeli Baloncuk Mesafesi (`v0.8-kisi-basi-kaldir-baloncuk-dengeli`)
+- **Aşama:** Faz 2b (Görsel dengeleme)
+- **Kullanılan Araç / Model:** Antigravity (Gemini)
+- **Amaç:** Sade sürümde (`app_simple/`) Kişi Başı Pay kartını kaldırıp yerine Tasarruf Potansiyeli göstermek; iki aktif sürümde de fazla sıkışan fatura dağılımı kürelerini doğal yakınlığa alıp hover renk karışımını belirginleştirmek.
+- **Prompt Metni:**
+  > *"Kişi başı payı kaldır, fatura dağılımı kısmında toplar çok yakın normal yap biraz daha, bir de renkleri birbirine karışsın, repoya ekle."*
+- **Çıktı Özeti:** `app_simple` mini kartlarından `Kişi Başı Pay` kaldırılıp `Tasarruf Potansiyeli (TL/ay)` eklendi; `app_simple` ve `app_glass` küre konumları metinleri kapatmayan doğal Venn yakınlığına (`10 px` yumuşak dokunuş) ayarlandı ve hover'da akışkan renk karışımı güçlendirildi.
+- **Nasıl Doğruladık / Neden Değiştirdik:** `st-kisi` DOM referansı temizlendi; iki sürüm de `d5aa24a` commit'i ve `v0.8` etiketiyle kaydedildi.
+
+---
+
+## Prompt 15 — Canlı Aksiyonlu Kademe Radarı ve Öneriler (`v0.9-canli-aksiyonlu-kademe-radari`)
+- **Aşama:** Faz 2b (Etkileşimli karar motoru entegrasyonu)
+- **Kullanılan Araç / Model:** Antigravity (Gemini)
+- **Amaç:** Kademe Radarı ve Öneriler kartlarının düz statik yazı kalmaması; her uyarının gerçek 2026 tarife motorundan hesaplanan TL & CO₂ kazanımıyla tek tıkla canlı uygulanabilir ve geri alınabilir olması.
+- **Prompt Metni:**
+  > *"Kademe radarı ve öneriler kısmındaki uyarıları gerçeğe entegre et düz kalmasın orada onlar, bunu da repo olarak GitHub'a ekle."*
+- **Çıktı Özeti:** `engine/fatura_motoru.py` içine yapılandırılmış `aksiyonlu_oneriler` üreticisi eklendi; her kartta kaynak etiketi (`İGDAŞ 2026`, `EPDK 2026`, `İSKİ 2026`, `EPİAŞ 52.584 Saat`), canlı `-kg CO₂e` rozeti ve tek tıkla çalışan aksiyon butonu (`257 Sm³'e Çek`, `Kombi -1°C Uygula`, `235 kWh'e İndir`, `Duş -2 dk`, `Bütçeye Sığdır`, `Gece Saatine Kaydır`) ile **"Tümünü Uygula"** ve **"Geri Al"** bildirim çubuğu eklendi. Ayrıca her iki arayüzün veri sekmesine 61.370 satırlık açık veri kaynak şeffaflık kartı konuldu.
+- **Nasıl Doğruladık / Neden Değiştirdik:** `engine/test_motor.py` 9. birim testiyle (**9/9**) doğrulandı; `8081` ve `8082` sunucuları yenilendi, DOM ID kontrolleri (`93/93` ve `137/137`, 0 eksik) ve canlı API yanıtı doğrulandı (`52f65ac`, `v0.9`).
+
+---
+
+## Prompt 16 — Veri İzlenebilirliği, Şartname Kontrolü ve Saf Metin 5 Slayt Sunum Planlaması (`v1.0-veri-kaynaklari-sartname-ve-sunum`)
+- **Aşama:** Faz 3 (Final teslim ve sunum metin planlaması)
+- **Kullanılan Araç / Model:** Antigravity (Gemini)
+- **Amaç:** Hangi analiz bulgusunun hangi veri dosyasından ve sütundan hesaplandığını belgelemek, YZ Kullanım Beyanı'ndaki eski Streamlit ifadesini düzeltmek, şartnameye tam uyum listesini çıkarmak ve tüm sohbet/PDF/şemalara dayalı kodsuz saf metin 5 slaytlık sunum planlaması üretmek.
+- **Prompt Metni:**
+  > *"Sohbetin başından beri bütün aşamaları GitHub'a versiyon olarak ekle, veri analizlerini nereden aldığımızı bilelim her şeyi ekle, şartnameye uygun yapmamız gereken her şeyi bilgilendir ve slayt için kodsuz sadece yazı şeklinde metin planlaması yap."*
+- **Çıktı Özeti:** `docs/VERI_KAYNAKLARI.md` içine jüri izlenebilirlik tablosu eklendi; `docs/YZ_KULLANIM_BEYANI.md` güncel teknoloji yığını ve 9/9 testle düzeltildi; `v0.1`–`v1.0` arası 10 Git sürüm etiketi tamamlandı ve tüm belgelere dayalı saf metin 5 slayt sunum planı hazırlandı.
+- **Nasıl Doğruladık / Neden Değiştirdik:** Tüm metinlerdeki her bir rakam (`259,35 Sm³`, `+2.535 TL`, `52.584` saat, `1.731 vs 2.681 TL/MWh`, `06:00` / `486,1 gCO₂/kWh`, `270.175 ton CO₂e`) canlı motor ve `analiz_ozeti.json` çıktılarıyla birebir teyit edildi.
