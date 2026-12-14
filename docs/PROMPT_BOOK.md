@@ -20,7 +20,8 @@
 | `v1.2-canli-anlik-akis-nexus2-qr` | `0b01da9` | Prompt 18 | Canlı anlık fatura toplamı + elektrik/doğalgaz/su ayrı canlı akış paneli, Takım Nexus 2 bilgileri (0 yer tutucu), 3 katmanlı veri mimarisi ve QR kodlu 5 slayt sunum |
 | `v1.3-slayt-duzeni-final` | `a14dddc` | Prompt 19 | 5 slayt akışının istenen tam sıraya göre yeniden düzenlenmesi: 1. Sorun/Proje/Hedef Kitle · 2. COP31 Uyumu · 3. Veri Kullanımı · 4. Çevre & İnsan Katkısı · 5. Son Hâl & Canlı QR Kod |
 | `v1.4-kurum-api-mimarisi` | `26f1367` | Prompt 20 | Fiziksel saat/sayaç okuma yerine doğrudan kurum entegrasyonu (e-Devlet · BEDAŞ · İGDAŞ · İSKİ · EPİAŞ · OSOS) mimarisi, KVKK uyumlu "Örnek/Sentetik Kurum API" şeffaflığı ve jüri Q&A yanıtı |
-| `v1.5-final-5-slayt-pdf` | *(bu sürüm)* | Prompt 21 | Final 3 dakikalık sunum metnine birebir hizalanmış, görsel olarak doğrulanmış tam 5 sayfalık PDF dosyasının (`docs/EkoFatura_Nexus2_Sunum_5Slayt.pdf`) üretilip GitHub'a yüklenmesi |
+| `v1.5-final-5-slayt-pdf` | `3c9e710` | Prompt 21 | Final 3 dakikalık sunum metnine birebir hizalanmış, görsel olarak doğrulanmış tam 5 sayfalık PDF dosyasının (`docs/EkoFatura_Nexus2_Sunum_5Slayt.pdf`) üretilip GitHub'a yüklenmesi |
+| `v1.6-readme-ve-github-aciklama` | *(bu sürüm)* | Prompt 22 | `README.md` tam final güncellemesi (doğrulanmış bulgu tablosu, kurum API mimarisi, doğrudan PDF/canlı linkler) + GitHub repo Description, Website ve Topics meta verilerinin güncellenmesi |
 
 ---
 
@@ -244,3 +245,14 @@
   > *"Son slayt PDF'ini metnimizin sırasına göre ayarla, bir de son PDF hâlini GitHub'a yükle."*
 - **Çıktı Özeti:** `docs/sunum_5_slayt.html` baskı CSS'i (`@media print`, `print-color-adjust: exact`, `.slide:last-of-type`) ve Slayt 3 EPİAŞ grafik etiket konumu düzeltildi; `docs/EkoFatura_Nexus2_Sunum_5Slayt.pdf` üretildi; `docs/SUNUM_SLAYT_PLANI.md` ve `README.md` son 2 dk 45 sn metin + doğrudan PDF bağlantısıyla güncellendi.
 - **Nasıl Doğruladık / Neden Değiştirdik:** Üretilen PDF'in tam **5 sayfa** olduğu hem ikili `/Type /Page` sayımıyla hem de 5 sayfanın tamamının görsel incelemesiyle (fontlar, renkler, grafik, QR kod) teyit edildi (`v1.5-final-5-slayt-pdf`).
+
+---
+
+## Prompt 22 — Final `README.md` ve GitHub Repo Açıklama / Website / Etiket Güncellemesi (`v1.6-readme-ve-github-aciklama`)
+- **Aşama:** Faz 3 (Final GitHub vitrin paketi)
+- **Kullanılan Araç / Model:** Antigravity (Gemini) + GitHub REST API
+- **Amaç:** Jürinin GitHub deposunu açtığında ilk ekranda canlı siteyi, 5 slaytlık PDF'i, doğrulanmış veri bulgularını, doğrudan kurum API mimarisini ve COP31 TA-1 bağlamını tek bakışta görebilmesi için `README.md` ve GitHub depo Description / Website / Topics alanlarını eksiksiz güncellemek.
+- **Prompt Metni:**
+  > *"Direkt GitHub'da README ve Description o yazılı kısmı da her şeyi güncelle."*
+- **Çıktı Özeti:** `README.md` son hâline (canlı linkler, PDF bağlantısı, doğrulanmış KPI özet tablosu, kurum API mimarisi, 16 Git sürümü) getirildi; GitHub depo meta verileri (`description`, `homepage`, `topics`) güncellendi.
+- **Nasıl Doğruladık / Neden Değiştirdik:** Canlı GitHub API yanıtıyla depo açıklaması, ana web adresi ve konu etiketlerinin işlendiği doğrulandı (`v1.6-readme-ve-github-aciklama`).
