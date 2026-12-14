@@ -1,4 +1,4 @@
-// EkoFatura v2 — Liquid Glass Edition (e-Devlet Demo Akışı + ui1/ui2 Görselleştirmeler)
+// EkoFatura v2 — Architectural Liquid Glass (Outfit + Minimal Icons + Real EPİAŞ/OWID/ERA5)
 
 const fmtNum = (n, dec = 0) =>
   Number(n || 0).toLocaleString("tr-TR", { minimumFractionDigits: dec, maximumFractionDigits: dec });
@@ -6,9 +6,7 @@ const fmtTL = (n) => `${fmtNum(n, 0)} TL`;
 
 let profiller = [];
 let seciliProfilId = "aile";
-let aktifProfil = null;
 let cihazKatalog = [];
-let analizVerisi = null;
 let sonSayac = null;
 let sonTersine = null;
 let sonCihaz = null;
@@ -26,7 +24,6 @@ const els = {
   katilim:  document.getElementById("in-katilim"),
 };
 
-// --- EKRAN / SEKME / TEMA ---
 function switchView(viewId) {
   document.querySelectorAll(".nav-item[data-view]").forEach((b) =>
     b.classList.toggle("active", b.dataset.view === viewId)
@@ -40,10 +37,9 @@ function toggleTheme() {
   const html = document.documentElement;
   const dark = html.getAttribute("data-theme") === "dark";
   html.setAttribute("data-theme", dark ? "light" : "dark");
-  document.getElementById("btn-theme").textContent = dark ? "🌙 Koyu" : "☀️ Açık";
+  document.getElementById("theme-lbl").textContent = dark ? "Koyu" : "Açık";
 }
 
-// --- SOFT e-DEVLET GİRİŞ AKIŞI (KVKK GÜVENLİ DEMO) ---
 function renderAuthProfiller() {
   const list = document.getElementById("auth-profile-list");
   list.innerHTML = "";
@@ -54,7 +50,7 @@ function renderAuthProfiller() {
     btn.innerHTML = `
       <div class="po-top">
         <span>${p.ad}</span>
-        <span style="color:var(--edevlet); font-size:12px;">Bütçe: ${fmtTL(p.butce)}</span>
+        <span style="color:var(--edevlet); font-size:12.5px; font-weight:400;">Bütçe ${fmtTL(p.butce)}</span>
       </div>
       <div class="po-sub">${p.etiket} · ${p.ilce}</div>
       <div class="po-tags">${p.abonelikler.map((a) => `<span class="po-tag">${a}</span>`).join("")}</div>
@@ -68,7 +64,6 @@ function renderAuthProfiller() {
 }
 
 function yukleProfil(profil, isGuest = false) {
-  aktifProfil = profil;
   els.elektrik.value = profil.elektrik;
   els.dogalgaz.value = profil.dogalgaz;
   els.su.value = profil.su;
@@ -95,8 +90,8 @@ function yukleProfil(profil, isGuest = false) {
   document.getElementById("top-avatar").textContent = isGuest ? "MS" : initials;
   document.getElementById("top-user-name").textContent = isGuest ? "Misafir Hane (Sayaç Girişi)" : profil.ad;
   document.getElementById("top-user-sub").textContent = `${profil.ilce} · ${profil.kisi} Kişi`;
-  document.getElementById("top-auth-badge").textContent = isGuest ? "Manuel Sayaç Modu" : "e-Devlet Bağlı ✓ (Demo)";
-  document.getElementById("hero-greet").textContent = isGuest ? "Merhaba, Misafir!" : `Merhaba, ${profil.ad.replace(" (Demo)", "")}!`;
+  document.getElementById("top-auth-badge").textContent = isGuest ? "Manuel Sayaç" : "e-Devlet Bağlı (Demo)";
+  document.getElementById("hero-greet").textContent = isGuest ? "Merhaba, Misafir" : `Merhaba, ${profil.ad.replace(" (Demo)", "")}`;
 
   document.querySelectorAll(".glass-btn[data-quick]").forEach((b) =>
     b.classList.toggle("active", b.dataset.quick === profil.id)
@@ -104,23 +99,22 @@ function yukleProfil(profil, isGuest = false) {
 }
 
 async function baslatEDevletGiris() {
-  const consent = document.getElementById("auth-consent");
-  if (!consent.checked) {
+  if (!document.getElementById("auth-consent").checked) {
     alert("Devam etmek için demo abonelik okuma onay kutusunu işaretleyin.");
     return;
   }
   const btn = document.getElementById("btn-edevlet-connect");
   const steps = document.getElementById("sync-steps");
   btn.disabled = true;
-  btn.textContent = "Bağlanıyor...";
+  btn.textContent = "Abonelikler doğrulanıyor...";
   steps.classList.add("visible");
 
   ["step-1", "step-2", "step-3"].forEach((id) => document.getElementById(id).classList.remove("done"));
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
-  await wait(320); document.getElementById("step-1").classList.add("done");
-  await wait(380); document.getElementById("step-2").classList.add("done");
-  await wait(380); document.getElementById("step-3").classList.add("done");
-  await wait(260);
+  await wait(300); document.getElementById("step-1").classList.add("done");
+  await wait(340); document.getElementById("step-2").classList.add("done");
+  await wait(340); document.getElementById("step-3").classList.add("done");
+  await wait(220);
 
   const p = profiller.find((x) => x.id === seciliProfilId) || profiller[0];
   yukleProfil(p, false);
@@ -130,19 +124,17 @@ async function baslatEDevletGiris() {
   document.getElementById("app-shell").classList.add("visible");
   switchView("overview");
   btn.disabled = false;
-  btn.innerHTML = "<span>🔐 e-Devlet ile Güvenli Bağlan (Demo)</span>";
+  btn.innerHTML = `<svg class="ic" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span>e-Devlet ile Güvenli Bağlan (Demo)</span>`;
 }
 
 async function misafirGiris() {
-  const p = profiller[0];
-  yukleProfil(p, true);
+  yukleProfil(profiller[0], true);
   await Promise.all([guncelleGenel(), guncelleSayac(), guncelleTersineButce(), guncelleCihazlar()]);
   document.getElementById("auth-screen").classList.add("hidden");
   document.getElementById("app-shell").classList.add("visible");
   switchView("meter");
 }
 
-// --- ANA HESAPLAMA & BENTO GÜNCELLEME ---
 async function guncelleGenel() {
   document.getElementById("val-el").textContent = els.elektrik.value;
   document.getElementById("val-dg").textContent = els.dogalgaz.value;
@@ -165,7 +157,6 @@ async function guncelleGenel() {
   const d = await (await fetch(`/api/hesapla?${qs}`)).json();
   const { elektrik: el, dogalgaz: dg, su, ozet, tasarruf_simulasyonu: ts, istanbul_etki: ist, oneriler } = d;
 
-  // Eko Skor (0-100) + 3D Liquid Glass Orb rengi
   let skor = 92;
   if (ozet.butce_orani_pct > 100) skor -= 28;
   else if (ozet.butce_orani_pct > 85) skor -= 12;
@@ -176,26 +167,25 @@ async function guncelleGenel() {
   skor = Math.max(25, Math.min(98, skor));
 
   const orb = document.getElementById("energy-orb");
-  orb.className = "energy-orb " + (ozet.butce_durum === "AŞILDI" || dg.kademe_ucurum_farki_tl > 0 ? "danger" : ozet.butce_durum === "RİSKLİ" ? "warn" : "");
+  orb.className = "energy-orb " + (ozet.butce_durum === "AŞILDI" || dg.kademe_ucurum_farki_tl > 0 ? "danger" : ozet.butce_durum === "RİSKLİ" ? "" : "safe");
   document.getElementById("orb-score").textContent = skor;
-  document.getElementById("float-status").textContent = ozet.butce_durum;
-  document.getElementById("float-kota").textContent = `${fmtNum(ozet.kalan_gunluk_kota_tl)} TL`;
+  const durumEtiket = ozet.butce_durum === "AŞILDI" ? "Aşıldı" : ozet.butce_durum === "RİSKLİ" ? "Riskli" : "Güvenli";
+  document.getElementById("float-status").textContent = durumEtiket;
+  document.getElementById("float-kota").innerHTML = `${fmtNum(ozet.kalan_gunluk_kota_tl)}<span>TL</span>`;
   document.getElementById("hero-sub").textContent =
     ozet.kalan_butce_tl >= 0
-      ? `Aylık ${fmtTL(ozet.butce_limiti_tl)} bütçene ${fmtTL(ozet.kalan_butce_tl)} pay var. Kalan ${ozet.kalan_gun} günde günlük max ${fmtNum(ozet.kalan_gunluk_kota_tl)} TL harcayabilirsin.`
-      : `Dikkat! Aylık ${fmtTL(ozet.butce_limiti_tl)} bütçeni ${fmtTL(Math.abs(ozet.kalan_butce_tl))} aşıyorsun. Kademe önerilerine göz at.`;
+      ? `Aylık ${fmtTL(ozet.butce_limiti_tl)} bütçende ${fmtTL(ozet.kalan_butce_tl)} pay var. Kalan ${ozet.kalan_gun} günde günlük en fazla ${fmtNum(ozet.kalan_gunluk_kota_tl)} TL harcayabilirsin.`
+      : `Aylık ${fmtTL(ozet.butce_limiti_tl)} bütçen ${fmtTL(Math.abs(ozet.kalan_butce_tl))} aşılıyor. Kademe önerilerini inceleyerek faturayı dengeleyebilirsin.`;
 
-  // 2x2 Metrikler
   document.getElementById("t-toplam").innerHTML = `${fmtNum(ozet.toplam_tl)}<span>TL</span>`;
-  document.getElementById("t-toplam-sub").textContent = `Bütçe kullanımı: %${fmtNum(ozet.butce_orani_pct, 1)} (${ozet.butce_durum})`;
+  document.getElementById("t-toplam-sub").textContent = `Bütçe kullanımı: %${fmtNum(ozet.butce_orani_pct, 1)} · ${durumEtiket}`;
   document.getElementById("t-kisi").innerHTML = `${fmtNum(ozet.kisi_basi_tl)}<span>TL</span>`;
   document.getElementById("t-kisi-sub").textContent = `${ozet.kisi_sayisi} kişi adil paylaşım`;
   document.getElementById("t-co2").innerHTML = `${fmtNum(ozet.toplam_co2_kg)}<span>kg</span>`;
-  document.getElementById("t-co2-sub").textContent = `Dengelemek için ~${fmtNum(ozet.hane_agac_esdegeri_yillik)} ağaç/yıl`;
-  document.getElementById("t-kazanc").innerHTML = `${fmtNum(ts.aylik_kazanc_tl)}<span>TL/ay</span>`;
+  document.getElementById("t-co2-sub").textContent = `Yıllık ~${fmtNum(ozet.hane_agac_esdegeri_yillik)} ağaç eşdeğeri`;
+  document.getElementById("t-kazanc").innerHTML = `${fmtNum(ts.aylik_kazanc_tl)}<span>TL</span>`;
   document.getElementById("t-kazanc-sub").textContent = `Yılda ${fmtTL(ts.yillik_kazanc_tl)} · ${fmtNum(ts.yillik_co2_azaltim_kg)} kg CO₂e`;
 
-  // Bubble Breakdown (ui2)
   const top = Math.max(ozet.toplam_tl, 1);
   const pDg = Math.round((dg.tutar_tl / top) * 100);
   const pEl = Math.round((el.tutar_tl / top) * 100);
@@ -211,21 +201,19 @@ async function guncelleGenel() {
   document.getElementById("bar-dg").style.width = `${pDg}%`;
   document.getElementById("bar-el").style.width = `${pEl}%`;
   document.getElementById("bar-su").style.width = `${pSu}%`;
-  document.getElementById("lim-dg").textContent = dg.kademe_ucurum_farki_tl > 0 ? "UÇURUM AŞILDI!" : `${fmtNum(dg.sinira_kalan_sm3, 0)} Sm³ kaldı`;
+  document.getElementById("lim-dg").textContent = dg.kademe_ucurum_farki_tl > 0 ? "Sınır aşıldı" : `${fmtNum(dg.sinira_kalan_sm3, 0)} Sm³ kaldı`;
   document.getElementById("lim-el").textContent = el.kwh > 240 ? "2. kademe" : `${fmtNum(240 - el.kwh)} kWh kaldı`;
   document.getElementById("lim-su").textContent = su.m3 > 15 ? "2. kademe" : `${fmtNum(15 - su.m3)} m³ kaldı`;
 
-  // Slider altları
   document.getElementById("tl-el").textContent = fmtTL(el.tutar_tl);
   document.getElementById("tl-dg").textContent = fmtTL(dg.tutar_tl);
   document.getElementById("tl-su").textContent = fmtTL(su.tutar_tl);
 
-  // Uyarılar & rozet sayısı
   const alarmSayisi = (el.kademe_asim_riski ? 1 : 0) + (dg.kademe_asim_riski ? 1 : 0) + (su.kademe_asim_riski ? 1 : 0);
   document.getElementById("nav-alarm-count").textContent = alarmSayisi;
   document.getElementById("bell-count").textContent = alarmSayisi;
   document.getElementById("side-promo-text").textContent =
-    `%${ts.hedef_pct} tasarruf + yeşil saat ile yılda ${fmtTL(ts.yillik_kazanc_tl)} ve ${fmtNum(ts.yillik_co2_azaltim_kg)} kg CO₂e kurtarabilirsin.`;
+    `%${ts.hedef_pct} tasarruf ile yılda ${fmtTL(ts.yillik_kazanc_tl)} ve ${fmtNum(ts.yillik_co2_azaltim_kg)} kg CO₂e kurtarabilirsin.`;
 
   const list = document.getElementById("alert-list");
   list.innerHTML = "";
@@ -236,17 +224,15 @@ async function guncelleGenel() {
     list.appendChild(div);
   });
 
-  // İstanbul Etkisi
   document.getElementById("ist-hane-badge").textContent = `${fmtNum(ist.katilim_hane)} hane (%${ist.katilim_pct})`;
   document.getElementById("val-katilim-hane").textContent = fmtNum(ist.katilim_hane);
   document.getElementById("ist-mwh").textContent = fmtNum(ist.yillik_elektrik_tasarruf_mwh);
   document.getElementById("ist-dg").textContent = fmtNum(ist.yillik_dogalgaz_tasarruf_sm3);
   document.getElementById("ist-su").textContent = fmtNum(ist.yillik_su_tasarruf_m3);
-  document.getElementById("ist-co2").textContent = `${fmtNum(ist.yillik_co2_azaltim_ton)} t`;
-  document.getElementById("ist-agac").textContent = `≈ ${fmtNum(ist.esdeger_agac)} ağaç/yıl`;
+  document.getElementById("ist-co2").innerHTML = `${fmtNum(ist.yillik_co2_azaltim_ton)}<span>ton</span>`;
+  document.getElementById("ist-agac").textContent = `~${fmtNum(ist.esdeger_agac)} ağaç / yıl`;
 }
 
-// --- SAYAÇ & TERSİNE BÜTÇE & CİHAZLAR ---
 async function guncelleSayac() {
   const qs = new URLSearchParams({
     el_ilk: document.getElementById("m-el-ilk").value,
@@ -262,12 +248,12 @@ async function guncelleSayac() {
   sonSayac = await (await fetch(`/api/sayac?${qs}`)).json();
   const g = sonSayac.gerceklesen, p = sonSayac.ay_sonu_tahmin;
   document.getElementById("m-simdi-tl").textContent = fmtTL(g.toplam_tl);
-  document.getElementById("m-simdi-detay").textContent = `⚡ ${g.elektrik_kwh} kWh · 🔥 ${g.dogalgaz_sm3} Sm³ · 💧 ${g.su_m3} m³`;
+  document.getElementById("m-simdi-detay").textContent = `${g.elektrik_kwh} kWh · ${g.dogalgaz_sm3} Sm³ · ${g.su_m3} m³`;
   document.getElementById("m-proj-tl").textContent = fmtTL(p.toplam_tl);
-  document.getElementById("m-proj-detay").textContent = `⚡ ${p.elektrik_kwh} kWh · 🔥 ${p.dogalgaz_sm3} Sm³ · 💧 ${p.su_m3} m³`;
+  document.getElementById("m-proj-detay").textContent = `${p.elektrik_kwh} kWh · ${p.dogalgaz_sm3} Sm³ · ${p.su_m3} m³`;
   const u = document.getElementById("m-ucurum-uyari");
   u.style.display = p.dogalgaz_ucurum_riski ? "block" : "none";
-  if (p.dogalgaz_ucurum_riski) u.textContent = `⚠️ Bu hızla ay sonunda ${p.dogalgaz_sm3} Sm³ ile doğalgaz kademe uçurumuna giriyorsunuz!`;
+  if (p.dogalgaz_ucurum_riski) u.textContent = `Mevcut hızla ay sonunda ${p.dogalgaz_sm3} Sm³ ile doğalgaz kademe sınırını aşıyorsunuz; tüm fatura 26,33 TL/Sm³ üzerinden hesaplanabilir.`;
 }
 
 async function guncelleTersineButce() {
@@ -283,9 +269,9 @@ async function guncelleTersineButce() {
   document.getElementById("tb-kisi-tl").textContent = fmtTL(sonTersine.kisi_basi_tl);
   document.getElementById("tb-gun-tl").textContent = `${fmtNum(sonTersine.gunluk_max_tl)} TL`;
   document.getElementById("tb-co2").textContent = `${fmtNum(sonTersine.max_co2_kg)} kg`;
-  document.getElementById("tb-el-out").innerHTML = `<strong>⚡ Elektrik (${fmtTL(sonTersine.elektrik.butce_tl)}):</strong> Max <strong>${sonTersine.elektrik.max_kwh} kWh/ay</strong> — ${sonTersine.elektrik.not}`;
-  document.getElementById("tb-dg-out").innerHTML = `<strong>🔥 Doğalgaz (${fmtTL(sonTersine.dogalgaz.butce_tl)}):</strong> Max <strong>${sonTersine.dogalgaz.max_sm3} Sm³/ay</strong> — ${sonTersine.dogalgaz.not}`;
-  document.getElementById("tb-su-out").innerHTML = `<strong>💧 Su (${fmtTL(sonTersine.su.butce_tl)}):</strong> Max <strong>${sonTersine.su.max_m3} m³/ay</strong> (${fmtNum(sonTersine.su.gunluk_max_litre)} L/gün) — ${sonTersine.su.not}`;
+  document.getElementById("tb-el-out").innerHTML = `<strong>Elektrik (${fmtTL(sonTersine.elektrik.butce_tl)}):</strong> En fazla <strong>${sonTersine.elektrik.max_kwh} kWh/ay</strong> — ${sonTersine.elektrik.not}`;
+  document.getElementById("tb-dg-out").innerHTML = `<strong>Doğalgaz (${fmtTL(sonTersine.dogalgaz.butce_tl)}):</strong> En fazla <strong>${sonTersine.dogalgaz.max_sm3} Sm³/ay</strong> — ${sonTersine.dogalgaz.not}`;
+  document.getElementById("tb-su-out").innerHTML = `<strong>Su (${fmtTL(sonTersine.su.butce_tl)}):</strong> En fazla <strong>${sonTersine.su.max_m3} m³/ay</strong> (${fmtNum(sonTersine.su.gunluk_max_litre)} L/gün) — ${sonTersine.su.not}`;
 }
 
 function renderCihazTablosu() {
@@ -294,7 +280,7 @@ function renderCihazTablosu() {
   cihazKatalog.forEach((c) => {
     const tr = document.createElement("tr");
     tr.innerHTML = `
-      <td><strong>${c.ad}</strong><br><small style="color:var(--muted)">${c.kwh_birim} kWh</small></td>
+      <td><span style="font-weight:500;">${c.ad}</span><br><small style="color:var(--muted); font-weight:300;">${c.kwh_birim} kWh</small></td>
       <td><input type="number" class="dev-adet" data-id="${c.id}" min="0" max="80" value="${c.varsayilan_adet}" /></td>
       <td>
         <select class="dev-dilim" data-id="${c.id}">
@@ -332,7 +318,7 @@ async function guncelleCihazlar() {
 
   sonCihaz.cihazlar.forEach((c) => {
     document.getElementById(`dev-kwh-${c.id}`).textContent = `${c.aylik_kwh} kWh`;
-    document.getElementById(`dev-tl-${c.id}`).innerHTML = `<strong>${fmtTL(c.mevcut_tl)}</strong>` + (c.kazanc_tl > 0 ? `<br><small style="color:var(--emerald)">-${fmtTL(c.kazanc_tl)}</small>` : "");
+    document.getElementById(`dev-tl-${c.id}`).innerHTML = `${fmtTL(c.mevcut_tl)}` + (c.kazanc_tl > 0 ? `<br><small style="color:var(--emerald)">-${fmtTL(c.kazanc_tl)}</small>` : "");
   });
   document.getElementById("kombi-sm3-sub").textContent = `${sonCihaz.kombi.eski_sm3} → ${sonCihaz.kombi.yeni_sm3} Sm³ (-${sonCihaz.kombi.co2_kazanc_kg} kg CO₂e)`;
   document.getElementById("kombi-tl-sub").textContent = `+${fmtTL(sonCihaz.kombi.kazanc_tl)}/ay`;
@@ -345,9 +331,7 @@ async function guncelleCihazlar() {
     `<strong>Toplam Cihaz Yükü:</strong> ${sonCihaz.toplam_aylik_kwh} kWh/ay · Yıllık potansiyel tasarruf: <strong>${fmtTL(sonCihaz.toplam_yillik_kazanc_tl)}</strong>.`;
 }
 
-// --- ui1 & ui2 ESİNLİ ÖZEL SVG GRAFİKLER ---
-
-// ui1 tarzı turuncu/mercan nokta-sütun (Dot-Matrix) EPİAŞ 24 saat grafiği
+// ui1 tarzı nokta-sütun EPİAŞ grafiği
 function renderDotEpiasChart(epias) {
   const rows = epias.saatlik_profil;
   const W = 400, H = 190, padL = 14, padR = 14, padT = 14, padB = 24;
@@ -355,38 +339,38 @@ function renderDotEpiasChart(epias) {
   const maxP = Math.max(...rows.map((r) => r.avg_ptf_try_mwh_2023));
   const stepX = (W - padL - padR) / rows.length;
 
-  let svg = `<svg viewBox="0 0 ${W} ${H}">`;
+  let svg = `<svg viewBox="0 0 ${W} ${H}" style="font-family:var(--font-main);">`;
   rows.forEach((r, idx) => {
     const cx = padL + idx * stepX + stepX / 2;
     const norm = (r.avg_ptf_try_mwh_2023 - minP) / Math.max(maxP - minP, 1);
     const dots = 2 + Math.round(norm * 6);
-    const col = r.epdk_2026_tl_kwh >= 7 ? "#f97343" : r.epdk_2026_tl_kwh >= 4 ? "#fb923c" : "#10b981";
+    const col = r.epdk_2026_tl_kwh >= 7 ? "#ee6a33" : r.epdk_2026_tl_kwh >= 4 ? "#f3925e" : "#10a37f";
     for (let d = 0; d < dots; d++) {
       const cy = H - padB - 10 - d * 17;
-      const op = 0.45 + (d / dots) * 0.55;
-      svg += `<circle cx="${cx.toFixed(1)}" cy="${cy}" r="5.3" fill="${col}" opacity="${op.toFixed(2)}">
+      const op = 0.42 + (d / dots) * 0.58;
+      svg += `<circle cx="${cx.toFixed(1)}" cy="${cy}" r="5.1" fill="${col}" opacity="${op.toFixed(2)}">
         <title>${r.label} | PTF: ${fmtNum(r.avg_ptf_try_mwh_2023)} TL/MWh | EPDK: ${r.epdk_2026_tl_kwh} TL/kWh | Yenilenebilir: %${r.renewables_share_2023_pct}</title>
       </circle>`;
     }
     if (idx % 4 === 0) {
-      svg += `<text x="${cx.toFixed(1)}" y="${H - 6}" text-anchor="middle" font-size="9.5" fill="var(--muted)">${r.hour}:00</text>`;
+      svg += `<text x="${cx.toFixed(1)}" y="${H - 6}" text-anchor="middle" font-size="9.5" font-weight="300" fill="var(--muted)">${r.hour}:00</text>`;
     }
   });
   svg += `</svg>`;
   document.getElementById("chart-dot-epias").innerHTML = svg;
 }
 
-// ui2 tarzı Koyu Kart + Çapraz Taralı (Hatched) & Lime/Lavender Barlar (İstanbul 12 Ay)
+// ui2 tarzı Koyu Taralı + Lime/Lavanta İklim Grafiği
 function renderDarkClimateChart(ist, targetId) {
   const rows = ist.aylik_iklim;
   const W = 400, H = 185, padL = 12, padR = 12, padT = 14, padB = 26;
   const maxHdd = Math.max(...rows.map((r) => r.heating_degree_days), 1);
   const stepX = (W - padL - padR) / rows.length;
 
-  let svg = `<svg viewBox="0 0 ${W} ${H}">
+  let svg = `<svg viewBox="0 0 ${W} ${H}" style="font-family:var(--font-main);">
     <defs>
       <pattern id="hatch-${targetId}" width="6" height="6" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
-        <line x1="0" y1="0" x2="0" y2="6" stroke="rgba(213,246,88,0.28)" stroke-width="2" />
+        <line x1="0" y1="0" x2="0" y2="6" stroke="rgba(213,246,88,0.24)" stroke-width="2" />
       </pattern>
     </defs>`;
 
@@ -397,16 +381,16 @@ function renderDarkClimateChart(ist, targetId) {
     const y = H - padB - bh;
     const isPeak = r.month === 12 || r.month === 1;
     const fill = r.month === 12 ? "#d5f658" : r.month === 1 ? "#b9afff" : `url(#hatch-${targetId})`;
-    svg += `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" rx="7" fill="${fill}" stroke="${isPeak ? "none" : "rgba(255,255,255,0.12)"}">
-      <title>${r.label} | Sıcaklık: ${r.avg_temp_c}°C | Isıtma HDD: ${r.heating_degree_days} | Soğutma CDD: ${r.cooling_degree_days}</title>
+    svg += `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" rx="7" fill="${fill}" stroke="${isPeak ? "none" : "rgba(255,255,255,0.1)"}">
+      <title>${r.label} | Sıcaklık: ${r.avg_temp_c}°C | Isıtma HDD: ${r.heating_degree_days}</title>
     </rect>`;
-    svg += `<text x="${(x + bw / 2).toFixed(1)}" y="${H - 7}" text-anchor="middle" font-size="9.5" fill="${isPeak ? "#fff" : "#94a3b8"}" font-weight="${isPeak ? "700" : "500"}">${r.label}</text>`;
+    svg += `<text x="${(x + bw / 2).toFixed(1)}" y="${H - 7}" text-anchor="middle" font-size="9.5" fill="${isPeak ? "#fff" : "#8c95a0"}" font-weight="${isPeak ? "500" : "300"}">${r.label}</text>`;
   });
   svg += `</svg>`;
   document.getElementById(targetId).innerHTML = svg;
 }
 
-// ui1 tarzı ECG/Nabız Çizgisi (EPİAŞ 24 Saatlik Yük ve PTF Dalga Formu)
+// ui1 tarzı ECG / Nabız Dalga Formu
 function renderEcgEpias(epias) {
   const rows = epias.saatlik_profil;
   const W = 520, H = 235, padL = 42, padR = 20, padT = 20, padB = 30;
@@ -414,34 +398,33 @@ function renderEcgEpias(epias) {
   const maxP = Math.max(...rows.map((r) => r.avg_ptf_try_mwh_2023)) * 1.06;
   const stepX = (W - padL - padR) / (rows.length - 1);
 
-  let svg = `<svg viewBox="0 0 ${W} ${H}">`;
+  let svg = `<svg viewBox="0 0 ${W} ${H}" style="font-family:var(--font-main);">`;
   for (let i = 0; i <= 4; i++) {
     const y = padT + ((H - padT - padB) * i) / 4;
     const val = Math.round(maxP - ((maxP - minP) * i) / 4);
     svg += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="var(--grid-line)" />`;
-    svg += `<text x="${padL - 6}" y="${y + 4}" text-anchor="end" font-size="10" fill="var(--muted)">${val}</text>`;
+    svg += `<text x="${padL - 6}" y="${y + 4}" text-anchor="end" font-size="10" font-weight="300" fill="var(--muted)">${val}</text>`;
   }
 
-  const pts = rows.map((r, i) => {
-    const x = padL + i * stepX;
-    const y = padT + (1 - (r.avg_ptf_try_mwh_2023 - minP) / (maxP - minP)) * (H - padT - padB);
-    return { x, y, r };
-  });
+  const pts = rows.map((r, i) => ({
+    x: padL + i * stepX,
+    y: padT + (1 - (r.avg_ptf_try_mwh_2023 - minP) / (maxP - minP)) * (H - padT - padB),
+    r,
+  }));
 
   const pathD = pts.map((p, i) => `${i === 0 ? "M" : "L"}${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ");
-  svg += `<path d="${pathD}" fill="none" stroke="#f97343" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />`;
-
+  svg += `<path d="${pathD}" fill="none" stroke="#ee6a33" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />`;
   pts.forEach((p, i) => {
     const isKey = p.r.hour === 12 || p.r.hour === 20;
-    svg += `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${isKey ? 6 : 3}" fill="${p.r.hour === 12 ? "#10b981" : "#f97343"}">
+    svg += `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${isKey ? 5.5 : 2.6}" fill="${p.r.hour === 12 ? "#10a37f" : "#ee6a33"}">
       <title>${p.r.label} | PTF: ${fmtNum(p.r.avg_ptf_try_mwh_2023)} TL/MWh | CO₂: ${p.r.co2_intensity_2023_g_kwh} g/kWh</title>
     </circle>`;
-    if (i % 3 === 0) svg += `<text x="${p.x.toFixed(1)}" y="${H - 8}" text-anchor="middle" font-size="10" fill="var(--muted)">${p.r.label}</text>`;
+    if (i % 3 === 0) svg += `<text x="${p.x.toFixed(1)}" y="${H - 8}" text-anchor="middle" font-size="10" font-weight="300" fill="var(--muted)">${p.r.label}</text>`;
   });
   svg += `</svg>`;
   document.getElementById("chart-ecg-epias").innerHTML = svg;
   document.getElementById("ana-epias-note").innerHTML =
-    `<strong>52.584 Saatlik Gerçek Analiz:</strong> Yeşil nokta (12:00) en ucuz toptan fiyat <strong>1.731 TL/MWh</strong>; turuncu zirve (20:00) <strong>2.681 TL/MWh (+%54,9)</strong>.`;
+    `<strong style="font-weight:500; color:var(--text);">52.584 Saatlik Gerçek Analiz:</strong> Yeşil nokta (12:00) en ucuz toptan fiyat 1.731 TL/MWh; turuncu zirve (20:00) 2.681 TL/MWh (+%54,9).`;
 }
 
 function renderOwidFull(owid) {
@@ -450,11 +433,11 @@ function renderOwidFull(owid) {
   const plotW = W - padL - padR, plotH = H - padT - padB;
   const stepX = plotW / Math.max(rows.length - 1, 1);
 
-  let svg = `<svg viewBox="0 0 ${W} ${H}">`;
+  let svg = `<svg viewBox="0 0 ${W} ${H}" style="font-family:var(--font-main);">`;
   for (let i = 0; i <= 4; i++) {
     const y = padT + (plotH * i) / 4;
     svg += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="var(--grid-line)" />`;
-    svg += `<text x="${padL - 6}" y="${y + 4}" text-anchor="end" font-size="10" fill="var(--muted)">%${Math.round(60 * (1 - i / 4))}</text>`;
+    svg += `<text x="${padL - 6}" y="${y + 4}" text-anchor="end" font-size="10" font-weight="300" fill="var(--muted)">%${Math.round(60 * (1 - i / 4))}</text>`;
   }
 
   const renPts = [], solPts = [];
@@ -462,16 +445,16 @@ function renderOwidFull(owid) {
     const x = padL + i * stepX;
     renPts.push(`${x.toFixed(1)},${(padT + plotH - (r.renewables_share_pct / 60) * plotH).toFixed(1)}`);
     solPts.push(`${x.toFixed(1)},${(padT + plotH - (r.solar_share_pct / 60) * plotH).toFixed(1)}`);
-    if (i % 3 === 0 || i === rows.length - 1) svg += `<text x="${x.toFixed(1)}" y="${H - 8}" text-anchor="middle" font-size="10" fill="var(--muted)">${r.year}</text>`;
+    if (i % 3 === 0 || i === rows.length - 1) svg += `<text x="${x.toFixed(1)}" y="${H - 8}" text-anchor="middle" font-size="10" font-weight="300" fill="var(--muted)">${r.year}</text>`;
   });
-  svg += `<polygon points="${padL},${padT + plotH} ${solPts.join(" ")} ${(padL + plotW).toFixed(1)},${padT + plotH}" fill="rgba(213,246,88,0.45)" />`;
-  svg += `<polyline fill="none" stroke="#10b981" stroke-width="3" points="${renPts.join(" ")}" />`;
-  svg += `<polyline fill="none" stroke="#f97343" stroke-width="2.6" points="${solPts.join(" ")}" />`;
+  svg += `<polygon points="${padL},${padT + plotH} ${solPts.join(" ")} ${(padL + plotW).toFixed(1)},${padT + plotH}" fill="rgba(213,246,88,0.42)" />`;
+  svg += `<polyline fill="none" stroke="#10a37f" stroke-width="2.6" points="${renPts.join(" ")}" />`;
+  svg += `<polyline fill="none" stroke="#ee6a33" stroke-width="2.2" points="${solPts.join(" ")}" />`;
   svg += `</svg>`;
   document.getElementById("chart-owid-full").innerHTML = svg;
   const last = rows[rows.length - 1];
   document.getElementById("ana-owid-note").innerHTML =
-    `<strong>COP31 Dönüşümü:</strong> Türkiye'de güneş payı 2021→${last.year} arasında <strong>%4,05 → %${last.solar_share_pct}</strong>'e sıçradı; toplam yenilenebilir payı <strong>%${last.renewables_share_pct}</strong>.`;
+    `<strong style="font-weight:500; color:var(--text);">COP31 Dönüşümü:</strong> Türkiye'de güneş payı 2021–${last.year} arasında %4,05'ten %${last.solar_share_pct}'e çıktı; toplam yenilenebilir payı %${last.renewables_share_pct}.`;
 }
 
 async function init() {
@@ -481,7 +464,6 @@ async function init() {
     fetch("/api/cihaz-katalogu").then((r) => r.json()),
   ]);
   profiller = prof;
-  analizVerisi = analiz;
   cihazKatalog = katalog;
 
   renderAuthProfiller();
@@ -494,9 +476,8 @@ async function init() {
 
   const cold = analiz.istanbul_iklim.aylik_iklim.reduce((a, b) => (a.heating_degree_days > b.heating_degree_days ? a : b));
   document.getElementById("ana-ist-note").innerHTML =
-    `<strong>İstanbul 8.760 Saatlik ERA5 Bulgusu:</strong> En yüksek ısıtma yükü <strong>${cold.label} (${cold.avg_temp_c}°C, ${cold.heating_degree_days} HDD)</strong> ve <strong>Aralık</strong> ayında oluşur — İGDAŞ 259,35 Sm³ kademe uçurumu tam bu dönemde devreye girer.`;
+    `<strong style="font-weight:500; color:#fff;">İstanbul 8.760 Saatlik ERA5 Bulgusu:</strong> En yüksek ısıtma yükü ${cold.label} (${cold.avg_temp_c}°C, ${cold.heating_degree_days} HDD) ve Aralık ayında oluşur — İGDAŞ 259,35 Sm³ sınırı bu dönemde kritikleşir.`;
 
-  // Event listeners
   document.getElementById("btn-edevlet-connect").addEventListener("click", baslatEDevletGiris);
   document.getElementById("btn-guest-enter").addEventListener("click", misafirGiris);
   document.getElementById("btn-reopen-auth").addEventListener("click", () => {
