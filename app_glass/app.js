@@ -179,25 +179,41 @@ async function guncelleGenel() {
 
   document.getElementById("t-toplam").innerHTML = `${fmtNum(ozet.toplam_tl)}<span>TL</span>`;
   document.getElementById("t-toplam-sub").textContent = `Bütçe kullanımı: %${fmtNum(ozet.butce_orani_pct, 1)} · ${durumEtiket}`;
-  document.getElementById("t-kisi").innerHTML = `${fmtNum(ozet.kisi_basi_tl)}<span>TL</span>`;
-  document.getElementById("t-kisi-sub").textContent = `${ozet.kisi_sayisi} kişi adil paylaşım`;
-  document.getElementById("t-co2").innerHTML = `${fmtNum(ozet.toplam_co2_kg)}<span>kg</span>`;
-  document.getElementById("t-co2-sub").textContent = `Yıllık ~${fmtNum(ozet.hane_agac_esdegeri_yillik)} ağaç eşdeğeri`;
   document.getElementById("t-kazanc").innerHTML = `${fmtNum(ts.aylik_kazanc_tl)}<span>TL</span>`;
   document.getElementById("t-kazanc-sub").textContent = `Yılda ${fmtTL(ts.yillik_kazanc_tl)} · ${fmtNum(ts.yillik_co2_azaltim_kg)} kg CO₂e`;
+
+  // Detaylı Karbon Ayak İzi Kartı
+  const topCo2 = Math.max(ozet.toplam_co2_kg, 0.1);
+  const cDgPct = Math.round((dg.co2_kg / topCo2) * 100);
+  const cElPct = Math.round((el.co2_kg / topCo2) * 100);
+  const cSuPct = Math.max(0, 100 - cDgPct - cElPct);
+  const carKm = Math.round(ozet.toplam_co2_kg / 0.24);
+  document.getElementById("t-co2").innerHTML = `${fmtNum(ozet.toplam_co2_kg)}<span>kg CO₂e / ay</span>`;
+  document.getElementById("t-co2-tree").textContent = `Yıllık ~${fmtNum(ozet.hane_agac_esdegeri_yillik)} ağaç`;
+  document.getElementById("t-co2-km").textContent = `≈ ${fmtNum(carKm)} km araç sürüşü`;
+  document.getElementById("t-co2-save").textContent = `%${ts.hedef_pct} hedefle -${fmtNum(ts.aylik_co2_azaltim_kg)} kg / ay`;
+  document.getElementById("co2-bar-dg").style.width = `${cDgPct}%`;
+  document.getElementById("co2-bar-el").style.width = `${cElPct}%`;
+  document.getElementById("co2-bar-su").style.width = `${Math.max(cSuPct, 2)}%`;
+  document.getElementById("co2-dg").textContent = `${fmtNum(dg.co2_kg)} kg (%${cDgPct})`;
+  document.getElementById("co2-el").textContent = `${fmtNum(el.co2_kg)} kg (%${cElPct})`;
+  document.getElementById("co2-su").textContent = `${fmtNum(su.co2_kg)} kg (%${cSuPct})`;
 
   const top = Math.max(ozet.toplam_tl, 1);
   const pDg = Math.round((dg.tutar_tl / top) * 100);
   const pEl = Math.round((el.tutar_tl / top) * 100);
   const pSu = Math.max(0, 100 - pDg - pEl);
   document.getElementById("bubble-total-pill").textContent = fmtTL(ozet.toplam_tl);
-  document.getElementById("bub-dg").textContent = fmtNum(dg.tutar_tl);
-  document.getElementById("bub-el").textContent = fmtNum(el.tutar_tl);
-  document.getElementById("bub-su").textContent = fmtNum(su.tutar_tl);
+  document.getElementById("bub-dg").innerHTML = `${fmtNum(dg.tutar_tl)}<em>TL</em>`;
+  document.getElementById("bub-el").innerHTML = `${fmtNum(el.tutar_tl)}<em>TL</em>`;
+  document.getElementById("bub-su").innerHTML = `${fmtNum(su.tutar_tl)}<em>TL</em>`;
 
-  document.getElementById("pct-dg").textContent = `${pDg}%`;
-  document.getElementById("pct-el").textContent = `${pEl}%`;
-  document.getElementById("pct-su").textContent = `${pSu}%`;
+  document.getElementById("dist-tl-dg").textContent = fmtTL(dg.tutar_tl);
+  document.getElementById("dist-tl-el").textContent = fmtTL(el.tutar_tl);
+  document.getElementById("dist-tl-su").textContent = fmtTL(su.tutar_tl);
+  document.getElementById("pct-dg").textContent = `(%${pDg})`;
+  document.getElementById("pct-el").textContent = `(%${pEl})`;
+  document.getElementById("pct-su").textContent = `(%${pSu})`;
   document.getElementById("bar-dg").style.width = `${pDg}%`;
   document.getElementById("bar-el").style.width = `${pEl}%`;
   document.getElementById("bar-su").style.width = `${pSu}%`;
@@ -215,16 +231,86 @@ async function guncelleGenel() {
   document.getElementById("side-promo-text").textContent =
     `%${ts.hedef_pct} tasarruf ile yılda ${fmtTL(ts.yillik_kazanc_tl)} ve ${fmtNum(ts.yillik_co2_azaltim_kg)} kg CO₂e kurtarabilirsin.`;
 
+  // Mini Kademe Radar Göstergeleri
+  const setGauge = (prefix, ratio, valTxt, subTxt, isDanger, isWarn) => {
+    document.getElementById(`${prefix}-val`).textContent = valTxt;
+    document.getElementById(`${prefix}-sub`).textContent = subTxt;
+    const fill = document.getElementById(`${prefix}-bar`);
+    fill.style.width = `${Math.min(100, Math.max(4, ratio))}%`;
+    fill.style.background = isDanger ? "#dc2626" : isWarn ? "#ee6a33" : "#10a37f";
+  };
+  const dgSinir = dg.ay_siniri_sm3 || 259.35;
+  setGauge(
+    "rg-dg",
+    (dg.sm3 / dgSinir) * 100,
+    `${fmtNum(dg.sm3)}/${fmtNum(dgSinir)}`,
+    dg.kademe_ucurum_farki_tl > 0 ? `Üst kademe (+${fmtTL(dg.kademe_ucurum_farki_tl)})` : `${fmtNum(dg.sinira_kalan_sm3)} Sm³ kaldı`,
+    dg.kademe_ucurum_farki_tl > 0,
+    dg.kademe_asim_riski
+  );
+  setGauge(
+    "rg-el",
+    (el.kwh / 240) * 100,
+    `${fmtNum(el.kwh)}/240`,
+    el.kwh > 240 ? `2. kademe (+${fmtNum(el.kwh - 240)} kWh)` : `${fmtNum(240 - el.kwh)} kWh kaldı`,
+    el.kwh > 240,
+    el.kwh >= 210
+  );
+  setGauge(
+    "rg-su",
+    (su.m3 / 15) * 100,
+    `${fmtNum(su.m3)}/15 m³`,
+    su.m3 > 15 ? `2. kademe (%52 zam)` : `${fmtNum(15 - su.m3)} m³ kaldı`,
+    su.m3 > 15,
+    su.m3 >= 13
+  );
+
+  // Kademe Radarı ve Öneriler Kartları (Sol Soft Ünlem + Dikey Ayrım)
+  const prettyTitle = (raw) => {
+    const map = {
+      "KRİTİK DOĞALGAZ UÇURUMU": "Kritik Doğalgaz Kademe Sınırı",
+      "DOĞALGAZ SINIRA YAKIN": "Doğalgaz Kademesine Çok Yakın",
+      "ELEKTRİK KADEME UYARISI": "Elektrik 2. Kademe Uyarısı",
+      "SU KADEME UYARISI": "Su (İSKİ) 2. Kademe Uyarısı",
+    };
+    if (map[raw]) return map[raw];
+    if (raw.startsWith("YEŞİL SAAT")) return "Yeşil Saat Fırsatı (EPİAŞ)";
+    return raw.charAt(0) + raw.slice(1).toLocaleLowerCase("tr-TR");
+  };
+
+  let seriousCount = 0;
   const list = document.getElementById("alert-list");
   list.innerHTML = "";
   const exclSvg = `<svg viewBox="0 0 24 24" aria-hidden="true"><line x1="12" y1="7" x2="12" y2="13"/><circle cx="12" cy="17" r="0.8" fill="currentColor"/></svg>`;
   oneriler.forEach((msg) => {
-    const isSerious = msg.startsWith("KRİTİK") || msg.includes("UYARI") || msg.includes("YAKIN");
+    const isCritical = msg.startsWith("KRİTİK");
+    const isSerious = isCritical || msg.includes("UYARI") || msg.includes("YAKIN");
+    if (isSerious) seriousCount += 1;
+    const colonIdx = msg.indexOf(":");
+    const rawHead = colonIdx > 0 ? msg.slice(0, colonIdx).trim() : (isSerious ? "Kademe Uyarısı" : "Tasarruf Önerisi");
+    const body = colonIdx > 0 ? msg.slice(colonIdx + 1).trim() : msg;
+    const tagTxt = isCritical ? "Kritik" : isSerious ? "Dikkat" : "Öneri";
+
     const div = document.createElement("div");
-    div.className = "alert-pill " + (isSerious ? "danger" : "safe");
-    div.innerHTML = `<span class="alert-badge-ic ${isSerious ? "red" : "green"}">${exclSvg}</span><span>${msg}</span>`;
+    div.className = "radar-card " + (isSerious ? "danger" : "safe");
+    div.innerHTML = `
+      <div class="alert-left">
+        <span class="alert-badge-ic ${isSerious ? "red" : "green"}">${exclSvg}</span>
+      </div>
+      <div class="alert-sep" aria-hidden="true"></div>
+      <div class="alert-body">
+        <div class="alert-top">
+          <span class="alert-title">${prettyTitle(rawHead)}</span>
+          <span class="alert-tag ${isSerious ? "red" : "green"}">${tagTxt}</span>
+        </div>
+        <p class="alert-desc">${body}</p>
+      </div>`;
     list.appendChild(div);
   });
+
+  const sumPill = document.getElementById("radar-count-pill");
+  sumPill.textContent = seriousCount > 0 ? `${seriousCount} aktif uyarı` : "Tüm kademeler güvenli";
+  sumPill.className = `radar-summary-pill ${seriousCount > 0 ? "warn" : ""}`;
 
   document.getElementById("ist-hane-badge").textContent = `${fmtNum(ist.katilim_hane)} hane (%${ist.katilim_pct})`;
   document.getElementById("val-katilim-hane").textContent = fmtNum(ist.katilim_hane);

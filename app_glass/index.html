@@ -214,34 +214,54 @@
 
             <article class="metric-tile glass">
               <div class="mt-head">
-                <span>Kişi Başı Pay</span>
-                <svg class="ic ic-sm ic-coral" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-              </div>
-              <div>
-                <div class="mt-val" id="t-kisi">—<span>TL</span></div>
-                <div class="mt-sub" id="t-kisi-sub">4 kişi paylaşımı</div>
-              </div>
-            </article>
-
-            <article class="metric-tile glass">
-              <div class="mt-head">
-                <span>Karbon Ayak İzi</span>
-                <svg class="ic ic-sm ic-coral" viewBox="0 0 24 24"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
-              </div>
-              <div>
-                <div class="mt-val" id="t-co2">—<span>kg</span></div>
-                <div class="mt-sub" id="t-co2-sub">~— ağaç / yıl</div>
-              </div>
-            </article>
-
-            <article class="metric-tile glass">
-              <div class="mt-head">
                 <span>Tasarruf Potansiyeli</span>
                 <svg class="ic ic-sm ic-coral" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
               </div>
               <div>
                 <div class="mt-val" id="t-kazanc">—<span>TL</span></div>
                 <div class="mt-sub" id="t-kazanc-sub">Yılda — TL tasarruf</div>
+              </div>
+            </article>
+
+            <article class="metric-tile carbon-detail-tile glass">
+              <div class="mt-head">
+                <span class="carbon-head-left">
+                  <svg class="ic ic-sm" style="color:var(--emerald);" viewBox="0 0 24 24"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+                  Karbon Ayak İzi
+                </span>
+                <span class="carbon-tree-pill" id="t-co2-tree">Yıllık ~— ağaç</span>
+              </div>
+
+              <div class="carbon-main-row">
+                <div class="mt-val" id="t-co2" style="margin-top:0;">—<span>kg CO₂e</span></div>
+                <div class="carbon-equiv">
+                  <span id="t-co2-km">≈ — km araç</span>
+                  <small id="t-co2-save">Hedefle -— kg / ay</small>
+                </div>
+              </div>
+
+              <div class="co2-stack" aria-label="Kaynak bazlı karbon dağılımı">
+                <div class="co2-seg seg-dg" id="co2-bar-dg" style="width:74%;"></div>
+                <div class="co2-seg seg-el" id="co2-bar-el" style="width:22%;"></div>
+                <div class="co2-seg seg-su" id="co2-bar-su" style="width:4%;"></div>
+              </div>
+
+              <div class="co2-legend">
+                <div class="co2-chip">
+                  <i class="dot" style="background:var(--lavender);"></i>
+                  <span>Doğalgaz</span>
+                  <b id="co2-dg">— kg</b>
+                </div>
+                <div class="co2-chip">
+                  <i class="dot" style="background:#1e2126;"></i>
+                  <span>Elektrik</span>
+                  <b id="co2-el">— kg</b>
+                </div>
+                <div class="co2-chip">
+                  <i class="dot" style="background:var(--lime);"></i>
+                  <span>Su</span>
+                  <b id="co2-su">— kg</b>
+                </div>
               </div>
             </article>
           </div>
@@ -253,22 +273,31 @@
               <h3>Fatura Dağılımı</h3>
               <span class="lime-pill" id="bubble-total-pill">— TL</span>
             </div>
-            <div class="bubble-stage">
-              <div class="bubble b-dg"><b id="bub-dg">—</b><span>Doğalgaz</span></div>
-              <div class="bubble b-el"><b id="bub-el">—</b><span>Elektrik</span></div>
-              <div class="bubble b-su"><b id="bub-su">—</b><span>Su</span></div>
+            <div class="bubble-stage" title="Renkleri karıştırmak için üzerine gelin">
+              <div class="bubble b-dg"><b id="bub-dg">—<em>TL</em></b><span>Doğalgaz</span></div>
+              <div class="bubble b-el"><b id="bub-el">—<em>TL</em></b><span>Elektrik</span></div>
+              <div class="bubble b-su"><b id="bub-su">—<em>TL</em></b><span>Su</span></div>
             </div>
-            <div>
+            <div class="dist-bars">
               <div class="bar-row">
-                <div class="bar-meta"><span id="pct-dg">0%</span><small>Doğalgaz · <span id="lim-dg">—</span></small></div>
+                <div class="bar-meta">
+                  <span class="bar-label"><i class="dot" style="background:var(--lavender);"></i>Doğalgaz · <strong id="dist-tl-dg">— TL</strong> <em id="pct-dg">(%0)</em></span>
+                  <small id="lim-dg">—</small>
+                </div>
                 <div class="bar-track"><div class="bar-fill" id="bar-dg" style="width:60%; background:var(--lavender);"></div></div>
               </div>
               <div class="bar-row">
-                <div class="bar-meta"><span id="pct-el">0%</span><small>Elektrik · <span id="lim-el">—</span></small></div>
+                <div class="bar-meta">
+                  <span class="bar-label"><i class="dot" style="background:#1e2126;"></i>Elektrik · <strong id="dist-tl-el">— TL</strong> <em id="pct-el">(%0)</em></span>
+                  <small id="lim-el">—</small>
+                </div>
                 <div class="bar-track"><div class="bar-fill" id="bar-el" style="width:24%; background:#1e2126;"></div></div>
               </div>
               <div class="bar-row">
-                <div class="bar-meta"><span id="pct-su">0%</span><small>Su (İSKİ) · <span id="lim-su">—</span></small></div>
+                <div class="bar-meta">
+                  <span class="bar-label"><i class="dot" style="background:var(--lime);"></i>Su (İSKİ) · <strong id="dist-tl-su">— TL</strong> <em id="pct-su">(%0)</em></span>
+                  <small id="lim-su">—</small>
+                </div>
                 <div class="bar-track"><div class="bar-fill" id="bar-su" style="width:16%; background:var(--lime);"></div></div>
               </div>
             </div>
@@ -326,11 +355,33 @@
             </div>
           </div>
 
-          <div class="bento-card glass" id="alerts-card">
+          <div class="bento-card glass" id="alerts-card" style="justify-content:flex-start;">
             <div class="bento-head">
-              <h3>Kademe Radarı ve Öneriler</h3>
-              <span style="font-size:11.5px; color:var(--muted); font-weight:400;">EPDK · İGDAŞ · İSKİ</span>
+              <div class="radar-title-wrap">
+                <h3>Kademe Radarı ve Öneriler</h3>
+                <span class="radar-sub">2026 EPDK · İGDAŞ · İSKİ eşik takibi</span>
+              </div>
+              <span class="radar-summary-pill" id="radar-count-pill">Durum izleniyor</span>
             </div>
+
+            <div class="radar-strip">
+              <div class="r-gauge">
+                <div class="r-gauge-top"><span>Doğalgaz</span><b id="rg-dg-val">—</b></div>
+                <div class="r-gauge-track"><div class="r-gauge-fill" id="rg-dg-bar"></div></div>
+                <small id="rg-dg-sub">—</small>
+              </div>
+              <div class="r-gauge">
+                <div class="r-gauge-top"><span>Elektrik</span><b id="rg-el-val">—</b></div>
+                <div class="r-gauge-track"><div class="r-gauge-fill" id="rg-el-bar"></div></div>
+                <small id="rg-el-sub">—</small>
+              </div>
+              <div class="r-gauge">
+                <div class="r-gauge-top"><span>Su (İSKİ)</span><b id="rg-su-val">—</b></div>
+                <div class="r-gauge-track"><div class="r-gauge-fill" id="rg-su-bar"></div></div>
+                <small id="rg-su-sub">—</small>
+              </div>
+            </div>
+
             <div class="alert-list" id="alert-list"></div>
           </div>
         </div>

@@ -46,10 +46,11 @@
         </div>
       </div>
 
-      <nav class="seg-nav" aria-label="Bölümler">
-        <button class="seg-btn active" data-tab="ozet">Ev Özeti</button>
-        <button class="seg-btn" data-tab="cihaz">Yeşil Saat ve Cihazlar</button>
-        <button class="seg-btn" data-tab="veri">Veri ve Etki</button>
+      <nav class="seg-nav" id="seg-nav" aria-label="Bölümler">
+        <span class="seg-indicator" id="seg-indicator" aria-hidden="true"></span>
+        <button class="seg-btn active" data-tab="ozet" data-idx="0">Ev Özeti</button>
+        <button class="seg-btn" data-tab="cihaz" data-idx="1">Yeşil Saat ve Cihazlar</button>
+        <button class="seg-btn" data-tab="veri" data-idx="2">Veri ve Etki</button>
       </nav>
 
       <div class="nav-right">
@@ -172,34 +173,74 @@
           </div>
 
           <div class="bubble-stage" title="Renkleri karıştırmak için üzerine gelin">
-            <div class="bubble b-dg"><b id="bub-dg">—</b><span>Doğalgaz</span></div>
-            <div class="bubble b-el"><b id="bub-el">—</b><span>Elektrik</span></div>
-            <div class="bubble b-su"><b id="bub-su">—</b><span>Su</span></div>
+            <div class="bubble b-dg"><b id="bub-dg">—<em>TL</em></b><span>Doğalgaz</span></div>
+            <div class="bubble b-el"><b id="bub-el">—<em>TL</em></b><span>Elektrik</span></div>
+            <div class="bubble b-su"><b id="bub-su">—<em>TL</em></b><span>Su</span></div>
           </div>
 
-          <div>
+          <div class="dist-bars">
             <div class="bar-row">
-              <div class="bar-meta"><span id="pct-dg">0%</span><small>Doğalgaz · <span id="lim-dg">—</span></small></div>
+              <div class="bar-meta">
+                <span class="bar-label"><i class="dot" style="background:var(--lavender);"></i>Doğalgaz · <strong id="tl-dg">— TL</strong> <em id="pct-dg">(%0)</em></span>
+                <small id="lim-dg">—</small>
+              </div>
               <div class="bar-track"><div class="bar-fill" id="bar-dg" style="width:60%; background:var(--lavender);"></div></div>
             </div>
             <div class="bar-row">
-              <div class="bar-meta"><span id="pct-el">0%</span><small>Elektrik · <span id="lim-el">—</span></small></div>
+              <div class="bar-meta">
+                <span class="bar-label"><i class="dot" style="background:#1e2126;"></i>Elektrik · <strong id="tl-el">— TL</strong> <em id="pct-el">(%0)</em></span>
+                <small id="lim-el">—</small>
+              </div>
               <div class="bar-track"><div class="bar-fill" id="bar-el" style="width:24%; background:#1e2126;"></div></div>
             </div>
             <div class="bar-row">
-              <div class="bar-meta"><span id="pct-su">0%</span><small>Su (İSKİ) · <span id="lim-su">—</span></small></div>
+              <div class="bar-meta">
+                <span class="bar-label"><i class="dot" style="background:var(--lime);"></i>Su (İSKİ) · <strong id="tl-su">— TL</strong> <em id="pct-su">(%0)</em></span>
+                <small id="lim-su">—</small>
+              </div>
               <div class="bar-track"><div class="bar-fill" id="bar-su" style="width:16%; background:var(--lime);"></div></div>
             </div>
           </div>
         </article>
       </div>
 
-      <!-- ALT: KADEME RADARI VE ÖNERİLER (Soft Kırmızı / Yeşil Ünlem) -->
-      <article class="card glass">
+      <!-- ALT: KADEME RADARI VE ÖNERİLER (Ünlem Sol + Dikey Ayrım + Mini Kademe Barları) -->
+      <article class="card glass radar-section">
         <div class="card-head">
-          <h2>Kademe Radarı ve Öneriler</h2>
-          <span style="font-size:12px; color:var(--muted); font-weight:300;">2026 EPDK · İGDAŞ · İSKİ</span>
+          <div class="radar-title-wrap">
+            <h2>Kademe Radarı ve Öneriler</h2>
+            <span class="radar-sub">2026 EPDK · İGDAŞ · İSKİ eşik takibi</span>
+          </div>
+          <span class="radar-summary-pill" id="radar-count-pill">Durum izleniyor</span>
         </div>
+
+        <div class="radar-strip">
+          <div class="r-gauge" id="rg-dg">
+            <div class="r-gauge-top">
+              <span>Doğalgaz (İGDAŞ)</span>
+              <b id="rg-dg-val">—</b>
+            </div>
+            <div class="r-gauge-track"><div class="r-gauge-fill" id="rg-dg-bar"></div></div>
+            <small id="rg-dg-sub">—</small>
+          </div>
+          <div class="r-gauge" id="rg-el">
+            <div class="r-gauge-top">
+              <span>Elektrik (EPDK)</span>
+              <b id="rg-el-val">—</b>
+            </div>
+            <div class="r-gauge-track"><div class="r-gauge-fill" id="rg-el-bar"></div></div>
+            <small id="rg-el-sub">—</small>
+          </div>
+          <div class="r-gauge" id="rg-su">
+            <div class="r-gauge-top">
+              <span>Su (İSKİ)</span>
+              <b id="rg-su-val">—</b>
+            </div>
+            <div class="r-gauge-track"><div class="r-gauge-fill" id="rg-su-bar"></div></div>
+            <small id="rg-su-sub">—</small>
+          </div>
+        </div>
+
         <div class="alert-grid" id="alert-grid"></div>
       </article>
     </section>
@@ -218,7 +259,7 @@
           <div style="overflow-x:auto;">
             <table class="dev-table">
               <thead>
-                <tr><th>Cihaz</th><th>Enerji Sınıfı</th><th>Hafta</th><th>Saat Dilimi</th><th>Aylık</th></tr>
+                <tr><th>Cihaz</th><th>Enerji Sınıfı</th><th>Kaç Kez</th><th>Saat Dilimi</th><th>Aylık</th></tr>
               </thead>
               <tbody id="dev-tbody"></tbody>
             </table>

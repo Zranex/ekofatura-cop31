@@ -24,9 +24,45 @@ const elIn = {
   kisi: document.getElementById("in-kisi"),
 };
 
+const TAB_ORDER = ["ozet", "cihaz", "veri"];
+let currentTab = "ozet";
+
+function updateSegIndicator(targetBtn = null, instant = false) {
+  const nav = document.getElementById("seg-nav");
+  const ind = document.getElementById("seg-indicator");
+  const active = targetBtn || nav?.querySelector(".seg-btn.active");
+  if (!nav || !ind || !active || active.offsetWidth === 0) return;
+  if (instant) ind.style.transition = "none";
+  ind.style.width = `${active.offsetWidth}px`;
+  ind.style.transform = `translateX(${active.offsetLeft}px)`;
+  if (instant) {
+    ind.getBoundingClientRect();
+    ind.style.transition = "";
+  }
+}
+
 function setTab(id) {
-  document.querySelectorAll(".seg-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === id));
-  document.querySelectorAll(".panel").forEach((p) => p.classList.toggle("active", p.id === `tab-${id}`));
+  const prevIdx = TAB_ORDER.indexOf(currentTab);
+  const nextIdx = TAB_ORDER.indexOf(id);
+  const dirClass = nextIdx > prevIdx ? "slide-right" : nextIdx < prevIdx ? "slide-left" : "";
+  currentTab = id;
+
+  let activeBtn = null;
+  document.querySelectorAll(".seg-btn").forEach((b) => {
+    const isAct = b.dataset.tab === id;
+    b.classList.toggle("active", isAct);
+    if (isAct) activeBtn = b;
+  });
+  updateSegIndicator(activeBtn, false);
+
+  document.querySelectorAll(".panel").forEach((p) => {
+    p.classList.remove("active", "slide-right", "slide-left");
+    if (p.id === `tab-${id}`) {
+      void p.offsetWidth; // trigger smooth slide keyframes cleanly
+      p.classList.add("active");
+      if (dirClass) p.classList.add(dirClass);
+    }
+  });
 }
 
 function renderAuth() {
@@ -75,6 +111,7 @@ async function baglanEDevlet() {
   await Promise.all([guncelleOzet(), guncelleSayac(), guncelleTersine(), guncelleCihazlar()]);
   document.getElementById("auth-wrap").classList.add("hidden");
   document.getElementById("app-main").classList.add("visible");
+  requestAnimationFrame(() => updateSegIndicator(null, true));
   btn.disabled = false;
   sync.classList.remove("visible");
 }
@@ -114,18 +151,21 @@ async function guncelleOzet() {
   document.getElementById("st-kisi").innerHTML = `${fmt(ozet.kisi_basi_tl)}<span>TL</span>`;
   document.getElementById("st-co2").innerHTML = `${fmt(ozet.toplam_co2_kg)}<span>kg</span>`;
 
-  // Baloncuklar
+  // Baloncuklar ve TL / % dağılım satırları
   const top = Math.max(ozet.toplam_tl, 1);
   const pDg = Math.round((dg.tutar_tl / top) * 100);
   const pEl = Math.round((el.tutar_tl / top) * 100);
   const pSu = Math.max(0, 100 - pDg - pEl);
   document.getElementById("bub-total").textContent = fmtTL(ozet.toplam_tl);
-  document.getElementById("bub-dg").textContent = fmt(dg.tutar_tl);
-  document.getElementById("bub-el").textContent = fmt(el.tutar_tl);
-  document.getElementById("bub-su").textContent = fmt(su.tutar_tl);
-  document.getElementById("pct-dg").textContent = `${pDg}%`;
-  document.getElementById("pct-el").textContent = `${pEl}%`;
-  document.getElementById("pct-su").textContent = `${pSu}%`;
+  document.getElementById("bub-dg").innerHTML = `${fmt(dg.tutar_tl)}<em>TL</em>`;
+  document.getElementById("bub-el").innerHTML = `${fmt(el.tutar_tl)}<em>TL</em>`;
+  document.getElementById("bub-su").innerHTML = `${fmt(su.tutar_tl)}<em>TL</em>`;
+  document.getElementById("tl-dg").textContent = fmtTL(dg.tutar_tl);
+  document.getElementById("tl-el").textContent = fmtTL(el.tutar_tl);
+  document.getElementById("tl-su").textContent = fmtTL(su.tutar_tl);
+  document.getElementById("pct-dg").textContent = `(%${pDg})`;
+  document.getElementById("pct-el").textContent = `(%${pEl})`;
+  document.getElementById("pct-su").textContent = `(%${pSu})`;
   document.getElementById("bar-dg").style.width = `${pDg}%`;
   document.getElementById("bar-el").style.width = `${pEl}%`;
   document.getElementById("bar-su").style.width = `${pSu}%`;
@@ -133,16 +173,85 @@ async function guncelleOzet() {
   document.getElementById("lim-el").textContent = el.kwh > 240 ? "2. kademe" : `${fmt(240 - el.kwh)} kWh kaldı`;
   document.getElementById("lim-su").textContent = su.m3 > 15 ? "2. kademe" : `${fmt(15 - su.m3)} m³ kaldı`;
 
-  // Soft Kırmızı / Yeşil Ünlemli Uyarılar
+  // Mini Kademe Radar Göstergeleri
+  const setGauge = (prefix, ratio, valTxt, subTxt, isDanger, isWarn) => {
+    document.getElementById(`${prefix}-val`).textContent = valTxt;
+    document.getElementById(`${prefix}-sub`).textContent = subTxt;
+    const fill = document.getElementById(`${prefix}-bar`);
+    fill.style.width = `${Math.min(100, Math.max(4, ratio))}%`;
+    fill.style.background = isDanger ? "#dc2626" : isWarn ? "#ee6a33" : "#10a37f";
+  };
+  const dgSinir = dg.ay_siniri_sm3 || 259.35;
+  setGauge(
+    "rg-dg",
+    (dg.sm3 / dgSinir) * 100,
+    `${fmt(dg.sm3)} / ${fmt(dgSinir)} Sm³`,
+    dg.kademe_ucurum_farki_tl > 0 ? `Üst kademe (+${fmtTL(dg.kademe_ucurum_farki_tl)})` : `1. kademede · ${fmt(dg.sinira_kalan_sm3)} Sm³ pay`,
+    dg.kademe_ucurum_farki_tl > 0,
+    dg.kademe_asim_riski
+  );
+  setGauge(
+    "rg-el",
+    (el.kwh / 240) * 100,
+    `${fmt(el.kwh)} / 240 kWh`,
+    el.kwh > 240 ? `2. kademe · +${fmt(el.kwh - 240)} kWh zamlı` : `1. kademede · ${fmt(240 - el.kwh)} kWh pay`,
+    el.kwh > 240,
+    el.kwh >= 210
+  );
+  setGauge(
+    "rg-su",
+    (su.m3 / 15) * 100,
+    `${fmt(su.m3)} / 15 m³`,
+    su.m3 > 15 ? `2. kademe · %52 zamlı dilim` : `1. kademede · ${fmt(15 - su.m3)} m³ pay`,
+    su.m3 > 15,
+    su.m3 >= 13
+  );
+
+  // Soft Kırmızı / Yeşil Ünlemli ve Dikey Ayrımlı Uyarı Kartları
+  const prettyTitle = (raw) => {
+    const map = {
+      "KRİTİK DOĞALGAZ UÇURUMU": "Kritik Doğalgaz Kademe Sınırı",
+      "DOĞALGAZ SINIRA YAKIN": "Doğalgaz Kademesine Çok Yakın",
+      "ELEKTRİK KADEME UYARISI": "Elektrik 2. Kademe Uyarısı",
+      "SU KADEME UYARISI": "Su (İSKİ) 2. Kademe Uyarısı",
+    };
+    if (map[raw]) return map[raw];
+    if (raw.startsWith("YEŞİL SAAT")) return "Yeşil Saat Fırsatı (EPİAŞ)";
+    return raw.charAt(0) + raw.slice(1).toLocaleLowerCase("tr-TR");
+  };
+
+  let seriousCount = 0;
   const grid = document.getElementById("alert-grid");
   grid.innerHTML = "";
   oneriler.forEach((msg) => {
-    const serious = msg.startsWith("KRİTİK") || msg.includes("UYARI") || msg.includes("YAKIN");
+    const isCritical = msg.startsWith("KRİTİK");
+    const serious = isCritical || msg.includes("UYARI") || msg.includes("YAKIN");
+    if (serious) seriousCount += 1;
+    const colonIdx = msg.indexOf(":");
+    const rawHead = colonIdx > 0 ? msg.slice(0, colonIdx).trim() : (serious ? "Kademe Uyarısı" : "Tasarruf Önerisi");
+    const body = colonIdx > 0 ? msg.slice(colonIdx + 1).trim() : msg;
+    const tagTxt = isCritical ? "Kritik" : serious ? "Dikkat" : "Öneri";
+
     const div = document.createElement("div");
     div.className = `alert-item ${serious ? "danger" : "safe"}`;
-    div.innerHTML = `<span class="excl-ic ${serious ? "red" : "green"}">${EXCL_SVG}</span><span>${msg}</span>`;
+    div.innerHTML = `
+      <div class="alert-left">
+        <span class="excl-ic ${serious ? "red" : "green"}">${EXCL_SVG}</span>
+      </div>
+      <div class="alert-sep" aria-hidden="true"></div>
+      <div class="alert-body">
+        <div class="alert-top">
+          <span class="alert-title">${prettyTitle(rawHead)}</span>
+          <span class="alert-tag ${serious ? "red" : "green"}">${tagTxt}</span>
+        </div>
+        <p class="alert-desc">${body}</p>
+      </div>`;
     grid.appendChild(div);
   });
+
+  const sumPill = document.getElementById("radar-count-pill");
+  sumPill.textContent = seriousCount > 0 ? `${seriousCount} aktif kademe uyarısı` : "Tüm kademeler güvenli";
+  sumPill.className = `radar-summary-pill ${seriousCount > 0 ? "warn" : ""}`;
 
   // İstanbul Etkisi
   document.getElementById("ist-badge").textContent = `${fmt(ist.katilim_hane)} hane (%${ist.katilim_pct})`;
@@ -238,8 +347,16 @@ async function guncelleCihazlar() {
   document.getElementById("c-co2").innerHTML = `${fmt(sonCihaz.toplam_aylik_co2_kazanc_kg + v.aylik_co2_kazanc_kg)}<span>kg</span>`;
   document.getElementById("k-tl").textContent = `+${fmtTL(sonCihaz.kombi.kazanc_tl)}/ay`;
   document.getElementById("d-tl").textContent = `+${fmtTL(sonCihaz.dus.kazanc_tl)}/ay`;
-  document.getElementById("c-not").innerHTML =
-    `<span class="excl-ic green">${EXCL_SVG}</span><span>Toplam cihaz yükün <strong>${sonCihaz.toplam_aylik_kwh} kWh/ay</strong>. Gece saatine kaydırma, kombi ve duş optimizasyonuyla yılda <strong>${fmtTL(sonCihaz.toplam_yillik_kazanc_tl)}</strong>, A+++ verimlilikle ek <strong>${fmtTL(v.yillik_kazanc_tl)}/yıl</strong> kazanılabilir.</span>`;
+  document.getElementById("c-not").innerHTML = `
+    <div class="alert-left"><span class="excl-ic green">${EXCL_SVG}</span></div>
+    <div class="alert-sep" aria-hidden="true"></div>
+    <div class="alert-body">
+      <div class="alert-top">
+        <span class="alert-title">Yıllık Tasarruf Özeti</span>
+        <span class="alert-tag green">COP31</span>
+      </div>
+      <p class="alert-desc">Toplam cihaz yükün <strong>${sonCihaz.toplam_aylik_kwh} kWh/ay</strong>. Gece saatine kaydırma, kombi ve duş optimizasyonuyla yılda <strong>${fmtTL(sonCihaz.toplam_yillik_kazanc_tl)}</strong>, A+++ verimlilikle ek <strong>${fmtTL(v.yillik_kazanc_tl)}/yıl</strong> kazanılabilir.</p>
+    </div>`;
 }
 
 function renderEpiasDot(epias) {
@@ -310,6 +427,7 @@ async function init() {
     document.getElementById("auth-wrap").classList.add("hidden");
     document.getElementById("app-main").classList.add("visible");
     document.getElementById("box-sayac").classList.add("open");
+    requestAnimationFrame(() => updateSegIndicator(null, true));
   });
   document.getElementById("btn-switch-user").addEventListener("click", () => {
     document.getElementById("app-main").classList.remove("visible");
@@ -322,6 +440,10 @@ async function init() {
   });
 
   document.querySelectorAll(".seg-btn").forEach((b) => b.addEventListener("click", () => setTab(b.dataset.tab)));
+  window.addEventListener("resize", () => updateSegIndicator(null, true));
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => updateSegIndicator(null, true));
+  }
 
   Object.values(elIn).forEach((el) => {
     el.addEventListener("input", () => { guncelleOzet(); guncelleCihazlar(); });
