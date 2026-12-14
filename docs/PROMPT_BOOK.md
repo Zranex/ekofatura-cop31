@@ -15,7 +15,8 @@
 | `v0.7-promptbook-ve-sunum` | `3752c6e` | Prompt 13 | Tüm promptların Git sürüm etiketleriyle eşlenmesi, 5 slaytlık sunum planı + konuşma metni + PDF taslağı |
 | `v0.8-kisi-basi-kaldir-baloncuk-dengeli` | `d5aa24a` | Prompt 14 | Sade sürümde `Kişi Başı Pay` kaldırılıp `Tasarruf Potansiyeli` eklendi; her iki sürümde baloncuk mesafesi dengelendi ve renk karışımı iyileştirildi |
 | `v0.9-canli-aksiyonlu-kademe-radari` | `52f65ac` | Prompt 15 | Kademe Radarı ve Öneriler canlı hesap motoruna bağlandı (1 tıkla uygula, tümünü uygula, geri al toast, veri kaynakları kartı, **9/9 test**) |
-| `v1.0-veri-kaynaklari-sartname-ve-sunum` | *(bu sürüm)* | Prompt 16 | Veri analiz izlenebilirlik tablosu, YZ Kullanım Beyanı güncellemesi, şartname kontrolü ve saf metin 5 slayt sunum planı |
+| `v1.0-veri-kaynaklari-sartname-ve-sunum` | `1e1ea21` | Prompt 16 | Veri analiz izlenebilirlik tablosu, YZ Kullanım Beyanı güncellemesi, şartname kontrolü ve saf metin 5 slayt sunum planı |
+| `v1.1-github-pages-canli-site` | *(bu sürüm)* | Prompt 17 | Herkesin erişebileceği canlı GitHub Pages statik yayını (`docs/` v3 + `docs/v2/` + 5 slayt sunum) ve %100 Python-uyumlu JS motoru (9/9 doğrulama) |
 
 ---
 
@@ -184,3 +185,14 @@
   > *"Sohbetin başından beri bütün aşamaları GitHub'a versiyon olarak ekle, veri analizlerini nereden aldığımızı bilelim her şeyi ekle, şartnameye uygun yapmamız gereken her şeyi bilgilendir ve slayt için kodsuz sadece yazı şeklinde metin planlaması yap."*
 - **Çıktı Özeti:** `docs/VERI_KAYNAKLARI.md` içine jüri izlenebilirlik tablosu eklendi; `docs/YZ_KULLANIM_BEYANI.md` güncel teknoloji yığını ve 9/9 testle düzeltildi; `v0.1`–`v1.0` arası 10 Git sürüm etiketi tamamlandı ve tüm belgelere dayalı saf metin 5 slayt sunum planı hazırlandı.
 - **Nasıl Doğruladık / Neden Değiştirdik:** Tüm metinlerdeki her bir rakam (`259,35 Sm³`, `+2.535 TL`, `52.584` saat, `1.731 vs 2.681 TL/MWh`, `06:00` / `486,1 gCO₂/kWh`, `270.175 ton CO₂e`) canlı motor ve `analiz_ozeti.json` çıktılarıyla birebir teyit edildi.
+
+---
+
+## Prompt 17 — Herkese Açık GitHub Pages Canlı Site Yayını (`v1.1-github-pages-canli-site`)
+- **Aşama:** Faz 3 (Yayın ve erişilebilirlik)
+- **Kullanılan Araç / Model:** Antigravity (Gemini)
+- **Amaç:** Sadece yerel bilgisayarda değil, jürinin ve herkesin kendi telefonundan veya bilgisayarından tek bağlantıyla (`https://zranex.github.io/ekofatura-cop31/`) uygulamayı canlı deneyebilmesi için GitHub Pages statik yayını hazırlamak.
+- **Prompt Metni:**
+  > *"Şu ana kadar yaptığımız adımları repo versiyonları olarak teker teker kaydet inceleyecekler, bir de sitemizi GitHub'a bağlayıp herkes tarafından bağlanılacak hale getirelim."*
+- **Çıktı Özeti:** `engine/fatura_motoru.py` çekirdeğinin birebir istemci taraflı JS portu (`docs/eko_static_api.js`) ve otomatik paketleyici (`scripts/build_github_pages.py`) oluşturuldu; hem v3 Sade (`docs/index.html`) hem v2 Detaylı (`docs/v2/index.html`) hem de 5 slaytlık görsel sunum (`docs/sunum_5_slayt.html`) GitHub Pages `main / docs` klasörüne paketlendi.
+- **Nasıl Doğruladık / Neden Değiştirdik:** Node.js ile çalıştırılan 9/9 karşılaştırmalı doğrulama testiyle statik GitHub Pages motorunun Python motoruyla birebir aynı kuruş hassasiyetinde sonuç ürettiği doğrulandı (`v1.1-github-pages-canli-site`).

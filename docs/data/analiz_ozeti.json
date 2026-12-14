@@ -1,0 +1,1152 @@
+{
+  "epias_saatlik": {
+    "kaynak": "Kaggle / EPİAŞ — Hourly energy data, Türkiye 2018-2023 (CC BY-SA 4.0)",
+    "toplam_satir": 52584,
+    "gecerli_satir": 52584,
+    "temizlenen_eksik_satir": 0,
+    "en_yesil_saat_2023": {
+      "hour": 20,
+      "label": "20:00",
+      "avg_consumption_mwh": 38316.1,
+      "renewables_share_pct": 39.79,
+      "renewables_share_2023_pct": 40.58,
+      "solar_share_2023_pct": 0.0,
+      "co2_intensity_g_kwh": 420.5,
+      "co2_intensity_2023_g_kwh": 411.3,
+      "avg_ptf_try_mwh_2023": 2680.9,
+      "tarife_dilimi": "Puant (17-22)",
+      "epdk_2026_tl_kwh": 7.0
+    },
+    "en_kirli_saat_2023": {
+      "hour": 6,
+      "label": "06:00",
+      "avg_consumption_mwh": 29284.8,
+      "renewables_share_pct": 32.72,
+      "renewables_share_2023_pct": 34.58,
+      "solar_share_2023_pct": 0.29,
+      "co2_intensity_g_kwh": 494.7,
+      "co2_intensity_2023_g_kwh": 486.1,
+      "avg_ptf_try_mwh_2023": 1972.6,
+      "tarife_dilimi": "Gündüz (06-17)",
+      "epdk_2026_tl_kwh": 4.92
+    },
+    "en_ucuz_ptf_saat_2023": {
+      "hour": 12,
+      "label": "12:00",
+      "avg_consumption_mwh": 37314.3,
+      "renewables_share_pct": 37.5,
+      "renewables_share_2023_pct": 38.82,
+      "solar_share_2023_pct": 3.54,
+      "co2_intensity_g_kwh": 443.5,
+      "co2_intensity_2023_g_kwh": 440.4,
+      "avg_ptf_try_mwh_2023": 1730.6,
+      "tarife_dilimi": "Gündüz (06-17)",
+      "epdk_2026_tl_kwh": 4.92
+    },
+    "en_pahali_ptf_saat_2023": {
+      "hour": 20,
+      "label": "20:00",
+      "avg_consumption_mwh": 38316.1,
+      "renewables_share_pct": 39.79,
+      "renewables_share_2023_pct": 40.58,
+      "solar_share_2023_pct": 0.0,
+      "co2_intensity_g_kwh": 420.5,
+      "co2_intensity_2023_g_kwh": 411.3,
+      "avg_ptf_try_mwh_2023": 2680.9,
+      "tarife_dilimi": "Puant (17-22)",
+      "epdk_2026_tl_kwh": 7.0
+    },
+    "saatlik_profil": [
+      {
+        "hour": 0,
+        "label": "00:00",
+        "avg_consumption_mwh": 33246.6,
+        "renewables_share_pct": 36.83,
+        "renewables_share_2023_pct": 39.6,
+        "solar_share_2023_pct": 0.0,
+        "co2_intensity_g_kwh": 455.7,
+        "co2_intensity_2023_g_kwh": 440.0,
+        "avg_ptf_try_mwh_2023": 2246.8,
+        "tarife_dilimi": "Gece (22-06)",
+        "epdk_2026_tl_kwh": 3.26
+      },
+      {
+        "hour": 1,
+        "label": "01:00",
+        "avg_consumption_mwh": 31646.9,
+        "renewables_share_pct": 34.98,
+        "renewables_share_2023_pct": 38.07,
+        "solar_share_2023_pct": 0.0,
+        "co2_intensity_g_kwh": 471.7,
+        "co2_intensity_2023_g_kwh": 455.1,
+        "avg_ptf_try_mwh_2023": 2110.3,
+        "tarife_dilimi": "Gece (22-06)",
+        "epdk_2026_tl_kwh": 3.26
+      },
+      {
+        "hour": 2,
+        "label": "02:00",
+        "avg_consumption_mwh": 30506.4,
+        "renewables_share_pct": 33.96,
+        "renewables_share_2023_pct": 36.9,
+        "solar_share_2023_pct": 0.0,
+        "co2_intensity_g_kwh": 482.5,
+        "co2_intensity_2023_g_kwh": 466.9,
+        "avg_ptf_try_mwh_2023": 1936.2,
+        "tarife_dilimi": "Gece (22-06)",
+        "epdk_2026_tl_kwh": 3.26
+      },
+      {
+        "hour": 3,
+        "label": "03:00",
+        "avg_consumption_mwh": 29761.9,
+        "renewables_share_pct": 33.6,
+        "renewables_share_2023_pct": 36.42,
+        "solar_share_2023_pct": 0.0,
+        "co2_intensity_g_kwh": 487.8,
+        "co2_intensity_2023_g_kwh": 473.2,
+        "avg_ptf_try_mwh_2023": 1846.1,
+        "tarife_dilimi": "Gece (22-06)",
+        "epdk_2026_tl_kwh": 3.26
+      },
+      {
+        "hour": 4,
+        "label": "04:00",
+        "avg_consumption_mwh": 29416.7,
+        "renewables_share_pct": 33.54,
+        "renewables_share_2023_pct": 36.11,
+        "solar_share_2023_pct": 0.0,
+        "co2_intensity_g_kwh": 489.1,
+        "co2_intensity_2023_g_kwh": 476.2,
+        "avg_ptf_try_mwh_2023": 1860.3,
+        "tarife_dilimi": "Gece (22-06)",
+        "epdk_2026_tl_kwh": 3.26
+      },
+      {
+        "hour": 5,
+        "label": "05:00",
+        "avg_consumption_mwh": 29193.7,
+        "renewables_share_pct": 33.18,
+        "renewables_share_2023_pct": 35.38,
+        "solar_share_2023_pct": 0.02,
+        "co2_intensity_g_kwh": 492.5,
+        "co2_intensity_2023_g_kwh": 481.9,
+        "avg_ptf_try_mwh_2023": 1917.2,
+        "tarife_dilimi": "Gece (22-06)",
+        "epdk_2026_tl_kwh": 3.26
+      },
+      {
+        "hour": 6,
+        "label": "06:00",
+        "avg_consumption_mwh": 29284.8,
+        "renewables_share_pct": 32.72,
+        "renewables_share_2023_pct": 34.58,
+        "solar_share_2023_pct": 0.29,
+        "co2_intensity_g_kwh": 494.7,
+        "co2_intensity_2023_g_kwh": 486.1,
+        "avg_ptf_try_mwh_2023": 1972.6,
+        "tarife_dilimi": "Gündüz (06-17)",
+        "epdk_2026_tl_kwh": 4.92
+      },
+      {
+        "hour": 7,
+        "label": "07:00",
+        "avg_consumption_mwh": 30622.3,
+        "renewables_share_pct": 32.78,
+        "renewables_share_2023_pct": 35.24,
+        "solar_share_2023_pct": 1.15,
+        "co2_intensity_g_kwh": 489.2,
+        "co2_intensity_2023_g_kwh": 477.5,
+        "avg_ptf_try_mwh_2023": 1918.3,
+        "tarife_dilimi": "Gündüz (06-17)",
+        "epdk_2026_tl_kwh": 4.92
+      },
+      {
+        "hour": 8,
+        "label": "08:00",
+        "avg_consumption_mwh": 34439.4,
+        "renewables_share_pct": 35.18,
+        "renewables_share_2023_pct": 36.64,
+        "solar_share_2023_pct": 2.13,
+        "co2_intensity_g_kwh": 460.2,
+        "co2_intensity_2023_g_kwh": 451.8,
+        "avg_ptf_try_mwh_2023": 2391.5,
+        "tarife_dilimi": "Gündüz (06-17)",
+        "epdk_2026_tl_kwh": 4.92
+      },
+      {
+        "hour": 9,
+        "label": "09:00",
+        "avg_consumption_mwh": 36790.0,
+        "renewables_share_pct": 37.35,
+        "renewables_share_2023_pct": 37.81,
+        "solar_share_2023_pct": 2.86,
+        "co2_intensity_g_kwh": 442.7,
+        "co2_intensity_2023_g_kwh": 440.2,
+        "avg_ptf_try_mwh_2023": 2425.4,
+        "tarife_dilimi": "Gündüz (06-17)",
+        "epdk_2026_tl_kwh": 4.92
+      },
+      {
+        "hour": 10,
+        "label": "10:00",
+        "avg_consumption_mwh": 37720.4,
+        "renewables_share_pct": 37.76,
+        "renewables_share_2023_pct": 38.14,
+        "solar_share_2023_pct": 3.27,
+        "co2_intensity_g_kwh": 438.4,
+        "co2_intensity_2023_g_kwh": 437.9,
+        "avg_ptf_try_mwh_2023": 2225.1,
+        "tarife_dilimi": "Gündüz (06-17)",
+        "epdk_2026_tl_kwh": 4.92
+      },
+      {
+        "hour": 11,
+        "label": "11:00",
+        "avg_consumption_mwh": 38403.3,
+        "renewables_share_pct": 38.35,
+        "renewables_share_2023_pct": 38.88,
+        "solar_share_2023_pct": 3.4,
+        "co2_intensity_g_kwh": 434.0,
+        "co2_intensity_2023_g_kwh": 433.5,
+        "avg_ptf_try_mwh_2023": 2164.2,
+        "tarife_dilimi": "Gündüz (06-17)",
+        "epdk_2026_tl_kwh": 4.92
+      },
+      {
+        "hour": 12,
+        "label": "12:00",
+        "avg_consumption_mwh": 37314.3,
+        "renewables_share_pct": 37.5,
+        "renewables_share_2023_pct": 38.82,
+        "solar_share_2023_pct": 3.54,
+        "co2_intensity_g_kwh": 443.5,
+        "co2_intensity_2023_g_kwh": 440.4,
+        "avg_ptf_try_mwh_2023": 1730.6,
+        "tarife_dilimi": "Gündüz (06-17)",
+        "epdk_2026_tl_kwh": 4.92
+      },
+      {
+        "hour": 13,
+        "label": "13:00",
+        "avg_consumption_mwh": 37696.2,
+        "renewables_share_pct": 37.61,
+        "renewables_share_2023_pct": 38.87,
+        "solar_share_2023_pct": 3.44,
+        "co2_intensity_g_kwh": 439.8,
+        "co2_intensity_2023_g_kwh": 435.4,
+        "avg_ptf_try_mwh_2023": 1873.0,
+        "tarife_dilimi": "Gündüz (06-17)",
+        "epdk_2026_tl_kwh": 4.92
+      },
+      {
+        "hour": 14,
+        "label": "14:00",
+        "avg_consumption_mwh": 38418.0,
+        "renewables_share_pct": 38.44,
+        "renewables_share_2023_pct": 39.3,
+        "solar_share_2023_pct": 3.16,
+        "co2_intensity_g_kwh": 432.0,
+        "co2_intensity_2023_g_kwh": 428.5,
+        "avg_ptf_try_mwh_2023": 2105.3,
+        "tarife_dilimi": "Gündüz (06-17)",
+        "epdk_2026_tl_kwh": 4.92
+      },
+      {
+        "hour": 15,
+        "label": "15:00",
+        "avg_consumption_mwh": 38231.4,
+        "renewables_share_pct": 38.46,
+        "renewables_share_2023_pct": 39.14,
+        "solar_share_2023_pct": 2.75,
+        "co2_intensity_g_kwh": 431.0,
+        "co2_intensity_2023_g_kwh": 426.3,
+        "avg_ptf_try_mwh_2023": 2162.4,
+        "tarife_dilimi": "Gündüz (06-17)",
+        "epdk_2026_tl_kwh": 4.92
+      },
+      {
+        "hour": 16,
+        "label": "16:00",
+        "avg_consumption_mwh": 38339.5,
+        "renewables_share_pct": 38.75,
+        "renewables_share_2023_pct": 39.34,
+        "solar_share_2023_pct": 2.01,
+        "co2_intensity_g_kwh": 427.0,
+        "co2_intensity_2023_g_kwh": 420.5,
+        "avg_ptf_try_mwh_2023": 2288.3,
+        "tarife_dilimi": "Gündüz (06-17)",
+        "epdk_2026_tl_kwh": 4.92
+      },
+      {
+        "hour": 17,
+        "label": "17:00",
+        "avg_consumption_mwh": 38498.7,
+        "renewables_share_pct": 39.39,
+        "renewables_share_2023_pct": 39.93,
+        "solar_share_2023_pct": 1.14,
+        "co2_intensity_g_kwh": 421.7,
+        "co2_intensity_2023_g_kwh": 414.1,
+        "avg_ptf_try_mwh_2023": 2491.8,
+        "tarife_dilimi": "Puant (17-22)",
+        "epdk_2026_tl_kwh": 7.0
+      },
+      {
+        "hour": 18,
+        "label": "18:00",
+        "avg_consumption_mwh": 38392.5,
+        "renewables_share_pct": 39.64,
+        "renewables_share_2023_pct": 40.14,
+        "solar_share_2023_pct": 0.4,
+        "co2_intensity_g_kwh": 420.4,
+        "co2_intensity_2023_g_kwh": 412.5,
+        "avg_ptf_try_mwh_2023": 2634.0,
+        "tarife_dilimi": "Puant (17-22)",
+        "epdk_2026_tl_kwh": 7.0
+      },
+      {
+        "hour": 19,
+        "label": "19:00",
+        "avg_consumption_mwh": 38416.9,
+        "renewables_share_pct": 39.82,
+        "renewables_share_2023_pct": 40.38,
+        "solar_share_2023_pct": 0.05,
+        "co2_intensity_g_kwh": 419.7,
+        "co2_intensity_2023_g_kwh": 412.1,
+        "avg_ptf_try_mwh_2023": 2678.0,
+        "tarife_dilimi": "Puant (17-22)",
+        "epdk_2026_tl_kwh": 7.0
+      },
+      {
+        "hour": 20,
+        "label": "20:00",
+        "avg_consumption_mwh": 38316.1,
+        "renewables_share_pct": 39.79,
+        "renewables_share_2023_pct": 40.58,
+        "solar_share_2023_pct": 0.0,
+        "co2_intensity_g_kwh": 420.5,
+        "co2_intensity_2023_g_kwh": 411.3,
+        "avg_ptf_try_mwh_2023": 2680.9,
+        "tarife_dilimi": "Puant (17-22)",
+        "epdk_2026_tl_kwh": 7.0
+      },
+      {
+        "hour": 21,
+        "label": "21:00",
+        "avg_consumption_mwh": 37601.7,
+        "renewables_share_pct": 39.34,
+        "renewables_share_2023_pct": 40.53,
+        "solar_share_2023_pct": 0.0,
+        "co2_intensity_g_kwh": 425.6,
+        "co2_intensity_2023_g_kwh": 415.4,
+        "avg_ptf_try_mwh_2023": 2603.8,
+        "tarife_dilimi": "Puant (17-22)",
+        "epdk_2026_tl_kwh": 7.0
+      },
+      {
+        "hour": 22,
+        "label": "22:00",
+        "avg_consumption_mwh": 36616.3,
+        "renewables_share_pct": 38.93,
+        "renewables_share_2023_pct": 41.2,
+        "solar_share_2023_pct": 0.0,
+        "co2_intensity_g_kwh": 431.5,
+        "co2_intensity_2023_g_kwh": 417.5,
+        "avg_ptf_try_mwh_2023": 2262.3,
+        "tarife_dilimi": "Gece (22-06)",
+        "epdk_2026_tl_kwh": 3.26
+      },
+      {
+        "hour": 23,
+        "label": "23:00",
+        "avg_consumption_mwh": 35131.2,
+        "renewables_share_pct": 38.06,
+        "renewables_share_2023_pct": 41.19,
+        "solar_share_2023_pct": 0.0,
+        "co2_intensity_g_kwh": 441.9,
+        "co2_intensity_2023_g_kwh": 428.8,
+        "avg_ptf_try_mwh_2023": 2019.0,
+        "tarife_dilimi": "Gece (22-06)",
+        "epdk_2026_tl_kwh": 3.26
+      }
+    ],
+    "aylik_profil": [
+      {
+        "month": 1,
+        "avg_consumption_mwh": 35844.0,
+        "renewables_share_pct": 33.11,
+        "solar_avg_mwh": 74.5,
+        "wind_avg_mwh": 3360.9,
+        "co2_intensity_g_kwh": 465.5
+      },
+      {
+        "month": 2,
+        "avg_consumption_mwh": 35383.8,
+        "renewables_share_pct": 35.65,
+        "solar_avg_mwh": 111.4,
+        "wind_avg_mwh": 3387.2,
+        "co2_intensity_g_kwh": 460.8
+      },
+      {
+        "month": 3,
+        "avg_consumption_mwh": 34438.5,
+        "renewables_share_pct": 43.83,
+        "solar_avg_mwh": 125.9,
+        "wind_avg_mwh": 3355.4,
+        "co2_intensity_g_kwh": 411.4
+      },
+      {
+        "month": 4,
+        "avg_consumption_mwh": 32319.6,
+        "renewables_share_pct": 50.86,
+        "solar_avg_mwh": 164.4,
+        "wind_avg_mwh": 2756.0,
+        "co2_intensity_g_kwh": 368.0
+      },
+      {
+        "month": 5,
+        "avg_consumption_mwh": 31904.8,
+        "renewables_share_pct": 48.73,
+        "solar_avg_mwh": 191.8,
+        "wind_avg_mwh": 2325.5,
+        "co2_intensity_g_kwh": 382.1
+      },
+      {
+        "month": 6,
+        "avg_consumption_mwh": 34011.9,
+        "renewables_share_pct": 41.67,
+        "solar_avg_mwh": 215.4,
+        "wind_avg_mwh": 2518.6,
+        "co2_intensity_g_kwh": 430.3
+      },
+      {
+        "month": 7,
+        "avg_consumption_mwh": 38928.3,
+        "renewables_share_pct": 36.48,
+        "solar_avg_mwh": 248.0,
+        "wind_avg_mwh": 3639.5,
+        "co2_intensity_g_kwh": 441.3
+      },
+      {
+        "month": 8,
+        "avg_consumption_mwh": 39685.7,
+        "renewables_share_pct": 33.84,
+        "solar_avg_mwh": 234.3,
+        "wind_avg_mwh": 3571.7,
+        "co2_intensity_g_kwh": 449.9
+      },
+      {
+        "month": 9,
+        "avg_consumption_mwh": 36419.4,
+        "renewables_share_pct": 31.07,
+        "solar_avg_mwh": 213.7,
+        "wind_avg_mwh": 3332.9,
+        "co2_intensity_g_kwh": 475.1
+      },
+      {
+        "month": 10,
+        "avg_consumption_mwh": 32831.3,
+        "renewables_share_pct": 29.66,
+        "solar_avg_mwh": 181.4,
+        "wind_avg_mwh": 2667.1,
+        "co2_intensity_g_kwh": 497.3
+      },
+      {
+        "month": 11,
+        "avg_consumption_mwh": 34209.6,
+        "renewables_share_pct": 30.63,
+        "solar_avg_mwh": 138.5,
+        "wind_avg_mwh": 3373.7,
+        "co2_intensity_g_kwh": 497.9
+      },
+      {
+        "month": 12,
+        "avg_consumption_mwh": 35925.9,
+        "renewables_share_pct": 32.99,
+        "solar_avg_mwh": 112.7,
+        "wind_avg_mwh": 3367.8,
+        "co2_intensity_g_kwh": 477.0
+      }
+    ],
+    "yillik_ozet": [
+      {
+        "year": 2018,
+        "consumption_twh": 292.2,
+        "generation_twh": 291.86,
+        "renewables_share_pct": 30.4,
+        "solar_twh": 0.06,
+        "wind_twh": 19.76,
+        "co2_intensity_g_kwh": 485.4
+      },
+      {
+        "year": 2019,
+        "consumption_twh": 291.07,
+        "generation_twh": 290.47,
+        "renewables_share_pct": 41.89,
+        "solar_twh": 0.19,
+        "wind_twh": 21.51,
+        "co2_intensity_g_kwh": 445.1
+      },
+      {
+        "year": 2020,
+        "consumption_twh": 291.02,
+        "generation_twh": 290.93,
+        "renewables_share_pct": 39.92,
+        "solar_twh": 0.42,
+        "wind_twh": 24.49,
+        "co2_intensity_g_kwh": 432.2
+      },
+      {
+        "year": 2021,
+        "consumption_twh": 326.79,
+        "generation_twh": 314.68,
+        "renewables_share_pct": 33.03,
+        "solar_twh": 1.55,
+        "wind_twh": 30.9,
+        "co2_intensity_g_kwh": 448.0
+      },
+      {
+        "year": 2022,
+        "consumption_twh": 323.81,
+        "generation_twh": 311.29,
+        "renewables_share_pct": 39.08,
+        "solar_twh": 2.77,
+        "wind_twh": 34.56,
+        "co2_intensity_g_kwh": 435.6
+      },
+      {
+        "year": 2023,
+        "consumption_twh": 324.32,
+        "generation_twh": 309.61,
+        "renewables_share_pct": 38.62,
+        "solar_twh": 3.84,
+        "wind_twh": 33.77,
+        "co2_intensity_g_kwh": 438.9
+      }
+    ]
+  },
+  "owid_yillik": [
+    {
+      "year": 2000,
+      "generation_twh": 124.38,
+      "per_capita_kwh": 1901.0,
+      "renewables_share_pct": 25.05,
+      "fossil_share_pct": 74.95,
+      "solar_share_pct": 0.0,
+      "wind_share_pct": 0.02,
+      "hydro_share_pct": 24.83,
+      "coal_share_pct": 30.7,
+      "gas_share_pct": 37.42,
+      "carbon_intensity_g_kwh": 574.1
+    },
+    {
+      "year": 2001,
+      "generation_twh": 122.24,
+      "per_capita_kwh": 1845.0,
+      "renewables_share_pct": 19.91,
+      "fossil_share_pct": 80.09,
+      "solar_share_pct": 0.0,
+      "wind_share_pct": 0.05,
+      "hydro_share_pct": 19.64,
+      "coal_share_pct": 31.43,
+      "gas_share_pct": 40.67,
+      "carbon_intensity_g_kwh": 605.3
+    },
+    {
+      "year": 2002,
+      "generation_twh": 128.46,
+      "per_capita_kwh": 1916.0,
+      "renewables_share_pct": 26.44,
+      "fossil_share_pct": 73.56,
+      "solar_share_pct": 0.0,
+      "wind_share_pct": 0.04,
+      "hydro_share_pct": 26.22,
+      "coal_share_pct": 25.03,
+      "gas_share_pct": 40.89,
+      "carbon_intensity_g_kwh": 536.4
+    },
+    {
+      "year": 2003,
+      "generation_twh": 139.54,
+      "per_capita_kwh": 2057.0,
+      "renewables_share_pct": 25.48,
+      "fossil_share_pct": 74.52,
+      "solar_share_pct": 0.0,
+      "wind_share_pct": 0.04,
+      "hydro_share_pct": 25.32,
+      "coal_share_pct": 23.11,
+      "gas_share_pct": 45.53,
+      "carbon_intensity_g_kwh": 524.8
+    },
+    {
+      "year": 2004,
+      "generation_twh": 149.75,
+      "per_capita_kwh": 2183.0,
+      "renewables_share_pct": 30.93,
+      "fossil_share_pct": 69.08,
+      "solar_share_pct": 0.0,
+      "wind_share_pct": 0.04,
+      "hydro_share_pct": 30.77,
+      "coal_share_pct": 23.0,
+      "gas_share_pct": 41.58,
+      "carbon_intensity_g_kwh": 494.2
+    },
+    {
+      "year": 2005,
+      "generation_twh": 161.63,
+      "per_capita_kwh": 2331.0,
+      "renewables_share_pct": 24.59,
+      "fossil_share_pct": 75.41,
+      "solar_share_pct": 0.0,
+      "wind_share_pct": 0.04,
+      "hydro_share_pct": 24.48,
+      "coal_share_pct": 26.73,
+      "gas_share_pct": 45.46,
+      "carbon_intensity_g_kwh": 543.6
+    },
+    {
+      "year": 2006,
+      "generation_twh": 176.25,
+      "per_capita_kwh": 2516.0,
+      "renewables_share_pct": 25.26,
+      "fossil_share_pct": 74.74,
+      "solar_share_pct": 0.0,
+      "wind_share_pct": 0.07,
+      "hydro_share_pct": 25.1,
+      "coal_share_pct": 26.47,
+      "gas_share_pct": 45.78,
+      "carbon_intensity_g_kwh": 537.5
+    },
+    {
+      "year": 2007,
+      "generation_twh": 191.52,
+      "per_capita_kwh": 2707.0,
+      "renewables_share_pct": 19.04,
+      "fossil_share_pct": 80.96,
+      "solar_share_pct": 0.0,
+      "wind_share_pct": 0.19,
+      "hydro_share_pct": 18.72,
+      "coal_share_pct": 27.9,
+      "gas_share_pct": 49.62,
+      "carbon_intensity_g_kwh": 577.8
+    },
+    {
+      "year": 2008,
+      "generation_twh": 198.37,
+      "per_capita_kwh": 2772.0,
+      "renewables_share_pct": 17.35,
+      "fossil_share_pct": 82.65,
+      "solar_share_pct": 0.0,
+      "wind_share_pct": 0.43,
+      "hydro_share_pct": 16.77,
+      "coal_share_pct": 29.1,
+      "gas_share_pct": 49.74,
+      "carbon_intensity_g_kwh": 593.5
+    },
+    {
+      "year": 2009,
+      "generation_twh": 194.81,
+      "per_capita_kwh": 2688.0,
+      "renewables_share_pct": 19.58,
+      "fossil_share_pct": 80.42,
+      "solar_share_pct": 0.0,
+      "wind_share_pct": 0.77,
+      "hydro_share_pct": 18.46,
+      "coal_share_pct": 28.59,
+      "gas_share_pct": 49.33,
+      "carbon_intensity_g_kwh": 577.0
+    },
+    {
+      "year": 2010,
+      "generation_twh": 211.18,
+      "per_capita_kwh": 2879.0,
+      "renewables_share_pct": 26.39,
+      "fossil_share_pct": 73.61,
+      "solar_share_pct": 0.0,
+      "wind_share_pct": 1.38,
+      "hydro_share_pct": 24.53,
+      "coal_share_pct": 26.07,
+      "gas_share_pct": 46.47,
+      "carbon_intensity_g_kwh": 525.0
+    },
+    {
+      "year": 2011,
+      "generation_twh": 229.39,
+      "per_capita_kwh": 3091.0,
+      "renewables_share_pct": 25.32,
+      "fossil_share_pct": 74.68,
+      "solar_share_pct": 0.0,
+      "wind_share_pct": 2.06,
+      "hydro_share_pct": 22.82,
+      "coal_share_pct": 28.87,
+      "gas_share_pct": 45.36,
+      "carbon_intensity_g_kwh": 541.0
+    },
+    {
+      "year": 2012,
+      "generation_twh": 239.49,
+      "per_capita_kwh": 3185.0,
+      "renewables_share_pct": 27.23,
+      "fossil_share_pct": 72.77,
+      "solar_share_pct": 0.0,
+      "wind_share_pct": 2.45,
+      "hydro_share_pct": 24.16,
+      "coal_share_pct": 28.4,
+      "gas_share_pct": 43.63,
+      "carbon_intensity_g_kwh": 527.8
+    },
+    {
+      "year": 2013,
+      "generation_twh": 240.15,
+      "per_capita_kwh": 3143.0,
+      "renewables_share_pct": 28.82,
+      "fossil_share_pct": 71.18,
+      "solar_share_pct": 0.0,
+      "wind_share_pct": 3.15,
+      "hydro_share_pct": 24.74,
+      "coal_share_pct": 26.56,
+      "gas_share_pct": 43.77,
+      "carbon_intensity_g_kwh": 510.0
+    },
+    {
+      "year": 2014,
+      "generation_twh": 251.95,
+      "per_capita_kwh": 3229.0,
+      "renewables_share_pct": 20.89,
+      "fossil_share_pct": 79.11,
+      "solar_share_pct": 0.01,
+      "wind_share_pct": 3.38,
+      "hydro_share_pct": 16.13,
+      "coal_share_pct": 30.27,
+      "gas_share_pct": 47.86,
+      "carbon_intensity_g_kwh": 567.3
+    },
+    {
+      "year": 2015,
+      "generation_twh": 261.77,
+      "per_capita_kwh": 3272.0,
+      "renewables_share_pct": 31.96,
+      "fossil_share_pct": 68.04,
+      "solar_share_pct": 0.07,
+      "wind_share_pct": 4.45,
+      "hydro_share_pct": 25.65,
+      "coal_share_pct": 29.09,
+      "gas_share_pct": 37.9,
+      "carbon_intensity_g_kwh": 504.6
+    },
+    {
+      "year": 2016,
+      "generation_twh": 274.4,
+      "per_capita_kwh": 3361.0,
+      "renewables_share_pct": 32.89,
+      "fossil_share_pct": 67.11,
+      "solar_share_pct": 0.38,
+      "wind_share_pct": 5.66,
+      "hydro_share_pct": 24.5,
+      "coal_share_pct": 33.63,
+      "gas_share_pct": 32.52,
+      "carbon_intensity_g_kwh": 522.8
+    },
+    {
+      "year": 2017,
+      "generation_twh": 297.29,
+      "per_capita_kwh": 3578.0,
+      "renewables_share_pct": 29.34,
+      "fossil_share_pct": 70.66,
+      "solar_share_pct": 0.97,
+      "wind_share_pct": 6.02,
+      "hydro_share_pct": 19.58,
+      "coal_share_pct": 32.79,
+      "gas_share_pct": 37.17,
+      "carbon_intensity_g_kwh": 534.3
+    },
+    {
+      "year": 2018,
+      "generation_twh": 300.15,
+      "per_capita_kwh": 3556.0,
+      "renewables_share_pct": 32.26,
+      "fossil_share_pct": 67.74,
+      "solar_share_pct": 2.6,
+      "wind_share_pct": 6.62,
+      "hydro_share_pct": 19.91,
+      "coal_share_pct": 37.25,
+      "gas_share_pct": 30.02,
+      "carbon_intensity_g_kwh": 541.8
+    },
+    {
+      "year": 2019,
+      "generation_twh": 300.18,
+      "per_capita_kwh": 3517.0,
+      "renewables_share_pct": 43.8,
+      "fossil_share_pct": 56.2,
+      "solar_share_pct": 3.19,
+      "wind_share_pct": 7.21,
+      "hydro_share_pct": 29.53,
+      "coal_share_pct": 37.6,
+      "gas_share_pct": 18.28,
+      "carbon_intensity_g_kwh": 488.4
+    },
+    {
+      "year": 2020,
+      "generation_twh": 302.0,
+      "per_capita_kwh": 3508.0,
+      "renewables_share_pct": 42.16,
+      "fossil_share_pct": 57.84,
+      "solar_share_pct": 3.71,
+      "wind_share_pct": 8.15,
+      "hydro_share_pct": 25.78,
+      "coal_share_pct": 35.19,
+      "gas_share_pct": 22.54,
+      "carbon_intensity_g_kwh": 482.4
+    },
+    {
+      "year": 2021,
+      "generation_twh": 327.88,
+      "per_capita_kwh": 3782.0,
+      "renewables_share_pct": 35.4,
+      "fossil_share_pct": 64.6,
+      "solar_share_pct": 4.05,
+      "wind_share_pct": 9.46,
+      "hydro_share_pct": 16.93,
+      "coal_share_pct": 31.76,
+      "gas_share_pct": 32.74,
+      "carbon_intensity_g_kwh": 500.6
+    },
+    {
+      "year": 2022,
+      "generation_twh": 320.56,
+      "per_capita_kwh": 3682.0,
+      "renewables_share_pct": 41.91,
+      "fossil_share_pct": 58.09,
+      "solar_share_pct": 4.73,
+      "wind_share_pct": 10.82,
+      "hydro_share_pct": 20.8,
+      "coal_share_pct": 35.44,
+      "gas_share_pct": 22.42,
+      "carbon_intensity_g_kwh": 487.9
+    },
+    {
+      "year": 2023,
+      "generation_twh": 319.79,
+      "per_capita_kwh": 3664.0,
+      "renewables_share_pct": 42.01,
+      "fossil_share_pct": 57.99,
+      "solar_share_pct": 5.75,
+      "wind_share_pct": 10.59,
+      "hydro_share_pct": 19.93,
+      "coal_share_pct": 36.91,
+      "gas_share_pct": 20.79,
+      "carbon_intensity_g_kwh": 493.7
+    },
+    {
+      "year": 2024,
+      "generation_twh": 341.23,
+      "per_capita_kwh": 3901.0,
+      "renewables_share_pct": 45.61,
+      "fossil_share_pct": 54.39,
+      "solar_share_pct": 7.52,
+      "wind_share_pct": 10.71,
+      "hydro_share_pct": 21.85,
+      "coal_share_pct": 35.55,
+      "gas_share_pct": 18.55,
+      "carbon_intensity_g_kwh": 469.7
+    },
+    {
+      "year": 2025,
+      "generation_twh": 353.86,
+      "per_capita_kwh": 4036.0,
+      "renewables_share_pct": 43.26,
+      "fossil_share_pct": 56.74,
+      "solar_share_pct": 10.53,
+      "wind_share_pct": 11.14,
+      "hydro_share_pct": 16.18,
+      "coal_share_pct": 34.31,
+      "gas_share_pct": 22.14,
+      "carbon_intensity_g_kwh": 474.7
+    }
+  ],
+  "istanbul_iklim": {
+    "kaynak": "Open-Meteo Historical Weather API (ERA5) — İstanbul 2025-2026 (CC BY 4.0)",
+    "toplam_saat": 8760,
+    "aylik_iklim": [
+      {
+        "month": 1,
+        "label": "Oca",
+        "avg_temp_c": 8.2,
+        "avg_solar_wm2": 67.0,
+        "avg_wind_kmh": 13.9,
+        "heating_degree_days": 304.9,
+        "cooling_degree_days": 0.0
+      },
+      {
+        "month": 2,
+        "label": "Şub",
+        "avg_temp_c": 8.6,
+        "avg_solar_wm2": 96.3,
+        "avg_wind_kmh": 11.6,
+        "heating_degree_days": 262.6,
+        "cooling_degree_days": 0.0
+      },
+      {
+        "month": 3,
+        "label": "Mar",
+        "avg_temp_c": 8.3,
+        "avg_solar_wm2": 128.5,
+        "avg_wind_kmh": 11.0,
+        "heating_degree_days": 299.9,
+        "cooling_degree_days": 0.0
+      },
+      {
+        "month": 4,
+        "label": "Nis",
+        "avg_temp_c": 11.8,
+        "avg_solar_wm2": 229.9,
+        "avg_wind_kmh": 9.7,
+        "heating_degree_days": 187.6,
+        "cooling_degree_days": 0.0
+      },
+      {
+        "month": 5,
+        "label": "May",
+        "avg_temp_c": 17.6,
+        "avg_solar_wm2": 261.6,
+        "avg_wind_kmh": 10.1,
+        "heating_degree_days": 66.7,
+        "cooling_degree_days": 6.1
+      },
+      {
+        "month": 6,
+        "label": "Haz",
+        "avg_temp_c": 23.9,
+        "avg_solar_wm2": 325.1,
+        "avg_wind_kmh": 12.2,
+        "heating_degree_days": 1.1,
+        "cooling_degree_days": 45.8
+      },
+      {
+        "month": 7,
+        "label": "Tem",
+        "avg_temp_c": 25.0,
+        "avg_solar_wm2": 308.3,
+        "avg_wind_kmh": 10.8,
+        "heating_degree_days": 0.0,
+        "cooling_degree_days": 61.4
+      },
+      {
+        "month": 8,
+        "label": "Ağu",
+        "avg_temp_c": 25.4,
+        "avg_solar_wm2": 272.9,
+        "avg_wind_kmh": 13.2,
+        "heating_degree_days": 0.0,
+        "cooling_degree_days": 63.0
+      },
+      {
+        "month": 9,
+        "label": "Eyl",
+        "avg_temp_c": 20.9,
+        "avg_solar_wm2": 193.1,
+        "avg_wind_kmh": 12.1,
+        "heating_degree_days": 11.6,
+        "cooling_degree_days": 15.9
+      },
+      {
+        "month": 10,
+        "label": "Eki",
+        "avg_temp_c": 16.1,
+        "avg_solar_wm2": 122.8,
+        "avg_wind_kmh": 10.9,
+        "heating_degree_days": 75.2,
+        "cooling_degree_days": 0.5
+      },
+      {
+        "month": 11,
+        "label": "Kas",
+        "avg_temp_c": 12.9,
+        "avg_solar_wm2": 84.3,
+        "avg_wind_kmh": 13.6,
+        "heating_degree_days": 158.7,
+        "cooling_degree_days": 0.0
+      },
+      {
+        "month": 12,
+        "label": "Ara",
+        "avg_temp_c": 9.0,
+        "avg_solar_wm2": 66.6,
+        "avg_wind_kmh": 8.9,
+        "heating_degree_days": 280.2,
+        "cooling_degree_days": 0.0
+      }
+    ],
+    "saatlik_gunes": [
+      {
+        "hour": 0,
+        "label": "00:00",
+        "avg_solar_wm2": 0.0,
+        "avg_temp_c": 14.3,
+        "avg_wind_kmh": 10.0
+      },
+      {
+        "hour": 1,
+        "label": "01:00",
+        "avg_solar_wm2": 0.0,
+        "avg_temp_c": 14.0,
+        "avg_wind_kmh": 9.6
+      },
+      {
+        "hour": 2,
+        "label": "02:00",
+        "avg_solar_wm2": 0.0,
+        "avg_temp_c": 13.8,
+        "avg_wind_kmh": 9.5
+      },
+      {
+        "hour": 3,
+        "label": "03:00",
+        "avg_solar_wm2": 0.0,
+        "avg_temp_c": 13.6,
+        "avg_wind_kmh": 9.8
+      },
+      {
+        "hour": 4,
+        "label": "04:00",
+        "avg_solar_wm2": 0.0,
+        "avg_temp_c": 13.4,
+        "avg_wind_kmh": 9.6
+      },
+      {
+        "hour": 5,
+        "label": "05:00",
+        "avg_solar_wm2": 0.0,
+        "avg_temp_c": 13.2,
+        "avg_wind_kmh": 9.6
+      },
+      {
+        "hour": 6,
+        "label": "06:00",
+        "avg_solar_wm2": 0.6,
+        "avg_temp_c": 13.1,
+        "avg_wind_kmh": 9.6
+      },
+      {
+        "hour": 7,
+        "label": "07:00",
+        "avg_solar_wm2": 20.5,
+        "avg_temp_c": 13.4,
+        "avg_wind_kmh": 9.9
+      },
+      {
+        "hour": 8,
+        "label": "08:00",
+        "avg_solar_wm2": 84.2,
+        "avg_temp_c": 14.2,
+        "avg_wind_kmh": 10.3
+      },
+      {
+        "hour": 9,
+        "label": "09:00",
+        "avg_solar_wm2": 188.7,
+        "avg_temp_c": 15.3,
+        "avg_wind_kmh": 11.0
+      },
+      {
+        "hour": 10,
+        "label": "10:00",
+        "avg_solar_wm2": 313.7,
+        "avg_temp_c": 16.5,
+        "avg_wind_kmh": 11.9
+      },
+      {
+        "hour": 11,
+        "label": "11:00",
+        "avg_solar_wm2": 427.3,
+        "avg_temp_c": 17.4,
+        "avg_wind_kmh": 12.4
+      },
+      {
+        "hour": 12,
+        "label": "12:00",
+        "avg_solar_wm2": 517.3,
+        "avg_temp_c": 18.1,
+        "avg_wind_kmh": 12.8
+      },
+      {
+        "hour": 13,
+        "label": "13:00",
+        "avg_solar_wm2": 569.0,
+        "avg_temp_c": 18.6,
+        "avg_wind_kmh": 13.3
+      },
+      {
+        "hour": 14,
+        "label": "14:00",
+        "avg_solar_wm2": 569.4,
+        "avg_temp_c": 18.8,
+        "avg_wind_kmh": 13.7
+      },
+      {
+        "hour": 15,
+        "label": "15:00",
+        "avg_solar_wm2": 524.9,
+        "avg_temp_c": 18.9,
+        "avg_wind_kmh": 14.1
+      },
+      {
+        "hour": 16,
+        "label": "16:00",
+        "avg_solar_wm2": 441.9,
+        "avg_temp_c": 18.6,
+        "avg_wind_kmh": 14.1
+      },
+      {
+        "hour": 17,
+        "label": "17:00",
+        "avg_solar_wm2": 330.7,
+        "avg_temp_c": 17.9,
+        "avg_wind_kmh": 13.8
+      },
+      {
+        "hour": 18,
+        "label": "18:00",
+        "avg_solar_wm2": 204.5,
+        "avg_temp_c": 17.1,
+        "avg_wind_kmh": 13.2
+      },
+      {
+        "hour": 19,
+        "label": "19:00",
+        "avg_solar_wm2": 98.5,
+        "avg_temp_c": 16.2,
+        "avg_wind_kmh": 12.7
+      },
+      {
+        "hour": 20,
+        "label": "20:00",
+        "avg_solar_wm2": 28.9,
+        "avg_temp_c": 15.4,
+        "avg_wind_kmh": 12.1
+      },
+      {
+        "hour": 21,
+        "label": "21:00",
+        "avg_solar_wm2": 1.7,
+        "avg_temp_c": 15.3,
+        "avg_wind_kmh": 11.8
+      },
+      {
+        "hour": 22,
+        "label": "22:00",
+        "avg_solar_wm2": 0.0,
+        "avg_temp_c": 14.9,
+        "avg_wind_kmh": 10.9
+      },
+      {
+        "hour": 23,
+        "label": "23:00",
+        "avg_solar_wm2": 0.0,
+        "avg_temp_c": 14.6,
+        "avg_wind_kmh": 10.4
+      }
+    ]
+  }
+}

@@ -1,6 +1,11 @@
 # EkoFatura — Akıllı Hanehalkı Enerji, Su ve Karbon Bütçesi Panosu
 
 > **Özet:** Hanehalklarının elektrik, doğalgaz ve su tüketimlerini resmî 2026 kademeli tarifeler, gerçek Türkiye enerji/iklim verileri ve bütçe limitleriyle anlık takip ederek hem fatura tasarrufu hem de CO₂ azaltımı sağlayan COP31 TA-1 karar destek prototipi.
+>
+> **Canlı Web Yayını (GitHub Pages — Herkese Açık):**
+> - **Sade Liquid Glass v3 (Ana Site):** https://zranex.github.io/ekofatura-cop31/
+> - **Detaylı Liquid Glass v2:** https://zranex.github.io/ekofatura-cop31/v2/
+> - **5 Slaytlık Görsel Sunum (PDF Yazdırılabilir):** https://zranex.github.io/ekofatura-cop31/sunum_5_slayt.html
 
 ---
 
