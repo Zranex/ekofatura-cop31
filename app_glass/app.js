@@ -217,10 +217,12 @@ async function guncelleGenel() {
 
   const list = document.getElementById("alert-list");
   list.innerHTML = "";
+  const exclSvg = `<svg viewBox="0 0 24 24" aria-hidden="true"><line x1="12" y1="7" x2="12" y2="13"/><circle cx="12" cy="17" r="0.8" fill="currentColor"/></svg>`;
   oneriler.forEach((msg) => {
+    const isSerious = msg.startsWith("KRİTİK") || msg.includes("UYARI") || msg.includes("YAKIN");
     const div = document.createElement("div");
-    div.className = "alert-pill " + (msg.startsWith("KRİTİK") ? "danger" : msg.includes("UYARI") || msg.includes("YAKIN") ? "warn" : "");
-    div.textContent = msg;
+    div.className = "alert-pill " + (isSerious ? "danger" : "safe");
+    div.innerHTML = `<span class="alert-badge-ic ${isSerious ? "red" : "green"}">${exclSvg}</span><span>${msg}</span>`;
     list.appendChild(div);
   });
 
@@ -508,7 +510,6 @@ async function init() {
   renderAuthProfiller();
   renderCihazTablosu();
   renderDotEpiasChart(analiz.epias_saatlik);
-  renderDarkClimateChart(analiz.istanbul_iklim, "chart-dark-climate");
   renderDarkClimateChart(analiz.istanbul_iklim, "chart-ist-full");
   renderEcgEpias(analiz.epias_saatlik);
   renderOwidFull(analiz.owid_yillik);
