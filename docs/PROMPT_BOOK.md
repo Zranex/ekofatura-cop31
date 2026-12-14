@@ -17,7 +17,8 @@
 | `v0.9-canli-aksiyonlu-kademe-radari` | `52f65ac` | Prompt 15 | Kademe Radarı ve Öneriler canlı hesap motoruna bağlandı (1 tıkla uygula, tümünü uygula, geri al toast, veri kaynakları kartı, **9/9 test**) |
 | `v1.0-veri-kaynaklari-sartname-ve-sunum` | `1e1ea21` | Prompt 16 | Veri analiz izlenebilirlik tablosu, YZ Kullanım Beyanı güncellemesi, şartname kontrolü ve saf metin 5 slayt sunum planı |
 | `v1.1-github-pages-canli-site` | `cb85e94` | Prompt 17 | Herkesin erişebileceği canlı GitHub Pages statik yayını (`docs/` v3 + `docs/v2/` + 5 slayt sunum) ve %100 Python-uyumlu JS motoru (9/9 doğrulama) |
-| `v1.2-canli-anlik-akis-nexus2-qr` | *(bu sürüm)* | Prompt 18 | Canlı anlık fatura toplamı + elektrik/doğalgaz/su ayrı canlı akış paneli, Takım Nexus 2 bilgileri (0 yer tutucu), 3 katmanlı veri mimarisi ve QR kodlu 5 slayt sunum |
+| `v1.2-canli-anlik-akis-nexus2-qr` | `0b01da9` | Prompt 18 | Canlı anlık fatura toplamı + elektrik/doğalgaz/su ayrı canlı akış paneli, Takım Nexus 2 bilgileri (0 yer tutucu), 3 katmanlı veri mimarisi ve QR kodlu 5 slayt sunum |
+| `v1.3-slayt-duzeni-final` | *(bu sürüm)* | Prompt 19 | 5 slayt akışının istenen tam sıraya göre yeniden düzenlenmesi: 1. Sorun/Proje/Hedef Kitle · 2. COP31 Uyumu · 3. Veri Kullanımı · 4. Çevre & İnsan Katkısı · 5. Son Hâl & Canlı QR Kod |
 
 ---
 
@@ -208,3 +209,14 @@
   > *"Takım Adı Nexus 2, Okul Nişantaşı Nuri Akın Anadolu Lisesi, üyeler Muhammed, Efe, Devrim. Uygulamaya canlı fatura toplamı ile su, doğalgaz ve elektriğin ayrı anlık verilerini ekle; slaytta veriyi nasıl çektiğimizi, COP31 verilerini sade dilde ve uygulamayı daha çok anlat; en sona canlı sistemimizin QR kodunu ekle; kılavuza göre eksik kalan her şeyi denetle."*
 - **Çıktı Özeti:** Hem `app_simple/` (v3) hem `app_glass/` (v2) hem de GitHub Pages (`docs/` ve `docs/v2/`) sürümlerine *"Anlık Fatura ve Sayaç Akışı"* (açıkça *"Örnek/Sentetik Akıllı Sayaç"* etiketli, 4 ayrı canlı kart + Başlat/Durdur/Sıfırla) eklendi; `README.md`'de 0 `[DOLDURULACAK]` bırakıldı; çevrimdışı vektörel QR kodu (`docs/qr_ekofatura.svg`) Slayt 5'e gömüldü; tüm kılavuz/KVKK/sır/test denetimleri yapıldı.
 - **Nasıl Doğruladık / Neden Değiştirdik:** 9/9 Python testi, 9/9 JS=Python eşitlik testi, iki arayüzde 0 eksik DOM ID, `README.md`'de 0 `[DOLDURULACAK]` ve repoda 0 kişisel veri/gizli anahtar taraması doğrulandı (`v1.2-canli-anlik-akis-nexus2-qr`).
+
+---
+
+## Prompt 19 — Final 5 Slayt Akış Sıralaması (Sorun/Hedef Kitle → COP31 → Veri → Katkı → Son Hâl & QR) (`v1.3-slayt-duzeni-final`)
+- **Aşama:** Faz 3 (Final sunum akışı ve PDF hazırlığı)
+- **Kullanılan Araç / Model:** Antigravity (Gemini)
+- **Amaç:** 5 slaytlık sunumu tam istenen anlatım sırasına (1. Sorun, proje ve hedef kitle · 2. COP31 uyumu · 3. Verilerin kullanımı ve veri çekme sistemi · 4. Çevreye ve insanlara katkı · 5. Uygulamanın son hâli ve taranabilir QR kod) göre yeniden yapılandırmak ve ezber konuşma metnini bu sıraya senkronize etmek.
+- **Prompt Metni:**
+  > *"Slaytı baştan aynı düzende ilk başta sorunu, projenin ne olduğunu, hedef kitlesini, COP31'e uyumunu, verilerin nasıl kullanıldığını, projemizin çevreye ve insanlara nasıl bir katkısı olduğunu ve en sonda da uygulamamızın son hâlinin QR kodunu koyarak düzenle."*
+- **Çıktı Özeti:** `docs/sunum_5_slayt.html` ve `docs/SUNUM_SLAYT_PLANI.md` tam bu 5 slaytlık sıraya göre güncellendi, konuşma rolleri `README.md`'deki güncel dağılıma (Muhammed 1–2, Devrim 3–4, Efe 5 + 45 sn canlı demo) senkronize edildi.
+- **Nasıl Doğruladık / Neden Değiştirdik:** HTML içinde tam 5 slayt (`<section class="slide">`), yerel `Outfit` font bağlantısı ve `qr_ekofatura.svg` taranabilir QR kodu doğrulandı (`v1.3-slayt-duzeni-final`).

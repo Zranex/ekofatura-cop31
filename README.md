@@ -66,10 +66,10 @@ python app_simple/server.py 8082
 - **Canlı Uygulama (Herkese Açık GitHub Pages):** https://zranex.github.io/ekofatura-cop31/ *(QR kod: `docs/qr_ekofatura.svg`)*
 - **5 Slaytlık Sunum Planı, Konuşma Senaryosu ve Jüri Q&A:** [`docs/SUNUM_SLAYT_PLANI.md`](docs/SUNUM_SLAYT_PLANI.md)
 - **PDF Yazdırılabilir 5 Slayt Görsel Sunum (QR Kodlu):** [`docs/sunum_5_slayt.html`](docs/sunum_5_slayt.html) *(Chrome/Edge'de aç → `Ctrl+P` → Yatay → Arka Plan Grafikleri Açık → PDF Kaydet)*
-- **Git Sürüm Etiketleri (Her Prompt = Bir Repo Versiyonu):** `v0.1` → `v0.2` → `v0.3` → `v0.4` → `v0.5` → `v0.6` → `v0.7` → `v0.8` → `v0.9` → `v1.0` → `v1.1` → `v1.2-canli-anlik-akis-nexus2-qr`
+- **Git Sürüm Etiketleri (Her Prompt = Bir Repo Versiyonu):** `v0.1` → `v0.2` → `v0.3` → `v0.4` → `v0.5` → `v0.6` → `v0.7` → `v0.8` → `v0.9` → `v1.0` → `v1.1` → `v1.2` → `v1.3-slayt-duzeni-final`
 
 ## 8. Yapay Zekâ Kullanımı
-Yapay zekâ kullanımının tüm detayları [`docs/YZ_KULLANIM_BEYANI.md`](docs/YZ_KULLANIM_BEYANI.md) ve her biri Git sürüm etiketleriyle eşlenmiş 18 doğrulanmış istemi içeren [`docs/PROMPT_BOOK.md`](docs/PROMPT_BOOK.md) dosyalarında şeffaf biçimde beyan edilmiştir.
+Yapay zekâ kullanımının tüm detayları [`docs/YZ_KULLANIM_BEYANI.md`](docs/YZ_KULLANIM_BEYANI.md) ve her biri Git sürüm etiketleriyle eşlenmiş 19 doğrulanmış istemi içeren [`docs/PROMPT_BOOK.md`](docs/PROMPT_BOOK.md) dosyalarında şeffaf biçimde beyan edilmiştir.
 
 ## 9. Sınırlılıklar ve Gelecek Adımlar
 - **Sınırlılık:** Türkiye'de konut elektrik/su/doğalgaz dağıtım şirketlerinin bireysel tüketicilere açık anlık sayaç API'si bulunmadığından, e-Devlet girişi ve *"Anlık Fatura ve Sayaç Akışı"* canlı simülatörü açıkça **"Örnek / Sentetik Veri"** olarak etiketlenmiştir; bugünkü gerçek kullanım sensör gerektirmeyen sayaç endeksi ve fatura girişi üzerinden çalışır.
