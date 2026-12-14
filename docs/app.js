@@ -17,6 +17,11 @@ let sonCihaz = null;
 let sonAksiyonlar = [];
 let undoSnapshot = null;
 let toastTimer = null;
+let liveTimer = null;
+let liveActive = false;
+let liveDelta = { el: 0, dg: 0, su: 0 };
+let liveBaseTotal = null;
+let liveLoads = { w: 420, dgSa: 0.34, suSa: 18 };
 
 const elIn = {
   butce: document.getElementById("in-butce"),
@@ -120,15 +125,19 @@ async function baglanEDevlet() {
 }
 
 async function guncelleOzet() {
+  const curEl = Number(elIn.el.value) + liveDelta.el;
+  const curDg = Number(elIn.dg.value) + liveDelta.dg;
+  const curSu = Number(elIn.su.value) + liveDelta.su;
+
   document.getElementById("lbl-butce").textContent = fmtTL(elIn.butce.value);
-  document.getElementById("lbl-el").textContent = `${elIn.el.value} kWh`;
-  document.getElementById("lbl-dg").textContent = `${elIn.dg.value} Sm³`;
-  document.getElementById("lbl-su").textContent = `${elIn.su.value} m³`;
+  document.getElementById("lbl-el").textContent = `${fmt(curEl, liveDelta.el > 0 ? 1 : 0)} kWh`;
+  document.getElementById("lbl-dg").textContent = `${fmt(curDg, liveDelta.dg > 0 ? 1 : 0)} Sm³`;
+  document.getElementById("lbl-su").textContent = `${fmt(curSu, liveDelta.su > 0 ? 2 : 0)} m³`;
 
   const qs = new URLSearchParams({
-    elektrik: elIn.el.value,
-    dogalgaz: elIn.dg.value,
-    su: elIn.su.value,
+    elektrik: curEl.toFixed(2),
+    dogalgaz: curDg.toFixed(2),
+    su: curSu.toFixed(3),
     butce: elIn.butce.value,
     ay: elIn.ay.value,
     kisi: elIn.kisi.value,
@@ -138,6 +147,30 @@ async function guncelleOzet() {
   const d = await (await fetch(`/api/hesapla?${qs}`)).json();
   const { elektrik: el, dogalgaz: dg, su, ozet, tasarruf_simulasyonu: ts, istanbul_etki: ist, aksiyonlu_oneriler = [] } = d;
   sonAksiyonlar = aksiyonlu_oneriler;
+
+  // Canlı Anlık Toplam + Ayrı Elektrik / Doğalgaz / Su Kartları
+  if (liveBaseTotal === null) liveBaseTotal = ozet.toplam_tl;
+  const oturumFark = Math.max(0, ozet.toplam_tl - liveBaseTotal);
+  const saatlikTl = ozet.gunluk_mevcut_hiz_tl / 24;
+  document.getElementById("live-rate").textContent = `${fmt(saatlikTl, 2)} TL/saat`;
+  document.getElementById("lv-top-tl").innerHTML = `${fmt(ozet.toplam_tl, 2)}<span>TL</span>`;
+  document.getElementById("lv-top-delta").textContent = liveActive ? `+${fmt(oturumFark, 2)} TL akış` : (oturumFark > 0 ? `+${fmt(oturumFark, 2)} TL` : "Anlık");
+  document.getElementById("lv-top-sub").textContent = `Günlük hız: ${fmt(ozet.gunluk_mevcut_hiz_tl, 1)} TL/gün`;
+
+  const elWatt = liveActive ? liveLoads.w : Math.round((curEl * 1000) / 720);
+  const dgSa = liveActive ? liveLoads.dgSa : +(curDg / 720).toFixed(2);
+  const suSa = liveActive ? liveLoads.suSa : Math.round((curSu * 1000) / 720);
+  document.getElementById("lv-el-tl").innerHTML = `${fmt(el.tutar_tl, 2)}<span>TL</span>`;
+  document.getElementById("lv-el-load").textContent = `${fmt(elWatt)} W`;
+  document.getElementById("lv-el-qty").textContent = `${fmt(curEl, 1)} kWh · ${el.kwh > 240 ? "2. kademe" : "1. kademe"}`;
+
+  document.getElementById("lv-dg-tl").innerHTML = `${fmt(dg.tutar_tl, 2)}<span>TL</span>`;
+  document.getElementById("lv-dg-load").textContent = `${fmt(dgSa, 2)} Sm³/sa`;
+  document.getElementById("lv-dg-qty").textContent = `${fmt(curDg, 1)} Sm³ · ${dg.kademe_ucurum_farki_tl > 0 ? "Üst kademe!" : "1. kademe"}`;
+
+  document.getElementById("lv-su-tl").innerHTML = `${fmt(su.tutar_tl, 2)}<span>TL</span>`;
+  document.getElementById("lv-su-load").textContent = `${fmt(suSa)} L/sa`;
+  document.getElementById("lv-su-qty").textContent = `${fmt(curSu, 2)} m³ · ${su.m3 > 15 ? "2. kademe" : "1. kademe"}`;
 
   document.getElementById("hero-tl").innerHTML = `${fmt(ozet.toplam_tl)}<span>TL</span>`;
   const st = document.getElementById("hero-status");
@@ -293,6 +326,7 @@ function uygulaAksiyon(item) {
   }
 
   undoSnapshot = { el: elIn.el.value, dg: elIn.dg.value, su: elIn.su.value };
+  liveDelta = { el: 0, dg: 0, su: 0 }; liveBaseTotal = null;
   const touched = [];
   if (item.hedef?.elektrik != null) { elIn.el.value = Math.min(600, Math.max(40, item.hedef.elektrik)); touched.push("in-el"); }
   if (item.hedef?.dogalgaz != null) { elIn.dg.value = Math.min(400, Math.max(10, item.hedef.dogalgaz)); touched.push("in-dg"); }
@@ -308,6 +342,7 @@ function uygulaTumAksiyonlar() {
   const fixes = sonAksiyonlar.filter((a) => a.aksiyon_tipi === "set_values");
   if (!fixes.length) return;
   undoSnapshot = { el: elIn.el.value, dg: elIn.dg.value, su: elIn.su.value };
+  liveDelta = { el: 0, dg: 0, su: 0 }; liveBaseTotal = null;
   const touched = [];
   fixes.forEach((a) => {
     if (a.hedef?.elektrik != null) { elIn.el.value = Math.min(600, Math.max(40, a.hedef.elektrik)); touched.push("in-el"); }
@@ -515,8 +550,8 @@ async function init() {
   }
 
   Object.values(elIn).forEach((el) => {
-    el.addEventListener("input", () => { guncelleOzet(); guncelleCihazlar(); });
-    el.addEventListener("change", () => { guncelleOzet(); guncelleSayac(); guncelleTersine(); guncelleCihazlar(); });
+    el.addEventListener("input", () => { liveDelta = { el: 0, dg: 0, su: 0 }; liveBaseTotal = null; guncelleOzet(); guncelleCihazlar(); });
+    el.addEventListener("change", () => { liveDelta = { el: 0, dg: 0, su: 0 }; liveBaseTotal = null; guncelleOzet(); guncelleSayac(); guncelleTersine(); guncelleCihazlar(); });
   });
 
   document.getElementById("tog-sayac").addEventListener("click", () => {
@@ -536,6 +571,7 @@ async function init() {
 
   document.getElementById("btn-sayac-uygula").addEventListener("click", () => {
     if (!sonSayac) return;
+    liveDelta = { el: 0, dg: 0, su: 0 }; liveBaseTotal = null;
     elIn.el.value = Math.min(600, Math.max(40, Math.round(sonSayac.ay_sonu_tahmin.elektrik_kwh)));
     elIn.dg.value = Math.min(400, Math.max(10, Math.round(sonSayac.ay_sonu_tahmin.dogalgaz_sm3)));
     elIn.su.value = Math.min(40, Math.max(3, Math.round(sonSayac.ay_sonu_tahmin.su_m3)));
@@ -545,6 +581,7 @@ async function init() {
 
   document.getElementById("btn-tersine-uygula").addEventListener("click", () => {
     if (!sonTersine) return;
+    liveDelta = { el: 0, dg: 0, su: 0 }; liveBaseTotal = null;
     elIn.butce.value = sonTersine.toplam_butce_tl;
     elIn.kisi.value = Math.min(5, Math.max(1, sonTersine.kisi_sayisi));
     elIn.el.value = Math.min(600, Math.max(40, Math.round(sonTersine.elektrik.max_kwh)));
@@ -567,6 +604,7 @@ async function init() {
   });
   document.getElementById("btn-cihaz-uygula").addEventListener("click", () => {
     if (!sonCihaz) return;
+    liveDelta = { el: 0, dg: 0, su: 0 }; liveBaseTotal = null;
     elIn.el.value = Math.min(600, Math.max(40, Math.round(sonCihaz.toplam_aylik_kwh)));
     elIn.dg.value = Math.min(400, Math.max(10, Math.round(sonCihaz.kombi.yeni_sm3)));
     guncelleOzet();
@@ -575,6 +613,54 @@ async function init() {
 
   document.getElementById("btn-apply-all-radar").addEventListener("click", uygulaTumAksiyonlar);
   document.getElementById("btn-toast-undo").addEventListener("click", geriAlAksiyon);
+
+  // Canlı Akıllı Sayaç Akışı (Örnek/Sentetik) Başlat / Durdur / Sıfırla
+  const toggleBtn = document.getElementById("btn-live-toggle");
+  const resetBtn = document.getElementById("btn-live-reset");
+  const liveDot = document.getElementById("live-dot");
+
+  function setLiveUI(on) {
+    liveDot.classList.toggle("on", on);
+    toggleBtn.classList.toggle("on", on);
+    toggleBtn.textContent = on ? "Canlı Akışı Durdur" : "Canlı Akışı Başlat";
+    document.querySelectorAll(".live-tile").forEach((t) => t.classList.toggle("ticking", on));
+    resetBtn.style.display = (on || liveDelta.el > 0 || liveDelta.dg > 0 || liveDelta.su > 0) ? "inline-flex" : "none";
+  }
+
+  toggleBtn.addEventListener("click", () => {
+    liveActive = !liveActive;
+    if (liveActive) {
+      if (liveDelta.el === 0 && liveDelta.dg === 0 && liveDelta.su === 0) liveBaseTotal = null;
+      setLiveUI(true);
+      liveTimer = setInterval(() => {
+        const dEl = +(0.12 + Math.random() * 0.16).toFixed(2);
+        const dDg = +(0.09 + Math.random() * 0.15).toFixed(2);
+        const dSu = +(0.015 + Math.random() * 0.025).toFixed(3);
+        liveDelta.el = +(liveDelta.el + dEl).toFixed(2);
+        liveDelta.dg = +(liveDelta.dg + dDg).toFixed(2);
+        liveDelta.su = +(liveDelta.su + dSu).toFixed(3);
+        liveLoads = {
+          w: Math.round(380 + Math.random() * 540),
+          dgSa: +(0.32 + Math.random() * 0.34).toFixed(2),
+          suSa: Math.round(16 + Math.random() * 24),
+        };
+        guncelleOzet();
+      }, 1250);
+    } else {
+      clearInterval(liveTimer);
+      setLiveUI(false);
+      guncelleOzet();
+    }
+  });
+
+  resetBtn.addEventListener("click", () => {
+    clearInterval(liveTimer);
+    liveActive = false;
+    liveDelta = { el: 0, dg: 0, su: 0 };
+    liveBaseTotal = null;
+    setLiveUI(false);
+    guncelleOzet();
+  });
 
   document.querySelectorAll(".scale-btn").forEach((b) => {
     b.addEventListener("click", () => {

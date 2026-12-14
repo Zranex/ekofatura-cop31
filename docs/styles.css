@@ -623,10 +623,73 @@ input[type="range"] { width: 100%; accent-color: #15171b; cursor: pointer; }
 
 .impact-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
 
+/* CANLI ANLIK FATURA VE AYRI SAYAÇ AKIŞI */
+.live-strip-card { padding: 18px 22px; gap: 14px; }
+.live-head {
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 10px;
+}
+.live-title-group { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+.live-title-group h2 { font-size: 15.5px; font-weight: 400; letter-spacing: -0.02em; }
+.live-dot {
+  width: 9px; height: 9px; border-radius: 50%; background: var(--muted); flex-shrink: 0;
+  transition: background 0.25s ease, box-shadow 0.25s ease;
+}
+.live-dot.on {
+  background: var(--green);
+  box-shadow: 0 0 0 4px rgba(16, 163, 127, 0.2);
+  animation: livePulse 1.4s ease-in-out infinite;
+}
+@keyframes livePulse { 0%, 100% { box-shadow: 0 0 0 2px rgba(16, 163, 127, 0.28); } 50% { box-shadow: 0 0 0 7px rgba(16, 163, 127, 0.04); } }
+.live-synth-tag {
+  font-size: 11px; font-weight: 400; color: var(--muted);
+  padding: 3px 9px; border-radius: 999px;
+  background: var(--glass-soft); border: 1px solid var(--hairline);
+}
+.live-controls { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+.live-rate-pill {
+  font-size: 11.8px; font-weight: 500; color: var(--text-soft);
+  padding: 5px 11px; border-radius: 999px;
+  background: var(--glass-soft); border: 1px solid var(--hairline);
+  font-variant-numeric: tabular-nums;
+}
+.btn-live-toggle {
+  border: none; border-radius: 999px;
+  background: #15171b; color: #fff;
+  padding: 7px 14px; font-size: 12.2px; font-weight: 500; cursor: pointer;
+  transition: all 0.18s ease;
+}
+.btn-live-toggle.on { background: var(--green); color: #fff; }
+[data-theme="dark"] .btn-live-toggle { background: var(--lime); color: #121417; }
+[data-theme="dark"] .btn-live-toggle.on { background: var(--green); color: #fff; }
+
+.live-grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.live-tile {
+  padding: 13px 15px; border-radius: 18px;
+  background: var(--glass-soft); border: 1px solid var(--hairline);
+  display: flex; flex-direction: column; gap: 4px;
+  transition: border-color 0.25s ease, background 0.25s ease;
+}
+.live-tile.live-total {
+  background: linear-gradient(135deg, rgba(213, 246, 88, 0.2) 0%, var(--glass-strong) 75%);
+  border-color: rgba(16, 163, 127, 0.22);
+}
+.live-tile.ticking { border-color: rgba(16, 163, 127, 0.36); }
+.lt-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: 11.4px; }
+.lt-top span { color: var(--muted); font-weight: 400; }
+.lt-top em { font-style: normal; font-size: 10.8px; font-weight: 500; color: var(--green); font-variant-numeric: tabular-nums; }
+.live-tile b {
+  font-size: 22px; font-weight: 400; letter-spacing: -0.025em;
+  color: var(--text); font-variant-numeric: tabular-nums; line-height: 1.1;
+}
+.live-tile b span { font-size: 12.5px; font-weight: 300; color: var(--muted); margin-left: 3px; }
+.live-tile small { font-size: 11.4px; font-weight: 300; color: var(--muted); font-variant-numeric: tabular-nums; }
+
 @media (max-width: 960px) {
   .two-col, .two-col-eq, .alert-grid, .radar-strip, .src-grid, .impact-4 { grid-template-columns: 1fr; }
+  .live-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .nav-pill-bar { border-radius: 22px; }
 }
 @media (max-width: 580px) {
-  .sliders-grid, .mini-stats, .inline-3 { grid-template-columns: 1fr; }
+  .sliders-grid, .mini-stats, .inline-3, .live-grid-4 { grid-template-columns: 1fr; }
 }

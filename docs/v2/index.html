@@ -173,6 +173,44 @@
 
       <!-- ==================== GÖRÜNÜM 1: GENEL BAKIŞ ==================== -->
       <section class="view-panel active" id="view-overview">
+        <!-- CANLI ANLIK FATURA TOPLAMI VE AYRI ELEKTRİK / DOĞALGAZ / SU VERİLERİ -->
+        <article class="bento-card glass live-strip-card">
+          <div class="live-head">
+            <div class="live-title-group">
+              <span class="live-dot" id="live-dot" aria-hidden="true"></span>
+              <h3>Anlık Fatura ve Sayaç Akışı</h3>
+              <span class="live-synth-tag">Örnek / Sentetik Akıllı Sayaç</span>
+            </div>
+            <div class="live-controls">
+              <span class="live-rate-pill" id="live-rate">— TL/saat</span>
+              <button type="button" class="glass-btn" id="btn-live-reset" style="display:none;">Sıfırla</button>
+              <button type="button" class="btn-live-toggle" id="btn-live-toggle">Canlı Akışı Başlat</button>
+            </div>
+          </div>
+          <div class="live-grid-4">
+            <div class="live-tile live-total">
+              <div class="lt-top"><span>Anlık Toplam Fatura</span><em id="lv-top-delta">Güncel</em></div>
+              <b id="lv-top-tl">—<span>TL</span></b>
+              <small id="lv-top-sub">Günlük hız: — TL/gün</small>
+            </div>
+            <div class="live-tile">
+              <div class="lt-top"><span>Elektrik · Anlık</span><em id="lv-el-load">— W</em></div>
+              <b id="lv-el-tl">—<span>TL</span></b>
+              <small id="lv-el-qty">— kWh · EPDK 2026</small>
+            </div>
+            <div class="live-tile">
+              <div class="lt-top"><span>Doğalgaz · Anlık</span><em id="lv-dg-load">— Sm³/sa</em></div>
+              <b id="lv-dg-tl">—<span>TL</span></b>
+              <small id="lv-dg-qty">— Sm³ · İGDAŞ 2026</small>
+            </div>
+            <div class="live-tile">
+              <div class="lt-top"><span>Su (İSKİ) · Anlık</span><em id="lv-su-load">— L/sa</em></div>
+              <b id="lv-su-tl">—<span>TL</span></b>
+              <small id="lv-su-qty">— m³ · İSKİ 2026</small>
+            </div>
+          </div>
+        </article>
+
         <div class="hero-bento">
           <article class="hero-pulse-card glass">
             <div class="hero-copy">

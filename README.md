@@ -11,10 +11,10 @@
 
 ## 1. Proje Bağlamı
 - **Etkinlik:** "İklim Verisinden Akıllı Çözümlere" Öğrenci Hackathonu (14 Aralık 2026, İstinye Üniversitesi)
-- **Tematik Alan:** TA-1 — Temiz Enerji Dönüşümü (COP31 Elektrifikasyon 35x35 ve Verimlilik Gündemi)
-- **Takım Adı:** [DOLDURULACAK]
-- **Okul:** [DOLDURULACAK]
-- **Görev Kartı:** [DOLDURULACAK]
+- **Tematik Alan:** TA-1 — Temiz Enerji Dönüşümü (COP31 Antalya 35x35 Elektrifikasyon, Adil Geçiş ve Verimlilik Gündemi)
+- **Takım Adı:** Nexus 2
+- **Okul:** Nişantaşı Nuri Akın Anadolu Lisesi
+- **Görev Kartı:** TA-1 — Temiz Enerji Dönüşümü (COP31 Antalya Eylem Gündemi)
 
 ## 2. Problem: Hangi İklim Sorununu Çözüyor, Kimin İçin?
 Türkiye'de hanehalkları ay sonunda gelen elektrik, doğalgaz ve su faturalarında yüksek tutarlarla ve kademe aşımlarıyla (elektrikte 240 kWh, İstanbul doğalgazda Aralık ayı 259,35 Sm³, İSKİ suda 15 m³ sınırı) ancak **fatura kesildikten sonra** karşılaşmaktadır. Kullanıcılar tüketimlerinin hem bütçeye (TL) hem de iklime (kg CO₂) anlık etkisini ve Türkiye şebekesinde güneş/rüzgar üretiminin yoğun olduğu "yeşil saatleri" göremediği için puant saatlerde (17:00–22:00) fosil ağırlıklı ve en pahalı elektriği tüketmektedir.
@@ -62,21 +62,23 @@ python app_simple/server.py 8082
 # (Alternatif Detaylı v2 için: python app_glass/server.py 8081 | Klasik v1 yedek için: python app/server.py 8080)
 ```
 
-## 7. Sunum, Demo ve Sürüm Geçmişi
+## 7. Sunum, Canlı Demo ve Sürüm Geçmişi
+- **Canlı Uygulama (Herkese Açık GitHub Pages):** https://zranex.github.io/ekofatura-cop31/ *(QR kod: `docs/qr_ekofatura.svg`)*
 - **5 Slaytlık Sunum Planı, Konuşma Senaryosu ve Jüri Q&A:** [`docs/SUNUM_SLAYT_PLANI.md`](docs/SUNUM_SLAYT_PLANI.md)
-- **PDF Yazdırılabilir 5 Slayt Görsel Sunum:** [`docs/sunum_5_slayt.html`](docs/sunum_5_slayt.html) *(Chrome/Edge'de aç → `Ctrl+P` → Yatay → Arka Plan Grafikleri Açık → PDF Kaydet)*
-- **Git Sürüm Etiketleri (Her Prompt = Bir Repo Versiyonu):** `v0.1` → `v0.2` → `v0.3` → `v0.4` → `v0.5` → `v0.6` → `v0.7` → `v0.8` → `v0.9` → `v1.0-veri-kaynaklari-sartname-ve-sunum`
+- **PDF Yazdırılabilir 5 Slayt Görsel Sunum (QR Kodlu):** [`docs/sunum_5_slayt.html`](docs/sunum_5_slayt.html) *(Chrome/Edge'de aç → `Ctrl+P` → Yatay → Arka Plan Grafikleri Açık → PDF Kaydet)*
+- **Git Sürüm Etiketleri (Her Prompt = Bir Repo Versiyonu):** `v0.1` → `v0.2` → `v0.3` → `v0.4` → `v0.5` → `v0.6` → `v0.7` → `v0.8` → `v0.9` → `v1.0` → `v1.1` → `v1.2-canli-anlik-akis-nexus2-qr`
 
 ## 8. Yapay Zekâ Kullanımı
-Yapay zekâ kullanımının tüm detayları [`docs/YZ_KULLANIM_BEYANI.md`](docs/YZ_KULLANIM_BEYANI.md) ve her biri Git sürüm etiketleriyle eşlenmiş 16 doğrulanmış istemi içeren [`docs/PROMPT_BOOK.md`](docs/PROMPT_BOOK.md) dosyalarında şeffaf biçimde beyan edilmiştir.
+Yapay zekâ kullanımının tüm detayları [`docs/YZ_KULLANIM_BEYANI.md`](docs/YZ_KULLANIM_BEYANI.md) ve her biri Git sürüm etiketleriyle eşlenmiş 18 doğrulanmış istemi içeren [`docs/PROMPT_BOOK.md`](docs/PROMPT_BOOK.md) dosyalarında şeffaf biçimde beyan edilmiştir.
 
 ## 9. Sınırlılıklar ve Gelecek Adımlar
-- **Sınırlılık:** Türkiye'de konut elektrik/su/doğalgaz dağıtım şirketlerinin bireysel tüketicilere açık anlık sayaç API'si bulunmadığından, e-Devlet girişi ve örnek profiller açıkça *"Örnek / Sentetik Veri"* olarak etiketlenmiştir; gerçek kullanım sensör gerektirmeyen sayaç endeksi ve fatura girişi üzerinden çalışır.
-- **Gelecek Adımlar:** Akıllı priz (MQTT/Matter) ve fatura QR kod okuyucu entegrasyonu, WhatsApp/mobil kademe aşımı bildirimi, EPİAŞ canlı PTF/üretim API bağlantısı.
+- **Sınırlılık:** Türkiye'de konut elektrik/su/doğalgaz dağıtım şirketlerinin bireysel tüketicilere açık anlık sayaç API'si bulunmadığından, e-Devlet girişi ve *"Anlık Fatura ve Sayaç Akışı"* canlı simülatörü açıkça **"Örnek / Sentetik Veri"** olarak etiketlenmiştir; bugünkü gerçek kullanım sensör gerektirmeyen sayaç endeksi ve fatura girişi üzerinden çalışır.
+- **Gelecek Adımlar:** Akıllı priz (MQTT/Matter) ve fatura QR kod okuyucu entegrasyonu, gönüllü e-Devlet OAuth2 / BEDAŞ-İGDAŞ-İSKİ API bağlantısı, WhatsApp/mobil kademe aşımı bildirimi ve EPİAŞ canlı PTF bağlantısı.
 
 ## 10. Takım Üyeleri ve Lisans
-- [DOLDURULACAK — Yalnızca Ad ve Rol, ör. "Ad — Veri ve Analiz"]
-- [DOLDURULACAK — Yalnızca Ad ve Rol, ör. "Ad — Yazılım ve Arayüz"]
-- [DOLDURULACAK — Yalnızca Ad ve Rol, ör. "Ad — Ürün, Prompt Book ve Sunum"]
+**Takım:** Nexus 2 · **Okul:** Nişantaşı Nuri Akın Anadolu Lisesi *(Yalnızca ilk adlar — KVKK uyumlu)*
+- **Muhammed** — Problem Sahibi, Ürün Tasarımı ve COP31 Etki Analizi
+- **Efe** — Açık Veri Analizi, Tarife ve Karbon Hesap Motoru
+- **Devrim** — Yapay Zekâ Mühendisliği, Liquid Glass Arayüz ve Sunum
 
 **Lisans:** MIT Lisansı (Eğitim ve açık kaynak kullanımına açıktır.)

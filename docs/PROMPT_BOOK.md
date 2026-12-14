@@ -16,7 +16,8 @@
 | `v0.8-kisi-basi-kaldir-baloncuk-dengeli` | `d5aa24a` | Prompt 14 | Sade sürümde `Kişi Başı Pay` kaldırılıp `Tasarruf Potansiyeli` eklendi; her iki sürümde baloncuk mesafesi dengelendi ve renk karışımı iyileştirildi |
 | `v0.9-canli-aksiyonlu-kademe-radari` | `52f65ac` | Prompt 15 | Kademe Radarı ve Öneriler canlı hesap motoruna bağlandı (1 tıkla uygula, tümünü uygula, geri al toast, veri kaynakları kartı, **9/9 test**) |
 | `v1.0-veri-kaynaklari-sartname-ve-sunum` | `1e1ea21` | Prompt 16 | Veri analiz izlenebilirlik tablosu, YZ Kullanım Beyanı güncellemesi, şartname kontrolü ve saf metin 5 slayt sunum planı |
-| `v1.1-github-pages-canli-site` | *(bu sürüm)* | Prompt 17 | Herkesin erişebileceği canlı GitHub Pages statik yayını (`docs/` v3 + `docs/v2/` + 5 slayt sunum) ve %100 Python-uyumlu JS motoru (9/9 doğrulama) |
+| `v1.1-github-pages-canli-site` | `cb85e94` | Prompt 17 | Herkesin erişebileceği canlı GitHub Pages statik yayını (`docs/` v3 + `docs/v2/` + 5 slayt sunum) ve %100 Python-uyumlu JS motoru (9/9 doğrulama) |
+| `v1.2-canli-anlik-akis-nexus2-qr` | *(bu sürüm)* | Prompt 18 | Canlı anlık fatura toplamı + elektrik/doğalgaz/su ayrı canlı akış paneli, Takım Nexus 2 bilgileri (0 yer tutucu), 3 katmanlı veri mimarisi ve QR kodlu 5 slayt sunum |
 
 ---
 
@@ -196,3 +197,14 @@
   > *"Şu ana kadar yaptığımız adımları repo versiyonları olarak teker teker kaydet inceleyecekler, bir de sitemizi GitHub'a bağlayıp herkes tarafından bağlanılacak hale getirelim."*
 - **Çıktı Özeti:** `engine/fatura_motoru.py` çekirdeğinin birebir istemci taraflı JS portu (`docs/eko_static_api.js`) ve otomatik paketleyici (`scripts/build_github_pages.py`) oluşturuldu; hem v3 Sade (`docs/index.html`) hem v2 Detaylı (`docs/v2/index.html`) hem de 5 slaytlık görsel sunum (`docs/sunum_5_slayt.html`) GitHub Pages `main / docs` klasörüne paketlendi.
 - **Nasıl Doğruladık / Neden Değiştirdik:** Node.js ile çalıştırılan 9/9 karşılaştırmalı doğrulama testiyle statik GitHub Pages motorunun Python motoruyla birebir aynı kuruş hassasiyetinde sonuç ürettiği doğrulandı (`v1.1-github-pages-canli-site`).
+
+---
+
+## Prompt 18 — Canlı Anlık Fatura + Ayrı Sayaç Akışı, Takım Nexus 2 ve QR Kodlu Final Sunum (`v1.2-canli-anlik-akis-nexus2-qr`)
+- **Aşama:** Faz 3 (Final ürünleştirme ve kılavuz tam uyum denetimi)
+- **Kullanılan Araç / Model:** Antigravity (Gemini)
+- **Amaç:** Uygulamaya canlı anlık fatura toplamı ile elektrik, doğalgaz ve suyun ayrı anlık verilerini (TL + W/Sm³/L + Başlat/Durdur/Sıfırla) eklemek; `README.md`'deki tüm takım bilgilerini (Nexus 2, Nişantaşı Nuri Akın Anadolu Lisesi, Muhammed, Efe, Devrim) doldurup sıfır yer tutucu bırakmak; 5 slaytlık sunuma veri çekme mimarisi, sadeleştirilmiş COP31 verileri, genişletilmiş uygulama tanıtımı ve taranabilir canlı QR kodu eklemek.
+- **Prompt Metni:**
+  > *"Takım Adı Nexus 2, Okul Nişantaşı Nuri Akın Anadolu Lisesi, üyeler Muhammed, Efe, Devrim. Uygulamaya canlı fatura toplamı ile su, doğalgaz ve elektriğin ayrı anlık verilerini ekle; slaytta veriyi nasıl çektiğimizi, COP31 verilerini sade dilde ve uygulamayı daha çok anlat; en sona canlı sistemimizin QR kodunu ekle; kılavuza göre eksik kalan her şeyi denetle."*
+- **Çıktı Özeti:** Hem `app_simple/` (v3) hem `app_glass/` (v2) hem de GitHub Pages (`docs/` ve `docs/v2/`) sürümlerine *"Anlık Fatura ve Sayaç Akışı"* (açıkça *"Örnek/Sentetik Akıllı Sayaç"* etiketli, 4 ayrı canlı kart + Başlat/Durdur/Sıfırla) eklendi; `README.md`'de 0 `[DOLDURULACAK]` bırakıldı; çevrimdışı vektörel QR kodu (`docs/qr_ekofatura.svg`) Slayt 5'e gömüldü; tüm kılavuz/KVKK/sır/test denetimleri yapıldı.
+- **Nasıl Doğruladık / Neden Değiştirdik:** 9/9 Python testi, 9/9 JS=Python eşitlik testi, iki arayüzde 0 eksik DOM ID, `README.md`'de 0 `[DOLDURULACAK]` ve repoda 0 kişisel veri/gizli anahtar taraması doğrulandı (`v1.2-canli-anlik-akis-nexus2-qr`).
