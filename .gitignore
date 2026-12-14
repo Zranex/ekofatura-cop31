@@ -1,0 +1,28 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+.ipynb_checkpoints/
+
+# Node / Frontend (eklenirse)
+node_modules/
+dist/
+
+# İşletim sistemi & Editör
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Gizli bilgi / ortam değişkeni (KVKK & Güvenlik)
+.env
+.env.*
+*.key
+*.pem
+secrets.toml
+
+# Yarışma kişisel belgeleri / görselleri bu klasöre konmamalı
+*.jpeg
+*.jpg

@@ -1,0 +1,2 @@
+# EkoFatura saf Python 3 standart kütüphanesi ile çalışır (harici ağır paket gerekmez).
+# Böylece çevrimdışı/yavaş ağ ortamlarında ve tüm bilgisayarlarda anında çalıştırılabilir.

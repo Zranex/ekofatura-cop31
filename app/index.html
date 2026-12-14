@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EkoFatura · COP31 TA-1 Akıllı Hanehalkı Enerji, Su ve Karbon Bütçesi</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">⚡</div>
+        <div>
+          <h1>EkoFatura — Hanehalkı Fatura, Bütçe ve Karbon Yönetimi</h1>
+          <p>COP31 Antalya · TA-1 Temiz Enerji Dönüşümü · Gerçek EPİAŞ (52.584 saat) + OWID + İstanbul ERA5 (8.760 saat)</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button class="pill-btn active" data-preset="aile">4 Kişilik Aile</button>
+        <button class="pill-btn" data-preset="ogrenci">Öğrenci Evi (3 Kişi)</button>
+        <button class="pill-btn" data-preset="ucurum">Kademe Uçurumu Alarmı</button>
+        <button class="theme-btn" id="btn-theme" title="Açık / Koyu Tema Değiştir">🌙 Koyu Tema</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tabbar-wrap" aria-label="Uygulama Sekmeleri">
+    <div class="tabbar">
+      <button class="tab-btn active" data-tab="overview">📊 Genel Bakış</button>
+      <button class="tab-btn" data-tab="meter">🧮 Bütçe &amp; Sayaç</button>
+      <button class="tab-btn" data-tab="appliances">🔌 Cihaz &amp; Yeşil Saat</button>
+      <button class="tab-btn" data-tab="analytics">📈 Gerçek Veri Analizi</button>
+      <button class="tab-btn" data-tab="impact">🌍 İstanbul Etkisi</button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- ==================== SEKME 1: GENEL BAKIŞ ==================== -->
+    <section class="tab-panel active" id="tab-overview">
+      <div class="kpi-grid">
+        <article class="card">
+          <div class="kpi-label">
+            <span>Tahmini Aylık Fatura</span>
+            <span class="badge badge-ok" id="kpi-butce-badge">GÜVENLİ</span>
+          </div>
+          <div class="kpi-value" id="kpi-toplam-tl">— TL</div>
+          <div class="kpi-sub" id="kpi-kisi-sub">Kişi başı: — TL · Elektrik/Gaz/Su</div>
+        </article>
+
+        <article class="card">
+          <div class="kpi-label">
+            <span>Bütçe &amp; Kalan Günlük Kota</span>
+            <span class="badge badge-info" id="kpi-oran-badge">%0</span>
+          </div>
+          <div class="kpi-value" id="kpi-kota-tl">— TL/gün</div>
+          <div class="progress-track">
+            <div class="progress-fill" id="butce-bar" style="width:0%; background:#059669;"></div>
+          </div>
+          <div class="kpi-sub" id="kpi-kota-sub">Kalan günde harcayabileceğin max tutar</div>
+        </article>
+
+        <article class="card">
+          <div class="kpi-label">
+            <span>Aylık Karbon Ayak İzi</span>
+            <span class="badge badge-info">ETKB + IPCC</span>
+          </div>
+          <div class="kpi-value" id="kpi-co2-kg">— kg CO₂e</div>
+          <div class="kpi-sub" id="kpi-agac-sub">Yıllık dengeleme için ~— ağaç gerekir</div>
+        </article>
+
+        <article class="card">
+          <div class="kpi-label">
+            <span>Tasarruf Hedefi Kazancı</span>
+            <span class="badge badge-ok" id="kpi-hedef-badge">-%15 Hedef</span>
+          </div>
+          <div class="kpi-value" id="kpi-kazanc-tl">— TL/ay</div>
+          <div class="kpi-sub" id="kpi-kazanc-sub">Yılda — TL ve — kg CO₂e tasarruf</div>
+        </article>
+      </div>
+
+      <div class="two-col">
+        <div class="card">
+          <div class="card-title">
+            <span>Hızlı Tüketim ve Bütçe Kontrol Paneli</span>
+            <span class="badge badge-ok">2026 Resmî Tarifeler</span>
+          </div>
+
+          <div class="form-grid-3">
+            <div class="field">
+              <label for="in-butce">Aylık Bütçe Limiti (TL)</label>
+              <input type="number" id="in-butce" min="500" max="25000" step="100" value="6500" />
+            </div>
+            <div class="field">
+              <label for="in-kisi">Evdeki Kişi Sayısı</label>
+              <input type="number" id="in-kisi" min="1" max="12" value="4" />
+            </div>
+            <div class="field">
+              <label for="in-ay">Dönem (Ay)</label>
+              <select id="in-ay">
+                <option value="1">Ocak (285 Sm³)</option>
+                <option value="2">Şubat (265 Sm³)</option>
+                <option value="3">Mart (220 Sm³)</option>
+                <option value="4">Nisan (145 Sm³)</option>
+                <option value="5">Mayıs (75 Sm³)</option>
+                <option value="6">Haziran (45 Sm³)</option>
+                <option value="7">Temmuz (40 Sm³)</option>
+                <option value="8">Ağustos (40 Sm³)</option>
+                <option value="9">Eylül (50 Sm³)</option>
+                <option value="10">Ekim (95 Sm³)</option>
+                <option value="11">Kasım (136 Sm³ · Resmî)</option>
+                <option value="12" selected>Aralık (259,35 Sm³ · Resmî)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-head">
+              <span>⚡ Elektrik (kWh/ay)</span>
+              <span class="control-val"><span id="val-el">265</span> kWh → <strong id="tl-el">— TL</strong></span>
+            </div>
+            <input type="range" id="in-el" min="40" max="650" step="5" value="265" />
+            <div class="kademe-row">
+              <span id="kad-el">—</span>
+              <span id="co2-el">— kg CO₂e</span>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-head">
+              <span>🔥 Doğalgaz (Sm³/ay)</span>
+              <span class="control-val"><span id="val-dg">245</span> Sm³ → <strong id="tl-dg">— TL</strong></span>
+            </div>
+            <input type="range" id="in-dg" min="10" max="420" step="2" value="245" />
+            <div class="kademe-row">
+              <span id="kad-dg">—</span>
+              <span id="co2-dg">— kg CO₂e</span>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-head">
+              <span>💧 Su (m³/ay · İSKİ)</span>
+              <span class="control-val"><span id="val-su">15</span> m³ → <strong id="tl-su">— TL</strong></span>
+            </div>
+            <input type="range" id="in-su" min="3" max="45" step="1" value="15" />
+            <div class="kademe-row">
+              <span id="kad-su">—</span>
+              <span id="co2-su">— kg CO₂e</span>
+            </div>
+          </div>
+
+          <div class="form-grid-3" style="margin-bottom:0;">
+            <div class="field">
+              <label for="in-tarife">Elektrik Tarifesi</label>
+              <select id="in-tarife">
+                <option value="tek_zamanli" selected>Tek Zamanlı Kademeli</option>
+                <option value="uc_zamanli">3 Zamanlı (Gece/Gündüz/Puant)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="in-gun">Ayın Günü (1–29)</label>
+              <input type="number" id="in-gun" min="1" max="29" value="14" />
+            </div>
+            <div class="field">
+              <label for="in-tasarruf">Tasarruf Hedefi (%)</label>
+              <input type="number" id="in-tasarruf" min="5" max="40" step="5" value="15" />
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>Kademe Uçurumu Radarı ve Akıllı Uyarılar</span>
+            <span class="badge badge-warn">Anlık Alarm Sistemi</span>
+          </div>
+
+          <div class="three-col" style="margin-bottom:14px;">
+            <div class="mini-box">
+              <div class="m-lbl">⚡ Elektrik (240 kWh)</div>
+              <div class="m-val" id="rad-el-pct">—</div>
+              <div class="progress-track"><div class="progress-fill" id="rad-el-bar"></div></div>
+              <div class="m-sub" id="rad-el-sub">—</div>
+            </div>
+            <div class="mini-box">
+              <div class="m-lbl">🔥 Doğalgaz Sınırı</div>
+              <div class="m-val" id="rad-dg-pct">—</div>
+              <div class="progress-track"><div class="progress-fill" id="rad-dg-bar"></div></div>
+              <div class="m-sub" id="rad-dg-sub">—</div>
+            </div>
+            <div class="mini-box">
+              <div class="m-lbl">💧 Su (15 m³ Kademe)</div>
+              <div class="m-val" id="rad-su-pct">—</div>
+              <div class="progress-track"><div class="progress-fill" id="rad-su-bar"></div></div>
+              <div class="m-sub" id="rad-su-sub">—</div>
+            </div>
+          </div>
+
+          <div class="alert-list" id="alert-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SEKME 2: BÜTÇE & SAYAÇ ==================== -->
+    <section class="tab-panel" id="tab-meter">
+      <div class="two-col">
+        <!-- GERÇEK SAYAÇ ENDEKSİ GİRİŞİ -->
+        <div class="card">
+          <div class="card-title">
+            <span>1. Gerçek Sayaç Endeksi Okuyucu</span>
+            <span class="badge badge-ok">Özel Sensör Gerektirmez</span>
+          </div>
+          <p class="sub-note">
+            Evinizdeki elektrik, doğalgaz ve su sayaçlarının ay başı (fatura) endeksi ile bugünkü endeksini girin; sistem anlık gerçekleşen tutarı ve ay sonu tahminini çıkarsın.
+          </p>
+
+          <div class="form-grid-3">
+            <div class="field"><label for="m-el-ilk">⚡ Elektrik İlk (kWh)</label><input type="number" id="m-el-ilk" value="12400" step="1" /></div>
+            <div class="field"><label for="m-el-son">⚡ Elektrik Güncel (kWh)</label><input type="number" id="m-el-son" value="12525" step="1" /></div>
+            <div class="field"><label for="m-gun">Geçen Gün Sayısı</label><input type="number" id="m-gun" value="14" min="1" max="30" /></div>
+          </div>
+          <div class="form-grid-2">
+            <div class="field"><label for="m-dg-ilk">🔥 Doğalgaz İlk (Sm³)</label><input type="number" id="m-dg-ilk" value="4800" step="1" /></div>
+            <div class="field"><label for="m-dg-son">🔥 Doğalgaz Güncel (Sm³)</label><input type="number" id="m-dg-son" value="4926" step="1" /></div>
+          </div>
+          <div class="form-grid-2">
+            <div class="field"><label for="m-su-ilk">💧 Su İlk (m³)</label><input type="number" id="m-su-ilk" value="310" step="0.5" /></div>
+            <div class="field"><label for="m-su-son">💧 Su Güncel (m³)</label><input type="number" id="m-su-son" value="318" step="0.5" /></div>
+          </div>
+
+          <div class="two-col" style="margin: 12px 0;">
+            <div class="mini-box">
+              <div class="m-lbl">Bugüne Kadar Oluşan (Gerçek)</div>
+              <div class="m-val" id="m-simdi-tl">— TL</div>
+              <div class="m-sub" id="m-simdi-detay">— kWh · — Sm³ · — m³</div>
+            </div>
+            <div class="mini-box">
+              <div class="m-lbl">30 Günlük Ay Sonu Tahmini</div>
+              <div class="m-val" id="m-proj-tl">— TL</div>
+              <div class="m-sub" id="m-proj-detay">— kWh · — Sm³ · — m³</div>
+            </div>
+          </div>
+
+          <div id="m-ucurum-uyari" class="alert-item danger" style="display:none; margin-bottom:12px;"></div>
+          <button class="btn-primary" id="btn-sayac-aktar">Bu Sayaç Tahminini Genel Bakış'a Aktar →</button>
+        </div>
+
+        <!-- TERSİNE BÜTÇE HESAPLAYICI -->
+        <div class="card">
+          <div class="card-title">
+            <span>2. Tersine Bütçe Hesaplayıcı (Max Kota Çözücü)</span>
+            <span class="badge badge-info">Öğrenci &amp; Sabit Gelir</span>
+          </div>
+          <p class="sub-note">
+            "Bu ay maksimum kaç TL harcayabilirim?" sorusunu girin; sistem 2026 kademeli tarifelerini tersine çözerek harcayabileceğiniz <strong>maksimum kWh, Sm³ ve m³</strong> kotalarını çıkarsın.
+          </p>
+
+          <div class="form-grid-2">
+            <div class="field"><label for="tb-butce">Maksimum Aylık Bütçen (TL)</label><input type="number" id="tb-butce" value="4200" min="500" max="20000" step="100" /></div>
+            <div class="field"><label for="tb-kisi">Evdeki Kişi Sayısı</label><input type="number" id="tb-kisi" value="3" min="1" max="12" /></div>
+          </div>
+
+          <div class="form-grid-3">
+            <div class="field"><label for="tb-el-pay">⚡ Elektrik Payı (%)</label><input type="number" id="tb-el-pay" value="22" min="5" max="80" /></div>
+            <div class="field"><label for="tb-dg-pay">🔥 Doğalgaz Payı (%)</label><input type="number" id="tb-dg-pay" value="60" min="5" max="80" /></div>
+            <div class="field"><label for="tb-su-pay">💧 Su Payı (%)</label><input type="number" id="tb-su-pay" value="18" min="5" max="80" /></div>
+          </div>
+
+          <div class="three-col" style="margin: 12px 0;">
+            <div class="mini-box">
+              <div class="m-lbl">Kişi Başı Max Bütçe</div>
+              <div class="m-val" id="tb-kisi-tl">— TL</div>
+              <div class="m-sub">Adil ortak paylaşım</div>
+            </div>
+            <div class="mini-box">
+              <div class="m-lbl">Günlük Max Harcama</div>
+              <div class="m-val" id="tb-gun-tl">— TL/gün</div>
+              <div class="m-sub">30 günlük ortalama</div>
+            </div>
+            <div class="mini-box">
+              <div class="m-lbl">Karbon Bütçesi</div>
+              <div class="m-val" id="tb-co2">— kg</div>
+              <div class="m-sub">Aylık max CO₂e</div>
+            </div>
+          </div>
+
+          <div class="alert-list">
+            <div class="alert-item" id="tb-el-out">—</div>
+            <div class="alert-item warn" id="tb-dg-out">—</div>
+            <div class="alert-item" id="tb-su-out">—</div>
+          </div>
+          <div style="margin-top:12px;">
+            <button class="btn-secondary" id="btn-tb-aktar">Bu Kotaları Genel Bakış Limiti Olarak Uygula →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SEKME 3: CİHAZ & YEŞİL SAAT ==================== -->
+    <section class="tab-panel" id="tab-appliances">
+      <div class="two-col">
+        <div class="card">
+          <div class="card-title">
+            <span>Ev Cihazları Tüketim &amp; Saat Dilimi Planlayıcı</span>
+            <button class="btn-primary" id="btn-yesil-kaydir">🌿 Tümünü Ucuz/Yeşil Saate Kaydır</button>
+          </div>
+          <p class="sub-note">
+            EPDK 3 zamanlı tarifede <strong>Puant (17–22): 7,00 TL</strong> · <strong>Gündüz (06–17): 4,92 TL</strong> · <strong>Gece (22–06): 3,26 TL/kWh</strong>. Hangi cihazı ne zaman çalıştırdığınızı seçin:
+          </p>
+          <div style="overflow-x:auto;">
+            <table class="device-table">
+              <thead>
+                <tr>
+                  <th>Cihaz</th>
+                  <th>Haftalık</th>
+                  <th>Saat Dilimi</th>
+                  <th>Aylık kWh</th>
+                  <th>Maliyet</th>
+                </tr>
+              </thead>
+              <tbody id="device-tbody"></tbody>
+            </table>
+          </div>
+          <p class="sub-note" style="margin-top:10px; margin-bottom:0;">
+            * Buzdolabı, aydınlatma ve modem için aylık 95 kWh sabit baz yük eklenir.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>Isıtma (Kombi), Su (Duş) ve Yeşil Saat Kazanç Özeti</span>
+            <span class="badge badge-ok">COP31 Davranış Değişikliği</span>
+          </div>
+
+          <div class="control-group">
+            <div class="control-head">
+              <span>🌡️ Kombi Sıcaklığını Düşürme (1°C ≈ %6,5 tasarruf)</span>
+              <span class="control-val">-<span id="val-kombi">1.0</span> °C</span>
+            </div>
+            <input type="range" id="in-kombi" min="0" max="4" step="0.5" value="1" />
+            <div class="kademe-row">
+              <span id="kombi-sm3-sub">—</span>
+              <strong id="kombi-tl-sub">— TL/ay</strong>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-head">
+              <span>🚿 Duş Süresini Kısaltma (kişi başı günlük)</span>
+              <span class="control-val">-<span id="val-dus">2</span> dk</span>
+            </div>
+            <input type="range" id="in-dus" min="0" max="6" step="1" value="2" />
+            <div class="kademe-row">
+              <span id="dus-m3-sub">— m³/ay su tasarrufu</span>
+              <strong id="dus-tl-sub">— TL/ay</strong>
+            </div>
+          </div>
+
+          <div class="three-col" style="margin-bottom:12px;">
+            <div class="mini-box">
+              <div class="m-lbl">⚡ Saat Kaydırma</div>
+              <div class="m-val" id="cihaz-el-kazanc">— TL</div>
+              <div class="m-sub">Puant → Gece/Yeşil</div>
+            </div>
+            <div class="mini-box">
+              <div class="m-lbl">💰 Toplam Kazanç</div>
+              <div class="m-val" id="cihaz-top-kazanc">— TL/ay</div>
+              <div class="m-sub" id="cihaz-yil-kazanc">Yılda — TL</div>
+            </div>
+            <div class="mini-box">
+              <div class="m-lbl">🌿 Önlenen Karbon</div>
+              <div class="m-val" id="cihaz-co2-kazanc">— kg</div>
+              <div class="m-sub">Aylık CO₂e azaltımı</div>
+            </div>
+          </div>
+
+          <div class="alert-item" id="cihaz-ozet-not">
+            Hesaplanıyor...
+          </div>
+          <div style="margin-top:12px;">
+            <button class="btn-secondary" id="btn-cihaz-aktar">Cihaz Toplam kWh Değerini Genel Bakış'a Aktar →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SEKME 4: GERÇEK VERİ ANALİZİ ==================== -->
+    <section class="tab-panel" id="tab-analytics">
+      <div class="kpi-grid">
+        <article class="card">
+          <div class="kpi-label"><span>EPİAŞ Analiz Edilen Veri</span><span class="badge badge-ok">CC BY-SA 4.0</span></div>
+          <div class="kpi-value">52.584 saat</div>
+          <div class="kpi-sub">Türkiye 2018–2023 · %100 geçerli kayıt</div>
+        </article>
+        <article class="card">
+          <div class="kpi-label"><span>En Ucuz vs En Pahalı Saat</span><span class="badge badge-danger">+%54,9 Fark</span></div>
+          <div class="kpi-value">12:00 vs 20:00</div>
+          <div class="kpi-sub">1.731 TL/MWh (öğle güneş) vs 2.681 TL/MWh (puant)</div>
+        </article>
+        <article class="card">
+          <div class="kpi-label"><span>Türkiye Güneş Sıçraması</span><span class="badge badge-info">OWID / Ember</span></div>
+          <div class="kpi-value">%4,05 → %10,53</div>
+          <div class="kpi-sub">2021–2025 arası 2,6 kat artış (2025 Yenilenebilir: %43,3)</div>
+        </article>
+        <article class="card">
+          <div class="kpi-label"><span>İstanbul İklim Gözlemi</span><span class="badge badge-warn">ERA5 · CC BY 4.0</span></div>
+          <div class="kpi-value">8.760 saat</div>
+          <div class="kpi-sub">2025–2026 sıcaklık, güneş radyasyonu ve HDD/CDD</div>
+        </article>
+      </div>
+
+      <div class="three-col">
+        <article class="card">
+          <div class="card-title" style="margin-bottom:4px;">
+            <span>Grafik 1 · EPİAŞ 24 Saatlik Fiyat (PTF) &amp; Yenilenebilir</span>
+          </div>
+          <div class="chart-legend">
+            <span><i class="leg-dot" style="background:#059669;"></i>Gece 3,26 TL</span>
+            <span><i class="leg-dot" style="background:#0284c7;"></i>Gündüz 4,92 TL</span>
+            <span><i class="leg-dot" style="background:#dc2626;"></i>Puant 7,00 TL</span>
+            <span><i class="leg-dot" style="background:#f59e0b;"></i>Yenilenebilir %</span>
+          </div>
+          <div class="chart-wrap" id="chart-epias"></div>
+          <div class="chart-insight" id="insight-epias">Yükleniyor...</div>
+        </article>
+
+        <article class="card">
+          <div class="card-title" style="margin-bottom:4px;">
+            <span>Grafik 2 · Türkiye Temiz Enerji Dönüşümü (2010–2025)</span>
+          </div>
+          <div class="chart-legend">
+            <span><i class="leg-dot" style="background:#059669;"></i>Yenilenebilir %</span>
+            <span><i class="leg-dot" style="background:#f59e0b;"></i>Güneş %</span>
+            <span><i class="leg-dot" style="background:#64748b;"></i>Karbon (g/kWh)</span>
+          </div>
+          <div class="chart-wrap" id="chart-owid"></div>
+          <div class="chart-insight" id="insight-owid">Yükleniyor...</div>
+        </article>
+
+        <article class="card">
+          <div class="card-title" style="margin-bottom:4px;">
+            <span>Grafik 3 · İstanbul Isıtma/Soğutma Yükü (HDD/CDD)</span>
+          </div>
+          <div class="chart-legend">
+            <span><i class="leg-dot" style="background:#dc2626;"></i>Isıtma (HDD)</span>
+            <span><i class="leg-dot" style="background:#0284c7;"></i>Soğutma (CDD)</span>
+            <span><i class="leg-dot" style="background:#059669;"></i>Sıcaklık (°C)</span>
+          </div>
+          <div class="chart-wrap" id="chart-istanbul"></div>
+          <div class="chart-insight" id="insight-istanbul">Yükleniyor...</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== SEKME 5: İSTANBUL ETKİSİ ==================== -->
+    <section class="tab-panel" id="tab-impact">
+      <div class="card">
+        <div class="card-title">
+          <span>Apartmandan İstanbul'a Toplu COP31 İklim Etkisi (Jüri Ö4)</span>
+          <span class="badge badge-ok" id="ist-hane-badge">250.000 hane (%5)</span>
+        </div>
+        <p class="sub-note">
+          Bir hanedeki <strong id="ist-hedef-txt">%15</strong> tasarruf hedefi daha geniş ölçeklere yayıldığında ne olur? Ölçek seçin veya İstanbul katılım yüzdesini değiştirin:
+        </p>
+
+        <div class="scale-pills">
+          <button class="scale-pill" data-katilim="0.0005">🏢 1 Apartman (~25 hane)</button>
+          <button class="scale-pill" data-katilim="0.01">🏫 1 Okul Çevresi (500 hane)</button>
+          <button class="scale-pill" data-katilim="0.1">🏘️ 1 Mahalle (5.000 hane)</button>
+          <button class="scale-pill" data-katilim="2">🏙️ 1 İlçe (100.000 hane)</button>
+          <button class="scale-pill active" data-katilim="5">🌍 İstanbul %5 (250.000 hane)</button>
+          <button class="scale-pill" data-katilim="15">🚀 İstanbul %15 (750.000 hane)</button>
+        </div>
+
+        <div class="control-group">
+          <div class="control-head">
+            <span>İstanbul 5 Milyon Hane Katılım Oranı (%)</span>
+            <span class="control-val">%<span id="val-katilim">5</span> (<span id="val-katilim-hane">250.000</span> hane)</span>
+          </div>
+          <input type="range" id="in-katilim" min="0.1" max="25" step="0.1" value="5" />
+        </div>
+
+        <div class="scale-hero">
+          <div class="kpi-grid">
+            <div class="mini-box">
+              <div class="m-lbl">⚡ Yıllık Elektrik Tasarrufu</div>
+              <div class="m-val" id="ist-mwh">— MWh</div>
+              <div class="m-sub">COP31 Elektrifikasyon 35x35 desteği</div>
+            </div>
+            <div class="mini-box">
+              <div class="m-lbl">🔥 Yıllık Doğalgaz Tasarrufu</div>
+              <div class="m-val" id="ist-dg">— Sm³</div>
+              <div class="m-sub">Fosil yakıt ithalatında azalma</div>
+            </div>
+            <div class="mini-box">
+              <div class="m-lbl">💧 Yıllık Su Tasarrufu</div>
+              <div class="m-val" id="ist-su">— m³</div>
+              <div class="m-sub">İstanbul baraj rezervlerine katkı</div>
+            </div>
+            <div class="mini-box">
+              <div class="m-lbl">🌿 Önlenen Karbon &amp; Ağaç</div>
+              <div class="m-val" id="ist-co2">— ton CO₂e</div>
+              <div class="m-sub" id="ist-agac">≈ — yetişkin ağaç/yıl</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div>
+      <strong>Açık Veri Kaynakları:</strong>
+      Kaggle/EPİAŞ Hourly Energy Türkiye 2018–2023 (CC BY-SA 4.0) · OWID/Ember 2000–2025 (CC BY 4.0) · Open-Meteo ERA5 İstanbul (CC BY 4.0) · 2026 EPDK/İSKİ/İGDAŞ &amp; ETKB.
+    </div>
+    <div>
+      <strong>EkoFatura · COP31 TA-1</strong> · Tüm hesaplar gerçek kademeli tarife formülleri ve doğrulanmış açık verilerle çalışır.
+    </div>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>

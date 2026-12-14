@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EkoFatura · Liquid Glass · COP31 TA-1 Akıllı Enerji &amp; Bütçe</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <!-- Yumuşak Liquid Glass Aurora Arka Planı -->
+  <div class="aurora-bg" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <!-- ==================== SOFT LİQUİD GLASS e-DEVLET GİRİŞ EKRANI ==================== -->
+  <section class="auth-screen" id="auth-screen">
+    <div class="auth-shell glass">
+      <div class="auth-left">
+        <div>
+          <div class="soft-chip" style="margin-bottom:16px;">
+            <span class="dot-green"></span>
+            <span>COP31 Antalya · TA-1 Temiz Enerji Dönüşümü</span>
+          </div>
+          <h1 class="auth-hero-title">
+            <span>EkoFatura'ya hoş geldin,</span>
+            Ev faturalarını ve karbon ayak izini tek dokunuşla yönet.
+          </h1>
+          <p class="auth-desc" style="margin-top:12px;">
+            Elektrik, doğalgaz ve su aboneliklerini güvenli <strong>e-Devlet Kapısı (Demo OAuth2)</strong> akışıyla bağla; ay sonu gelmeden faturanı, kademe uçurumlarını ve günlük harcama kotanı gerçek <strong>2026 EPDK / İGDAŞ / İSKİ</strong> tarifeleri ve <strong>52.584 saatlik EPİAŞ</strong> verileriyle anlık gör.
+          </p>
+        </div>
+
+        <div class="auth-benefits">
+          <div class="benefit-pill">
+            <b>⚡ 3 Fatura Tek Panel</b>
+            <span>Elektrik · Doğalgaz · Su kademe radarı</span>
+          </div>
+          <div class="benefit-pill">
+            <b>🧮 Tersine Bütçe</b>
+            <span>Max TL gir → kWh, Sm³, m³ kotanı al</span>
+          </div>
+          <div class="benefit-pill">
+            <b>🌿 Yeşil Saat</b>
+            <span>EPİAŞ verisiyle puanttan %53 tasarruf</span>
+          </div>
+        </div>
+
+        <div class="kvkk-note">
+          <strong>🛡️ KVKK &amp; Veri Dürüstlüğü Güvencesi:</strong> Bu ekran gelecekteki e-Devlet / EPDK açık abonelik entegrasyonunun prototip akışıdır. <strong>Gerçek T.C. Kimlik No veya şifre istenmez.</strong> Demo hesapları kurgusal <em>(örnek/sentetik)</em> sayaç verisi içerir; tüm tarife, emisyon ve şebeke analizleri gerçek 2026 açık verileridir.
+        </div>
+      </div>
+
+      <div class="auth-card glass-strong">
+        <div class="edevlet-header">
+          <div class="edevlet-emblem" aria-hidden="true">e</div>
+          <div>
+            <h2>e-Devlet Abonelik Bağlantısı</h2>
+            <p>Örnek hanehalkı profilini seçip aboneliklerini eşle</p>
+          </div>
+        </div>
+
+        <div class="profile-list" id="auth-profile-list"></div>
+
+        <label class="consent-row">
+          <input type="checkbox" id="auth-consent" checked />
+          <span>Elektrik (BEDAŞ), doğalgaz (İGDAŞ) ve su (İSKİ) abonelik özetlerimin yalnızca bütçe ve karbon analizi amacıyla okunmasını <em>(demo modunda)</em> onaylıyorum.</span>
+        </label>
+
+        <div class="sync-steps" id="sync-steps">
+          <div class="sync-step" id="step-1">1. e-Devlet OAuth2 oturumu doğrulandı (Demo) ✓</div>
+          <div class="sync-step" id="step-2">2. BEDAŞ · İGDAŞ · İSKİ kademeli abonelik verisi çekildi ✓</div>
+          <div class="sync-step" id="step-3">3. 52.584 saatlik EPİAŞ &amp; 2026 tarife motoru eşlendi ✓</div>
+        </div>
+
+        <button class="btn-edevlet" id="btn-edevlet-connect">
+          <span>🔐 e-Devlet ile Güvenli Bağlan (Demo)</span>
+        </button>
+
+        <button class="btn-guest" id="btn-guest-enter">
+          Hesap bağlamadan kendi sayaç endeksimle devam et →
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== ANA LİQUİD GLASS UYGULAMA ==================== -->
+  <div class="app-shell" id="app-shell">
+    <!-- SOL KOYU CAM MENÜ (ui2 esinli) -->
+    <aside class="sidebar">
+      <div>
+        <div class="side-brand">
+          <div class="side-logo">e</div>
+          <div>
+            <b>EkoFatura</b>
+            <small>Liquid Glass · COP31</small>
+          </div>
+        </div>
+
+        <nav class="nav-menu" aria-label="Ana Menü">
+          <button class="nav-item active" data-view="overview">
+            <span>⊞ Genel Bakış</span>
+            <span class="nav-count" id="nav-alarm-count">2</span>
+          </button>
+          <button class="nav-item" data-view="meter">
+            <span>🧮 Bütçe &amp; Sayaç</span>
+          </button>
+          <button class="nav-item" data-view="appliances">
+            <span>🔌 Cihaz &amp; Yeşil Saat</span>
+          </button>
+          <button class="nav-item" data-view="analytics">
+            <span>📈 Gerçek Veri Analizi</span>
+          </button>
+          <button class="nav-item" data-view="impact">
+            <span>🌍 İstanbul Etkisi</span>
+          </button>
+          <button class="nav-item" id="btn-reopen-auth">
+            <span>🔐 e-Devlet Bağlantısı</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="side-promo">
+        <h4>Yeşil Saate Geç ⚡</h4>
+        <p id="side-promo-text">Cihazları puant dışına kaydırarak yılda binlerce TL ve kg CO₂e kurtar.</p>
+        <button class="side-promo-btn" id="btn-promo-go">Planlayıcıyı Aç</button>
+      </div>
+    </aside>
+
+    <!-- SAĞ ANA KANVAS -->
+    <div class="main-canvas">
+      <!-- ÜST LİQUİD GLASS BAR -->
+      <header class="glass-topbar glass">
+        <div class="user-pill">
+          <div class="avatar" id="top-avatar">YA</div>
+          <div>
+            <b id="top-user-name">Yılmaz Ailesi (Demo)</b>
+            <small>
+              <span id="top-user-sub">Kadıköy, İstanbul · 4 Kişi</span>
+              <span class="edevlet-badge" id="top-auth-badge">e-Devlet Bağlı ✓ (Demo)</span>
+            </small>
+          </div>
+        </div>
+
+        <div class="topbar-controls">
+          <button class="glass-btn active" data-quick="aile">Aile</button>
+          <button class="glass-btn" data-quick="ogrenci">Öğrenci</button>
+          <button class="glass-btn" data-quick="ucurum">Uçurum Alarmı</button>
+          <button class="glass-btn" id="btn-theme">🌙 Koyu</button>
+          <button class="bell-btn" id="btn-bell" title="Aktif Kademe Uyarıları">
+            🔔<span class="bell-count" id="bell-count">2</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- ==================== GÖRÜNÜM 1: GENEL BAKIŞ (ui1 + ui2 BENTO) ==================== -->
+      <section class="view-panel active" id="view-overview">
+        <!-- ÜST SATIR: ui1 HERO ENERGY CORE + ui1 2x2 METRİK IZGARASI -->
+        <div class="hero-bento">
+          <article class="hero-pulse-card glass">
+            <div class="hero-copy">
+              <div class="greet" id="hero-greet">Merhaba, Yılmaz Ailesi!</div>
+              <h2>Ev enerjinin nabzını ölçelim</h2>
+              <p class="sub-line" id="hero-sub">
+                Aylık 6.500 TL bütçene göre kalan günde harcayabileceğin maksimum tutar ve kademe sınırların canlı takip ediliyor.
+              </p>
+            </div>
+
+            <div class="core-stage">
+              <div class="energy-orb" id="energy-orb">
+                <div class="energy-orb-inner">
+                  <b id="orb-score">84</b>
+                  <span id="orb-label">Eko Skor</span>
+                </div>
+              </div>
+              <div class="float-glass-tag tag-bl">
+                <small>Bütçe Durumu</small>
+                <strong id="float-status">Güvenli</strong>
+              </div>
+              <div class="float-glass-tag tag-tr">
+                <small>Günlük Max Kota</small>
+                <strong id="float-kota">— TL</strong>
+              </div>
+            </div>
+          </article>
+
+          <div class="tile-2x2">
+            <article class="metric-tile glass">
+              <div class="mt-head"><span>Tahmini Aylık Fatura</span><span class="mt-icon">💳</span></div>
+              <div>
+                <div class="mt-val" id="t-toplam">—<span>TL</span></div>
+                <div class="mt-sub" id="t-toplam-sub">Bütçe oranı: %—</div>
+              </div>
+            </article>
+            <article class="metric-tile glass">
+              <div class="mt-head"><span>Kişi Başı Pay</span><span class="mt-icon">👥</span></div>
+              <div>
+                <div class="mt-val" id="t-kisi">—<span>TL</span></div>
+                <div class="mt-sub" id="t-kisi-sub">4 kişi adil paylaşım</div>
+              </div>
+            </article>
+            <article class="metric-tile glass">
+              <div class="mt-head"><span>Karbon Ayak İzi</span><span class="mt-icon">🌿</span></div>
+              <div>
+                <div class="mt-val" id="t-co2">—<span>kg</span></div>
+                <div class="mt-sub" id="t-co2-sub">~— ağaç / yıl</div>
+              </div>
+            </article>
+            <article class="metric-tile glass">
+              <div class="mt-head"><span>%15 Tasarruf Kazancı</span><span class="mt-icon">✨</span></div>
+              <div>
+                <div class="mt-val" id="t-kazanc">—<span>TL/ay</span></div>
+                <div class="mt-sub" id="t-kazanc-sub">Yılda — TL + — kg CO₂e</div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- ALT SATIR: ui2 BALONCUK DAĞILIMI + ui1 DOT-MATRIX EPİAŞ + ui2 KOYU İKLİM KARTI -->
+        <div class="bento-lower">
+          <!-- ui2 Overlapping Bubble Card -->
+          <article class="bento-card glass">
+            <div class="bento-head">
+              <h3>⚡ Fatura Dağılımı</h3>
+              <span class="lime-pill" id="bubble-total-pill">— TL</span>
+            </div>
+            <div class="bubble-stage">
+              <div class="bubble b-dg"><b id="bub-dg">—</b><span>Doğalgaz</span></div>
+              <div class="bubble b-el"><b id="bub-el">—</b><span>Elektrik</span></div>
+              <div class="bubble b-su"><b id="bub-su">—</b><span>Su</span></div>
+            </div>
+            <div>
+              <div class="bar-row">
+                <div class="bar-meta"><span id="pct-dg">0%</span><small>Doğalgaz · <span id="lim-dg">—</span></small></div>
+                <div class="bar-track"><div class="bar-fill" id="bar-dg" style="width:60%; background:var(--lavender);"></div></div>
+              </div>
+              <div class="bar-row">
+                <div class="bar-meta"><span id="pct-el">0%</span><small>Elektrik · <span id="lim-el">—</span></small></div>
+                <div class="bar-track"><div class="bar-fill" id="bar-el" style="width:24%; background:#1e2329;"></div></div>
+              </div>
+              <div class="bar-row">
+                <div class="bar-meta"><span id="pct-su">0%</span><small>Su (İSKİ) · <span id="lim-su">—</span></small></div>
+                <div class="bar-track"><div class="bar-fill" id="bar-su" style="width:16%; background:var(--lime);"></div></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- ui1 Dot-Matrix EPİAŞ 24h Variability + ECG Pulse -->
+          <article class="bento-card glass">
+            <div class="bento-head">
+              <h3>EPİAŞ Saatlik Fiyat Nabzı</h3>
+              <span style="font-size:16px; font-weight:800;">1.731 <small style="color:var(--muted); font-weight:500;">TL/MWh min</small></span>
+            </div>
+            <div class="svg-box" id="chart-dot-epias"></div>
+            <div style="font-size:11.8px; color:var(--muted);">
+              <strong>52.584 saat gerçek veri:</strong> 12:00 öğle güneşi en ucuz, 20:00 puant +%55 pahalı! Evde gece tarifesi (3,26 TL) puanta (7,00 TL) göre %53 ucuzdur.
+            </div>
+          </article>
+
+          <!-- ui2 Dark Hatched Bar Card -->
+          <article class="bento-dark">
+            <div class="bento-head">
+              <h3>🌙 İstanbul İklim &amp; Isıtma Analizi</h3>
+              <span style="font-size:11px; color:#94a3b8; border:1px solid rgba(255,255,255,0.16); padding:4px 10px; border-radius:999px;">ERA5 · 8.760 saat</span>
+            </div>
+            <div style="display:flex; gap:18px; margin-top:2px;">
+              <div>
+                <div style="font-size:22px; font-weight:800; display:flex; align-items:center; gap:6px;"><i style="width:5px; height:18px; border-radius:3px; background:var(--lime); display:inline-block;"></i>%43,3</div>
+                <small style="font-size:11px; color:#94a3b8;">2025 Yenilenebilir</small>
+              </div>
+              <div>
+                <div style="font-size:22px; font-weight:800; display:flex; align-items:center; gap:6px;"><i style="width:5px; height:18px; border-radius:3px; background:var(--lavender); display:inline-block;"></i>259 Sm³</div>
+                <small style="font-size:11px; color:#94a3b8;">Aralık Gaz Sınırı</small>
+              </div>
+            </div>
+            <div class="svg-box" id="chart-dark-climate"></div>
+          </article>
+        </div>
+
+        <!-- HIZLI KONTROL & AKILLI UYARILAR -->
+        <div class="two-col">
+          <div class="bento-card glass">
+            <div class="bento-head">
+              <h3>🎚️ Canlı Tüketim ve Bütçe Ayarları</h3>
+              <span class="lime-pill">Anlık Hesap</span>
+            </div>
+            <div class="form-grid-3">
+              <div class="field"><label for="in-butce">Aylık Bütçe (TL)</label><input type="number" id="in-butce" value="6500" step="100" min="500" max="25000" /></div>
+              <div class="field"><label for="in-kisi">Kişi Sayısı</label><input type="number" id="in-kisi" value="4" min="1" max="12" /></div>
+              <div class="field">
+                <label for="in-ay">Dönem (Ay)</label>
+                <select id="in-ay">
+                  <option value="1">Ocak (285 Sm³)</option><option value="2">Şubat (265 Sm³)</option>
+                  <option value="3">Mart (220 Sm³)</option><option value="4">Nisan (145 Sm³)</option>
+                  <option value="5">Mayıs (75 Sm³)</option><option value="6">Haziran (45 Sm³)</option>
+                  <option value="7">Temmuz (40 Sm³)</option><option value="8">Ağustos (40 Sm³)</option>
+                  <option value="9">Eylül (50 Sm³)</option><option value="10">Ekim (95 Sm³)</option>
+                  <option value="11">Kasım (136 Sm³)</option><option value="12" selected>Aralık (259,35 Sm³)</option>
+                </select>
+              </div>
+            </div>
+            <div class="slider-box">
+              <div class="slider-head"><span>⚡ Elektrik</span><span><span id="val-el">265</span> kWh → <b id="tl-el">— TL</b></span></div>
+              <input type="range" id="in-el" min="40" max="650" step="5" value="265" />
+            </div>
+            <div class="slider-box">
+              <div class="slider-head"><span>🔥 Doğalgaz</span><span><span id="val-dg">245</span> Sm³ → <b id="tl-dg">— TL</b></span></div>
+              <input type="range" id="in-dg" min="10" max="420" step="2" value="245" />
+            </div>
+            <div class="slider-box" style="margin-bottom:8px;">
+              <div class="slider-head"><span>💧 Su (İSKİ)</span><span><span id="val-su">15</span> m³ → <b id="tl-su">— TL</b></span></div>
+              <input type="range" id="in-su" min="3" max="45" step="1" value="15" />
+            </div>
+            <div class="form-grid-3" style="margin-bottom:0;">
+              <div class="field"><label for="in-tarife">Tarife</label><select id="in-tarife"><option value="tek_zamanli">Tek Zamanlı</option><option value="uc_zamanli">3 Zamanlı</option></select></div>
+              <div class="field"><label for="in-gun">Ayın Günü</label><input type="number" id="in-gun" value="14" min="1" max="29" /></div>
+              <div class="field"><label for="in-tasarruf">Tasarruf Hedefi %</label><input type="number" id="in-tasarruf" value="15" min="5" max="40" step="5" /></div>
+            </div>
+          </div>
+
+          <div class="bento-card glass" id="alerts-card">
+            <div class="bento-head">
+              <h3>🚨 Kademe Uçurumu &amp; Akıllı Öneriler</h3>
+              <span style="font-size:11.5px; color:var(--muted); font-weight:700;">EPDK · İGDAŞ · İSKİ 2026</span>
+            </div>
+            <div class="alert-list" id="alert-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== GÖRÜNÜM 2: BÜTÇE & SAYAÇ ==================== -->
+      <section class="view-panel" id="view-meter">
+        <div class="two-col">
+          <div class="bento-card glass">
+            <div class="bento-head">
+              <h3>🔢 Gerçek Sayaç Endeksi Okuyucu</h3>
+              <span class="lime-pill">Her Evde Çalışır</span>
+            </div>
+            <p style="font-size:12.8px; color:var(--muted);">
+              Sayacınızın ay başı endeksi ile bugünkü endeksini girin; sistem anlık oluşan faturayı ve 30 günlük ay sonu projeksiyonunu çıkarsın.
+            </p>
+            <div class="form-grid-3">
+              <div class="field"><label for="m-el-ilk">⚡ Elektrik İlk</label><input type="number" id="m-el-ilk" value="12400" /></div>
+              <div class="field"><label for="m-el-son">⚡ Elektrik Güncel</label><input type="number" id="m-el-son" value="12524" /></div>
+              <div class="field"><label for="m-gun">Geçen Gün</label><input type="number" id="m-gun" value="14" min="1" max="30" /></div>
+            </div>
+            <div class="form-grid-2">
+              <div class="field"><label for="m-dg-ilk">🔥 Doğalgaz İlk (Sm³)</label><input type="number" id="m-dg-ilk" value="4800" /></div>
+              <div class="field"><label for="m-dg-son">🔥 Doğalgaz Güncel (Sm³)</label><input type="number" id="m-dg-son" value="4914" /></div>
+            </div>
+            <div class="form-grid-2">
+              <div class="field"><label for="m-su-ilk">💧 Su İlk (m³)</label><input type="number" id="m-su-ilk" value="310" step="0.5" /></div>
+              <div class="field"><label for="m-su-son">💧 Su Güncel (m³)</label><input type="number" id="m-su-son" value="317" step="0.5" /></div>
+            </div>
+            <div class="two-col">
+              <div class="slider-box">
+                <small style="color:var(--muted); font-weight:700;">Bugüne Kadar Oluşan</small>
+                <div style="font-size:24px; font-weight:800; margin:3px 0;" id="m-simdi-tl">— TL</div>
+                <small style="color:var(--muted);" id="m-simdi-detay">—</small>
+              </div>
+              <div class="slider-box">
+                <small style="color:var(--muted); font-weight:700;">30 Günlük Ay Sonu Tahmini</small>
+                <div style="font-size:24px; font-weight:800; margin:3px 0;" id="m-proj-tl">— TL</div>
+                <small style="color:var(--muted);" id="m-proj-detay">—</small>
+              </div>
+            </div>
+            <div class="alert-pill danger" id="m-ucurum-uyari" style="display:none;"></div>
+            <button class="btn-dark" id="btn-sayac-aktar">Genel Bakış'a Aktar →</button>
+          </div>
+
+          <div class="bento-card glass">
+            <div class="bento-head">
+              <h3>🧮 Tersine Bütçe Çözücü (Max Kota)</h3>
+              <span class="lime-pill">Sabit Bütçe / Öğrenci</span>
+            </div>
+            <p style="font-size:12.8px; color:var(--muted);">
+              Aylık maksimum bütçeni yaz; sistem 2026 kademeli tarifelerini tersine çözerek harcayabileceğin <strong>maksimum kWh, Sm³ ve m³</strong> limitini çıkarsın.
+            </p>
+            <div class="form-grid-2">
+              <div class="field"><label for="tb-butce">Maksimum Bütçe (TL)</label><input type="number" id="tb-butce" value="4200" step="100" min="500" max="20000" /></div>
+              <div class="field"><label for="tb-kisi">Kişi Sayısı</label><input type="number" id="tb-kisi" value="3" min="1" max="12" /></div>
+            </div>
+            <div class="form-grid-3">
+              <div class="field"><label for="tb-el-pay">⚡ Elektrik %</label><input type="number" id="tb-el-pay" value="22" min="5" max="80" /></div>
+              <div class="field"><label for="tb-dg-pay">🔥 Doğalgaz %</label><input type="number" id="tb-dg-pay" value="60" min="5" max="80" /></div>
+              <div class="field"><label for="tb-su-pay">💧 Su %</label><input type="number" id="tb-su-pay" value="18" min="5" max="80" /></div>
+            </div>
+            <div class="three-col">
+              <div class="slider-box"><small style="color:var(--muted); font-weight:700;">Kişi Başı</small><div style="font-size:21px; font-weight:800;" id="tb-kisi-tl">—</div></div>
+              <div class="slider-box"><small style="color:var(--muted); font-weight:700;">Günlük Max</small><div style="font-size:21px; font-weight:800;" id="tb-gun-tl">—</div></div>
+              <div class="slider-box"><small style="color:var(--muted); font-weight:700;">CO₂ Kotası</small><div style="font-size:21px; font-weight:800;" id="tb-co2">—</div></div>
+            </div>
+            <div class="alert-list">
+              <div class="alert-pill" id="tb-el-out">—</div>
+              <div class="alert-pill warn" id="tb-dg-out">—</div>
+              <div class="alert-pill" id="tb-su-out">—</div>
+            </div>
+            <button class="btn-dark" id="btn-tb-aktar">Bu Kotaları Genel Bakış'a Uygula →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== GÖRÜNÜM 3: CİHAZ & YEŞİL SAAT ==================== -->
+      <section class="view-panel" id="view-appliances">
+        <div class="two-col">
+          <div class="bento-card glass">
+            <div class="bento-head">
+              <h3>🔌 Ev Cihazları &amp; Saat Dilimi Planlayıcı</h3>
+              <button class="btn-dark" id="btn-yesil-kaydir">🌿 Tümünü Yeşil/Gece Saatine Kaydır</button>
+            </div>
+            <div style="overflow-x:auto;">
+              <table class="device-table">
+                <thead><tr><th>Cihaz</th><th>Haftalık</th><th>Saat Dilimi</th><th>Aylık kWh</th><th>Maliyet</th></tr></thead>
+                <tbody id="device-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="bento-card glass">
+            <div class="bento-head">
+              <h3>🌡️ Kombi, Duş ve Yeşil Saat Kazancı</h3>
+              <span class="lime-pill">COP31 Eylem</span>
+            </div>
+            <div class="slider-box">
+              <div class="slider-head"><span>Kombi Sıcaklığı Düşürme (1°C ≈ %6,5)</span><span>-<span id="val-kombi">1.0</span> °C → <b id="kombi-tl-sub">—</b></span></div>
+              <input type="range" id="in-kombi" min="0" max="4" step="0.5" value="1" />
+              <small style="color:var(--muted);" id="kombi-sm3-sub">—</small>
+            </div>
+            <div class="slider-box">
+              <div class="slider-head"><span>Duş Süresi Kısaltma</span><span>-<span id="val-dus">2</span> dk → <b id="dus-tl-sub">—</b></span></div>
+              <input type="range" id="in-dus" min="0" max="6" step="1" value="2" />
+              <small style="color:var(--muted);" id="dus-m3-sub">—</small>
+            </div>
+            <div class="three-col">
+              <div class="slider-box"><small style="color:var(--muted); font-weight:700;">Saat Kaydırma</small><div style="font-size:21px; font-weight:800;" id="cihaz-el-kazanc">—</div></div>
+              <div class="slider-box"><small style="color:var(--muted); font-weight:700;">Toplam Kazanç</small><div style="font-size:21px; font-weight:800;" id="cihaz-top-kazanc">—</div></div>
+              <div class="slider-box"><small style="color:var(--muted); font-weight:700;">Önlenen CO₂</small><div style="font-size:21px; font-weight:800;" id="cihaz-co2-kazanc">—</div></div>
+            </div>
+            <div class="alert-pill" id="cihaz-ozet-not">—</div>
+            <button class="btn-dark" id="btn-cihaz-aktar">Cihaz Yükünü Genel Bakış'a Aktar →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== GÖRÜNÜM 4: GERÇEK VERİ ANALİZİ ==================== -->
+      <section class="view-panel" id="view-analytics">
+        <div class="two-col">
+          <article class="bento-card glass">
+            <div class="bento-head">
+              <h3>⚡ EPİAŞ 52.584 Saatlik Fiyat &amp; Yük Nabzı (ECG)</h3>
+              <span class="lime-pill">Kaggle · CC BY-SA 4.0</span>
+            </div>
+            <div class="svg-box svg-box-lg" id="chart-ecg-epias"></div>
+            <div style="font-size:12.2px; color:var(--muted);" id="ana-epias-note">—</div>
+          </article>
+
+          <article class="bento-card glass">
+            <div class="bento-head">
+              <h3>☀️ Türkiye Temiz Enerji Dönüşümü (2010–2025)</h3>
+              <span class="lime-pill">OWID / Ember · CC BY 4.0</span>
+            </div>
+            <div class="svg-box svg-box-lg" id="chart-owid-full"></div>
+            <div style="font-size:12.2px; color:var(--muted);" id="ana-owid-note">—</div>
+          </article>
+        </div>
+
+        <article class="bento-dark">
+          <div class="bento-head">
+            <h3>🌡️ İstanbul 8.760 Saatlik Sıcaklık &amp; Isıtma-Soğutma Yükü (ERA5)</h3>
+            <span class="lime-pill">Open-Meteo · CC BY 4.0</span>
+          </div>
+          <div class="svg-box svg-box-lg" id="chart-ist-full"></div>
+          <div style="font-size:12.4px; color:#cbd5e1;" id="ana-ist-note">—</div>
+        </article>
+      </section>
+
+      <!-- ==================== GÖRÜNÜM 5: İSTANBUL ETKİSİ ==================== -->
+      <section class="view-panel" id="view-impact">
+        <article class="bento-card glass">
+          <div class="bento-head">
+            <h3>🌍 Apartmandan İstanbul'a COP31 Toplu İklim Etkisi (Jüri Ö4)</h3>
+            <span class="lime-pill" id="ist-hane-badge">250.000 hane (%5)</span>
+          </div>
+          <div class="scale-pills">
+            <button class="scale-pill" data-katilim="0.0005">🏢 Apartman (~25 hane)</button>
+            <button class="scale-pill" data-katilim="0.01">🏫 Okul Çevresi (500 hane)</button>
+            <button class="scale-pill" data-katilim="0.1">🏘️ Mahalle (5.000 hane)</button>
+            <button class="scale-pill" data-katilim="2">🏙️ İlçe (100.000 hane)</button>
+            <button class="scale-pill active" data-katilim="5">🌍 İstanbul %5 (250.000 hane)</button>
+            <button class="scale-pill" data-katilim="15">🚀 İstanbul %15 (750.000 hane)</button>
+          </div>
+          <div class="slider-box">
+            <div class="slider-head"><span>İstanbul Katılım Yüzdesi</span><span>%<span id="val-katilim">5</span> (<span id="val-katilim-hane">250.000</span> hane)</span></div>
+            <input type="range" id="in-katilim" min="0.1" max="25" step="0.1" value="5" />
+          </div>
+          <div class="tile-2x2" style="grid-template-columns: repeat(4, minmax(0, 1fr));">
+            <div class="metric-tile glass-strong"><div class="mt-head"><span>Elektrik / yıl</span><span>⚡</span></div><div class="mt-val" id="ist-mwh">—</div><div class="mt-sub">MWh tasarruf</div></div>
+            <div class="metric-tile glass-strong"><div class="mt-head"><span>Doğalgaz / yıl</span><span>🔥</span></div><div class="mt-val" id="ist-dg">—</div><div class="mt-sub">Sm³ tasarruf</div></div>
+            <div class="metric-tile glass-strong"><div class="mt-head"><span>Su / yıl</span><span>💧</span></div><div class="mt-val" id="ist-su">—</div><div class="mt-sub">m³ tasarruf</div></div>
+            <div class="metric-tile glass-strong"><div class="mt-head"><span>Önlenen Karbon</span><span>🌿</span></div><div class="mt-val" id="ist-co2">—</div><div class="mt-sub" id="ist-agac">≈ — ağaç/yıl</div></div>
+          </div>
+        </article>
+      </section>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

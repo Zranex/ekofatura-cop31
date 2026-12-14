@@ -1,0 +1,74 @@
+# EkoFatura — Akıllı Hanehalkı Enerji, Su ve Karbon Bütçesi Panosu
+
+> **Özet:** Hanehalklarının elektrik, doğalgaz ve su tüketimlerini resmî 2026 kademeli tarifeler, gerçek Türkiye enerji/iklim verileri ve bütçe limitleriyle anlık takip ederek hem fatura tasarrufu hem de CO₂ azaltımı sağlayan COP31 TA-1 karar destek prototipi.
+
+---
+
+## 1. Proje Bağlamı
+- **Etkinlik:** "İklim Verisinden Akıllı Çözümlere" Öğrenci Hackathonu (14 Aralık 2026, İstinye Üniversitesi)
+- **Tematik Alan:** TA-1 — Temiz Enerji Dönüşümü (COP31 Elektrifikasyon 35x35 ve Verimlilik Gündemi)
+- **Takım Adı:** [DOLDURULACAK]
+- **Okul:** [DOLDURULACAK]
+- **Görev Kartı:** [DOLDURULACAK]
+
+## 2. Problem: Hangi İklim Sorununu Çözüyor, Kimin İçin?
+Türkiye'de hanehalkları ay sonunda gelen elektrik, doğalgaz ve su faturalarında yüksek tutarlarla ve kademe aşımlarıyla (elektrikte 240 kWh, İstanbul doğalgazda Aralık ayı 259,35 Sm³, İSKİ suda 15 m³ sınırı) ancak **fatura kesildikten sonra** karşılaşmaktadır. Kullanıcılar tüketimlerinin hem bütçeye (TL) hem de iklime (kg CO₂) anlık etkisini ve Türkiye şebekesinde güneş/rüzgar üretiminin yoğun olduğu "yeşil saatleri" göremediği için puant saatlerde (17:00–22:00) fosil ağırlıklı ve en pahalı elektriği tüketmektedir.
+
+**Hedef Kullanıcılar:** İstanbul'da yaşayan hanehalkları (aileler, öğrenciler, kiracılar) ile site/apartman yöneticileri.
+
+## 3. Çözüm: Ne Yapıyor, Nasıl Çalışıyor?
+**EkoFatura**, tek ekranlı etkileşimli bir web panosudur:
+1. **Gerçek İklim & Enerji Verisi Analizi:** Türkiye'nin 2000–2025 elektrik üretim miksi ve karbon yoğunluğu (OWID/Ember) ile İstanbul'un 8.760 saatlik sıcaklık, güneş radyasyonu ve rüzgar verisi (Open-Meteo) analiz edilir.
+2. **Kademeli Fatura & Bütçe Limiti Motoru:** Kullanıcı aylık bütçe limitini (TL) ve elektrik (kWh), doğalgaz (Sm³), su (m³) tüketimini girer; sistem 2026 EPDK/İGDAŞ/İSKİ kademeli tarifeleriyle ay sonu tahmini faturayı, üst kademeye kalan payı, günlük maksimum harcama kotasını ve toplam CO₂ ayak izini anlık hesaplar.
+3. **Yeşil Saat & 3 Zamanlı Tarife Optimizasyonu:** İstanbul güneş radyasyonu profili ve EPDK 3 zamanlı tarife (Gece 3,26 TL / Gündüz 4,92 TL / Puant 7,00 TL) eşleştirilerek cihazları puant dışına kaydırmanın TL ve CO₂ kazancı gösterilir.
+4. **Canlı Akıllı Sayaç Simülasyonu *(Örnek/Sentetik Veri)*:** Gelecekte IoT akıllı sayaç entegrasyonu olduğunda anlık tüketim ve bütçe eşik uyarılarının nasıl çalışacağını canlı simüle eder.
+5. **İstanbul Ölçek Etki Hesaplayıcısı:** Bir hanedeki tasarrufun İstanbul'daki hanelerin belirli bir yüzdesine yayılması hâlinde kurtarılacak yıllık MWh, m³ su, ton CO₂ ve eşdeğer ağaç sayısını hesaplar.
+
+## 4. Kullanılan Veriler
+Tüm kaynaklar, indirme tarihleri ve lisans bilgileri [`docs/VERI_KAYNAKLARI.md`](docs/VERI_KAYNAKLARI.md) dosyasında ayrıntılı olarak yer almaktadır:
+- **Kaggle / EPİAŞ — Hourly energy data, Türkiye 2018–2023** (`data/epias_turkiye_saatlik_2018_2023.csv`, 52.584 saat) — CC BY-SA 4.0 — https://www.kaggle.com/datasets/ahmetzamanis/energy-consumption-and-pricing-trkiye-2018-2023
+- **OWID / Ember Energy Data** (`data/turkiye_enerji_owid.csv`, 2000–2025) — CC BY 4.0 — https://github.com/owid/energy-data
+- **Open-Meteo ERA5 İstanbul Saatlik İklim Verisi** (`data/istanbul_saatlik_iklim_2025_2026.csv`, 8.760 saat) — CC BY 4.0 — https://open-meteo.com/en/docs/historical-weather-api
+- **EPDK, İSKİ, İGDAŞ (2026) & ETKB/EVÇED (2024)** (`data/tarifeler_2026.json`) — Kamu Açık Resmî Bilgi
+
+## 5. Teknolojiler
+- **Dil:** Python 3 (harici ağır bağımlılık gerektirmez; saf standart kütüphane) + HTML5 / CSS3 (Liquid Glass) / JavaScript (çevrimdışı SVG grafikler)
+- **Veri İşleme & Hesap Motoru:** `analysis/iklim_enerji_analiz.py`, `engine/fatura_motoru.py`, `engine/test_motor.py` (7/7 birim testi)
+- **Ana Arayüz (v2 Liquid Glass + Soft e-Devlet Demo Girişi):** `app_glass/server.py`, `app_glass/index.html`, `app_glass/styles.css`, `app_glass/app.js`
+- **Yedek Arayüz (v1 Klasik):** `app/server.py`
+
+## 6. Kurulum ve Çalıştırma
+```bash
+# 1. Depoyu klonlayın
+git clone https://github.com/Zranex/ekofatura-cop31.git
+cd ekofatura-cop31
+
+# 2. (İsteğe bağlı) Açık verileri yeniden indirin ve analiz özetini üretin
+python data/fetch_open_data.py
+python analysis/iklim_enerji_analiz.py
+
+# 3. Hesap motoru doğrulama testlerini çalıştırın (7/7 test)
+python engine/test_motor.py
+
+# 4. Ana Liquid Glass web uygulamasını başlatın (http://127.0.0.1:8081)
+python app_glass/server.py
+
+# (Yedek v1 arayüzü için: python app/server.py -> http://127.0.0.1:8080)
+```
+
+## 7. Örnek Çıktı / Ekran Görüntüsü
+*(Faz 3'te prototip tamamlandığında ekran görüntüsü ve isteğe bağlı 60 saniyelik demo video bağlantısı eklenecektir.)*
+
+## 8. Yapay Zekâ Kullanımı
+Yapay zekâ kullanımının tüm detayları [`docs/YZ_KULLANIM_BEYANI.md`](docs/YZ_KULLANIM_BEYANI.md) ve en az 5 doğrulanmış istemi içeren [`docs/PROMPT_BOOK.md`](docs/PROMPT_BOOK.md) dosyalarında şeffaf biçimde beyan edilmiştir.
+
+## 9. Sınırlılıklar ve Gelecek Adımlar
+- **Sınırlılık:** Türkiye'de konut elektrik/su/doğalgaz dağıtım şirketlerinin bireysel tüketicilere açık anlık sayaç API'si bulunmadığından, anlık akış modunda açıkça etiketlenmiş *"Örnek / Sentetik Veri"* simülasyonu kullanılmıştır; gerçek kullanım sayaç endeksi/fatura girişi üzerinden çalışır.
+- **Gelecek Adımlar:** Akıllı priz (MQTT/Matter) ve akıllı sayaç optik okuyucu entegrasyonu, WhatsApp/mobil kademe aşımı bildirimi, EPİAŞ canlı PTF/üretim API bağlantısı.
+
+## 10. Takım Üyeleri ve Lisans
+- [DOLDURULACAK — Yalnızca Ad ve Rol, ör. "Ad — Veri ve Analiz"]
+- [DOLDURULACAK — Yalnızca Ad ve Rol, ör. "Ad — Yazılım ve Arayüz"]
+- [DOLDURULACAK — Yalnızca Ad ve Rol, ör. "Ad — Ürün, Prompt Book ve Sunum"]
+
+**Lisans:** MIT Lisansı (Eğitim ve açık kaynak kullanımına açıktır.)
