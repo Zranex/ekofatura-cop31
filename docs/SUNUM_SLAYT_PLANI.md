@@ -42,7 +42,7 @@
 ### [Canlı Demo + Slayt 5 — Efe · 55 sn]
 > Şimdi son hâlini canlı görelim. *(Demo e-Devlet'e tıkla)* Saat okumadan demo kurum bağlantısıyla giriyoruz. *(Canlı Akışı Başlat)* En üstte anlık toplam ve elektrik, doğalgaz, suyun ayrı canlı verileri akıyor. *(Doğalgazı 265'e çek → 257'ye Çek)* Sınır aşınca kırmızı alarm yanıyor; tek tıkla faturam anında **2.552 lira** düşüyor. *(Yeşil Saat → A+++ → Geceye Kaydır)* Cihaz sınıfını seçip geceye kaydırarak yıllık tasarrufu görüyoruz.
 >
-> *(Slayt 5'e dön)* Sıfır kişisel veri, 9'da 9 test ve 15 GitHub sürümüyle buradayız. Sağdaki **QR kodu** okutup hemen deneyebilirsiniz. **Bütçeni koru, gezegeni soğut.** Teşekkürler!
+> *(Slayt 5'e dön)* Sıfır kişisel veri, 9'da 9 test ve 17 GitHub sürümüyle buradayız. Sağdaki **QR kodu** okutup hemen deneyebilirsiniz. **Bütçeni koru, gezegeni soğut.** Teşekkürler!
 
 ---
 

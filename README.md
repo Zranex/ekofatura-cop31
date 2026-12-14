@@ -94,12 +94,12 @@ python app_simple/server.py 8082
 - **Final 5 Slaytlık PDF Sunumu (Hazır İndirilebilir & QR Kodlu):** [`docs/EkoFatura_Nexus2_Sunum_5Slayt.pdf`](docs/EkoFatura_Nexus2_Sunum_5Slayt.pdf) *(Canlı: https://zranex.github.io/ekofatura-cop31/EkoFatura_Nexus2_Sunum_5Slayt.pdf)*
 - **5 Slaytlık Sunum Planı, 3 Dakikalık Ezber Metni ve Jüri Q&A:** [`docs/SUNUM_SLAYT_PLANI.md`](docs/SUNUM_SLAYT_PLANI.md)
 - **Canlı Uygulama & QR Kod:** https://zranex.github.io/ekofatura-cop31/ ([`docs/qr_ekofatura.svg`](docs/qr_ekofatura.svg))
-- **Git Sürüm Etiketleri (Her Prompt = Bir Repo Versiyonu):** `v0.1` → `v0.2` → `v0.3` → `v0.4` → `v0.5` → `v0.6` → `v0.7` → `v0.8` → `v0.9` → `v1.0` → `v1.1` → `v1.2` → `v1.3` → `v1.4` → `v1.5` → `v1.6-readme-ve-github-aciklama`
+- **Git Sürüm Etiketleri (Her Prompt = Bir Repo Versiyonu):** `v0.1` → `v0.2` → `v0.3` → `v0.4` → `v0.5` → `v0.6` → `v0.7` → `v0.8` → `v0.9` → `v1.0` → `v1.1` → `v1.2` → `v1.3` → `v1.4` → `v1.5` → `v1.6` → `v1.7-cop31-tasarruf-grafikleri`
 
 ---
 
 ## 8. Yapay Zekâ Kullanımı
-Yapay zekâ kullanımının tüm detayları [`docs/YZ_KULLANIM_BEYANI.md`](docs/YZ_KULLANIM_BEYANI.md) ve her biri Git sürüm etiketleriyle eşlenmiş 22 doğrulanmış istemi içeren [`docs/PROMPT_BOOK.md`](docs/PROMPT_BOOK.md) dosyalarında şeffaf biçimde beyan edilmiştir.
+Yapay zekâ kullanımının tüm detayları [`docs/YZ_KULLANIM_BEYANI.md`](docs/YZ_KULLANIM_BEYANI.md) ve her biri Git sürüm etiketleriyle eşlenmiş 23 doğrulanmış istemi içeren [`docs/PROMPT_BOOK.md`](docs/PROMPT_BOOK.md) dosyalarında şeffaf biçimde beyan edilmiştir.
 
 ---
 

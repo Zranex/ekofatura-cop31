@@ -286,42 +286,105 @@
       </p>
     </div>
 
-    <div class="grid-2">
-      <div class="glass" style="display:flex; flex-direction:column; gap:8px;">
-        <span class="badge-green" style="width:fit-content;">1 · Elektrifikasyon (35x35 Hedefi)</span>
-        <h3 style="font-size:20px; font-weight:500;">Temiz Saatlere Yük Kaydırma</h3>
-        <p class="k-desc">
-          COP31, 2035'e kadar enerjide elektriğin payını <strong>%35'e çıkarmayı</strong> hedefler. Ev tüketimi büyürken şebeke kilitlenmemelidir. EkoFatura, çamaşır/bulaşık/kurutma yüklerini akşam puantından (<strong>17.00–22.00</strong>) temiz ve ucuz saatlere kaydırır.
+    <div class="grid-2" style="gap:15px;">
+      <!-- 1. ELEKTRİFİKASYON -->
+      <div class="glass" style="display:flex; flex-direction:column; justify-content:space-between; gap:7px; padding:16px 20px;">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <span class="badge-green">1 · Elektrifikasyon (35x35)</span>
+          <strong style="font-size:13px; font-weight:500; color:var(--green);">-%53,4 Birim Maliyet</strong>
+        </div>
+        <h3 style="font-size:18.5px; font-weight:500;">Temiz Saatlere Yük Kaydırma</h3>
+        <p class="k-desc" style="font-size:12.6px;">
+          2035'te elektriğin payı %35'e çıkarken şebeke kilitlenmemelidir. Cihazları akşam puantından gece/güneş saatlerine kaydırır:
         </p>
+        <svg viewBox="0 0 480 62" style="width:100%; height:58px; display:block; margin-top:2px;">
+          <text x="0" y="13" font-size="11" fill="#3d444d">Akşam Puantı (17–22)</text>
+          <rect x="138" y="2" width="256" height="16" rx="8" fill="#ee6a33" />
+          <text x="402" y="14" font-size="11.5" font-weight="500" fill="#ee6a33">7,00 TL/kWh</text>
+
+          <text x="0" y="45" font-size="11" fill="#3d444d">Yeşil Gece (22–06)</text>
+          <rect x="138" y="34" width="120" height="16" rx="8" fill="#10a37f" />
+          <text x="266" y="46" font-size="11.5" font-weight="500" fill="#10a37f">3,26 TL/kWh · -%53,4 tasarruf</text>
+        </svg>
       </div>
 
-      <div class="glass" style="display:flex; flex-direction:column; gap:8px;">
-        <span class="badge-coral" style="width:fit-content;">2 · Adil Geçiş (Aileleri Koruyan İklim Eylemi)</span>
-        <h3 style="font-size:20px; font-weight:500;">Bütçe Koruyarak Karbon Azaltımı</h3>
-        <p class="k-desc">
-          İklim dönüşümü dar gelirli aileleri ve öğrencileri ezmemelidir. EkoFatura, <strong>Tersine Bütçe</strong> ve <strong>İGDAŞ +2.535 TL uçurum korumasıyla</strong> tasarrufu aile bütçesinde doğrudan kazanca çevirir.
+      <!-- 2. ADİL GEÇİŞ -->
+      <div class="glass" style="display:flex; flex-direction:column; justify-content:space-between; gap:7px; padding:16px 20px;">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <span class="badge-coral">2 · Adil Geçiş (Bütçe Koruması)</span>
+          <strong style="font-size:13px; font-weight:500; color:var(--green);">-2.552 TL Tek Hamle</strong>
+        </div>
+        <h3 style="font-size:18.5px; font-weight:500;">Kademe Uçurumundan Koruyarak Tasarruf</h3>
+        <p class="k-desc" style="font-size:12.6px;">
+          İklim eylemi aileleri ezmemeli, kazandırmalıdır. İGDAŞ Aralık sınırını (<strong>259,35 Sm³</strong>) aşmadan tek tıkla faturayı korur:
         </p>
+        <svg viewBox="0 0 480 62" style="width:100%; height:58px; display:block; margin-top:2px;">
+          <text x="0" y="13" font-size="11" fill="#3d444d">Sınır Üstü (265 Sm³)</text>
+          <rect x="138" y="2" width="256" height="16" rx="8" fill="#dc2626" />
+          <text x="402" y="14" font-size="11.5" font-weight="500" fill="#dc2626">6.977 TL</text>
+
+          <text x="0" y="45" font-size="11" fill="#3d444d">EkoFatura (257 Sm³)</text>
+          <rect x="138" y="34" width="162" height="16" rx="8" fill="#10a37f" />
+          <text x="308" y="46" font-size="11.5" font-weight="500" fill="#10a37f">4.425 TL · -2.552 TL</text>
+        </svg>
       </div>
 
-      <div class="glass" style="display:flex; flex-direction:column; gap:8px;">
-        <span class="badge-lav" style="width:fit-content;">3 · Şeffaflık (BTR 2026 Karbon Ölçümü)</span>
-        <h3 style="font-size:20px; font-weight:500;">Her Haneye Ölçülebilir Karbon Ayak İzi</h3>
-        <p class="k-desc">
-          Ülkelerin 2026 Şeffaflık Raporları (BTR) ölçülebilir emisyon ister. EkoFatura, ETKB 2024 faktörleriyle elektrik, doğalgaz ve suyun ayrı <strong>kg CO₂e</strong> salımını, araç km ve ağaç karşılığını anında görünür kılar.
+      <!-- 3. ŞEFFAFLIK (BTR 2026) -->
+      <div class="glass" style="display:flex; flex-direction:column; justify-content:space-between; gap:7px; padding:16px 20px;">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <span class="badge-lav">3 · Şeffaflık (BTR 2026 Karbon)</span>
+          <strong style="font-size:13px; font-weight:500; color:var(--green);">-1.081 kg CO₂e/yıl</strong>
+        </div>
+        <h3 style="font-size:18.5px; font-weight:500;">Ölçülebilir Hane Karbon Azaltımı</h3>
+        <p class="k-desc" style="font-size:12.6px;">
+          ETKB 2024 katsayılarıyla doğalgaz (%79), elektrik (%20) ve su (%1) emisyonu ayrı ölçülür; %15 tasarrufla somut düşüş görülür:
         </p>
+        <svg viewBox="0 0 480 62" style="width:100%; height:58px; display:block; margin-top:2px;">
+          <text x="0" y="13" font-size="11" fill="#3d444d">Mevcut Hane</text>
+          <rect x="104" y="2" width="205" height="16" rx="4" fill="#b9afff" />
+          <rect x="311" y="2" width="52" height="16" rx="4" fill="#1e2126" />
+          <rect x="365" y="2" width="8" height="16" rx="4" fill="#d5f658" />
+          <text x="381" y="14" font-size="11.5" font-weight="500" fill="#3d444d">600 kg/ay</text>
+
+          <text x="0" y="45" font-size="11" fill="#3d444d">EkoFatura (-%15)</text>
+          <rect x="104" y="34" width="228" height="16" rx="8" fill="#10a37f" />
+          <text x="340" y="46" font-size="11.5" font-weight="500" fill="#10a37f">510 kg/ay (-90 kg)</text>
+        </svg>
       </div>
 
-      <div class="dark-box" style="display:flex; flex-direction:column; gap:8px; justify-content:center;">
-        <span class="chip chip-lime" style="width:fit-content; padding:3px 11px;">4 · Şehirler ve Yerel İklim Eylemi</span>
-        <h3 style="font-size:20px; font-weight:500; color:#fff;">Apartmandan İstanbul'a Ölçeklenebilir Model</h3>
-        <p class="k-desc">
-          COP31'de 69 şehir (270 milyon kişi) yerel iklim eylemine katıldı. EkoFatura, tek hanedeki <strong>A+++ verimlilik</strong> ve kademe bilincini apartman, okul ve İstanbul ölçeğinde ölçülebilir şehir etkisine dönüştürür.
+      <!-- 4. ŞEHİRLER VE YEREL EYLEM -->
+      <div class="dark-box" style="display:flex; flex-direction:column; justify-content:space-between; gap:7px; padding:16px 20px;">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <span class="chip chip-lime" style="padding:3px 11px;">4 · Şehirler &amp; Yerel İklim Eylemi</span>
+          <strong style="font-size:13px; font-weight:500; color:var(--lime);">270.175 ton CO₂e</strong>
+        </div>
+        <h3 style="font-size:18.5px; font-weight:500; color:#fff;">Tek Haneden İstanbul Ölçeğine Tasarruf</h3>
+        <p class="k-desc" style="font-size:12.6px;">
+          A+++ verimlilik ve kademe bilinci okul/apartmandan İstanbul'un %5'ine yayıldığında yıllık önlenen karbon:
         </p>
+        <svg viewBox="0 0 480 68" style="width:100%; height:62px; display:block; margin-top:2px;">
+          <rect x="12" y="40" width="90" height="10" rx="5" fill="rgba(213,246,88,0.28)" />
+          <text x="57" y="34" text-anchor="middle" font-size="10.5" fill="#cbd5e1">1,1 ton</text>
+          <text x="57" y="64" text-anchor="middle" font-size="10" fill="#9ca3af">1 Hane</text>
+
+          <rect x="126" y="31" width="94" height="19" rx="6" fill="rgba(213,246,88,0.48)" />
+          <text x="173" y="25" text-anchor="middle" font-size="10.5" fill="#cbd5e1">540 ton</text>
+          <text x="173" y="64" text-anchor="middle" font-size="10" fill="#9ca3af">Okul (500 Hane)</text>
+
+          <rect x="244" y="20" width="98" height="30" rx="7" fill="rgba(213,246,88,0.72)" />
+          <text x="293" y="14" text-anchor="middle" font-size="10.5" fill="#e5e7eb">54 bin ton</text>
+          <text x="293" y="64" text-anchor="middle" font-size="10" fill="#9ca3af">İstanbul %1</text>
+
+          <rect x="366" y="8" width="102" height="42" rx="8" fill="#d5f658" />
+          <text x="417" y="29" text-anchor="middle" font-size="11.5" font-weight="600" fill="#15171b">270.175 t</text>
+          <text x="417" y="42" text-anchor="middle" font-size="9.5" font-weight="500" fill="#15171b">12,3M ağaç</text>
+          <text x="417" y="64" text-anchor="middle" font-size="10" font-weight="500" fill="#d5f658">İstanbul %5</text>
+        </svg>
       </div>
     </div>
 
     <div class="s-foot">
-      <span>Slayt 2 / 5 · COP31 Antalya TA-1 Tematik Alan Uyumu</span>
+      <span>Slayt 2 / 5 · COP31 Antalya TA-1 Hedefleri ve Grafiksel Tasarruf Karşılıkları</span>
       <span>Takım Nexus 2 · Nişantaşı Nuri Akın Anadolu Lisesi</span>
     </div>
   </section>
@@ -428,9 +491,21 @@
             <span>Tek tıkla İGDAŞ sınırına çekerek sürprizi önler.</span>
           </div>
         </div>
-        <div class="pill-item">
-          <b>Yeşil Saat &amp; Cihaz Verimliliği (A+++–D)</b>
-          <span>Çamaşır/bulaşık/fırını geceye almak + kombi -1°C + duş -2 dk yılda <strong>10.211 TL</strong>, A+++ dönüşüm ek <strong>4.838 TL/yıl</strong> kazandırır.</span>
+        <div class="pill-item" style="gap:6px;">
+          <b>Yıllık Tasarruf Kaldıraçları (4 Kişilik Hane Grafiği)</b>
+          <svg viewBox="0 0 470 76" style="width:100%; height:70px; display:block;">
+            <text x="0" y="13" font-size="11" fill="#3d444d">%15 Dengeli Tasarruf</text>
+            <rect x="150" y="3" width="218" height="14" rx="7" fill="#10a37f" />
+            <text x="376" y="14" font-size="11" font-weight="500" fill="#10a37f">11.378 TL/yıl</text>
+
+            <text x="0" y="40" font-size="11" fill="#3d444d">Yeşil Saat + Kombi -1°C</text>
+            <rect x="150" y="30" width="196" height="14" rx="7" fill="#ee6a33" />
+            <text x="354" y="41" font-size="11" font-weight="500" fill="#ee6a33">10.211 TL/yıl</text>
+
+            <text x="0" y="67" font-size="11" fill="#3d444d">A+++ Cihaz Geçişi (Ek)</text>
+            <rect x="150" y="57" width="102" height="14" rx="7" fill="#7c3aed" />
+            <text x="260" y="68" font-size="11" font-weight="500" fill="#5b21b6">+4.838 TL/yıl</text>
+          </svg>
         </div>
         <div class="pill-item">
           <b>Saat Okumadan, KVKK Uyumlu ve Herkese Açık</b>
@@ -508,7 +583,7 @@
 
         <div class="glass" style="padding:13px 18px; display:flex; justify-content:space-between; align-items:center; gap:14px;">
           <div style="font-size:12.6px; font-weight:300; color:var(--text-soft); line-height:1.45;">
-            <strong style="font-weight:500; color:var(--text);">Kılavuz &amp; Şartname Tam Uyumu:</strong> 0 gerçek kişisel veri (KVKK) · 21 istemlik Prompt Book · YZ Beyanı · 9/9 test · GitHub'da <strong>v0.1–v1.5</strong> arası 15 sürüm · MIT Lisansı.
+            <strong style="font-weight:500; color:var(--text);">Kılavuz &amp; Şartname Tam Uyumu:</strong> 0 gerçek kişisel veri (KVKK) · 23 istemlik Prompt Book · YZ Beyanı · 9/9 test · GitHub'da <strong>v0.1–v1.7</strong> arası 17 sürüm · MIT Lisansı.
           </div>
           <span class="badge-green" style="white-space:nowrap;">9/9 Test · 0 Hata</span>
         </div>

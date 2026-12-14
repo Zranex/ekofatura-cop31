@@ -21,7 +21,8 @@
 | `v1.3-slayt-duzeni-final` | `a14dddc` | Prompt 19 | 5 slayt akışının istenen tam sıraya göre yeniden düzenlenmesi: 1. Sorun/Proje/Hedef Kitle · 2. COP31 Uyumu · 3. Veri Kullanımı · 4. Çevre & İnsan Katkısı · 5. Son Hâl & Canlı QR Kod |
 | `v1.4-kurum-api-mimarisi` | `26f1367` | Prompt 20 | Fiziksel saat/sayaç okuma yerine doğrudan kurum entegrasyonu (e-Devlet · BEDAŞ · İGDAŞ · İSKİ · EPİAŞ · OSOS) mimarisi, KVKK uyumlu "Örnek/Sentetik Kurum API" şeffaflığı ve jüri Q&A yanıtı |
 | `v1.5-final-5-slayt-pdf` | `3c9e710` | Prompt 21 | Final 3 dakikalık sunum metnine birebir hizalanmış, görsel olarak doğrulanmış tam 5 sayfalık PDF dosyasının (`docs/EkoFatura_Nexus2_Sunum_5Slayt.pdf`) üretilip GitHub'a yüklenmesi |
-| `v1.6-readme-ve-github-aciklama` | *(bu sürüm)* | Prompt 22 | `README.md` tam final güncellemesi (doğrulanmış bulgu tablosu, kurum API mimarisi, doğrudan PDF/canlı linkler) + GitHub repo Description, Website ve Topics meta verilerinin güncellenmesi |
+| `v1.6-readme-ve-github-aciklama` | `32a8f17` | Prompt 22 | `README.md` tam final güncellemesi (doğrulanmış bulgu tablosu, kurum API mimarisi, doğrudan PDF/canlı linkler) + GitHub repo Description, Website ve Topics meta verilerinin güncellenmesi |
+| `v1.7-cop31-tasarruf-grafikleri` | *(bu sürüm)* | Prompt 23 | Slayt 2'deki 4 COP31 hedefine (-%53,4 puant, -2.552 TL kademe, -1.081 kg CO₂, 270.175 t ölçek) ve Slayt 4'e (yıllık tasarruf kaldıraçları) vektörel SVG tasarruf grafikleri eklenmesi ve final PDF'in güncellenmesi |
 
 ---
 
@@ -256,3 +257,14 @@
   > *"Direkt GitHub'da README ve Description o yazılı kısmı da her şeyi güncelle."*
 - **Çıktı Özeti:** `README.md` son hâline (canlı linkler, PDF bağlantısı, doğrulanmış KPI özet tablosu, kurum API mimarisi, 16 Git sürümü) getirildi; GitHub depo meta verileri (`description`, `homepage`, `topics`) güncellendi.
 - **Nasıl Doğruladık / Neden Değiştirdik:** Canlı GitHub API yanıtıyla depo açıklaması, ana web adresi ve konu etiketlerinin işlendiği doğrulandı (`v1.6-readme-ve-github-aciklama`).
+
+---
+
+## Prompt 23 — COP31 Hedefleri ve Tasarruf Kaldıraçları Vektörel Grafikleri (`v1.7-cop31-tasarruf-grafikleri`)
+- **Aşama:** Faz 3 (Final görsel güçlendirme ve tam senkronizasyon)
+- **Kullanılan Araç / Model:** Antigravity (Gemini) + Headless Edge PDF Engine
+- **Amaç:** COP31 Antalya hedeflerinin (35x35 Elektrifikasyon, Adil Geçiş, BTR 2026 Şeffaflık, Şehirler) ve hane bütçesi tasarruflarının sadece metin olarak değil, her biri gerçek motor verilerine dayanan temiz vektörel grafiklerle Slayt 2 ve Slayt 4 üzerinde görselleştirilmesi; PDF ve tüm belgelerin eşzamanlı güncellenmesi.
+- **Prompt Metni:**
+  > *"Slaytta COP31 hedeflerinde filan nasıl bir tasarruf kullandığımızı grafiksel olarak gösterelim, her şeyi de güncelleyelim her yerde."*
+- **Çıktı Özeti:** Slayt 2'deki 4 COP31 kartına 4 özel SVG tasarruf grafiği (Akşam Puantı `7,00` vs Gece `3,26 TL/kWh` `-%53,4`; İGDAŞ `265` vs `257 Sm³` `-2.552 TL`; hane CO₂ kırılımı `600 → 510 kg/ay` `-1.081 kg/yıl`; `1 Hane → Okul → İstanbul %1 → %5` `270.175 t` sütun grafiği) ve Slayt 4'e yıllık tasarruf kaldıraçları grafiği eklendi; `docs/EkoFatura_Nexus2_Sunum_5Slayt.pdf`, `README.md`, `docs/SUNUM_SLAYT_PLANI.md` ve `docs/PROMPT_BOOK.md` güncellendi.
+- **Nasıl Doğruladık / Neden Değiştirdik:** Yeni üretilen 5 sayfalık PDF'in (1,32 MB) tüm sayfaları görsel olarak incelendi; sıfır taşma, sıfır çakışma ve tam 5 sayfa olduğu doğrulandı (`v1.7-cop31-tasarruf-grafikleri`).
