@@ -1,21 +1,33 @@
-# Prompt Book — EkoFatura (COP31 Öğrenci Hackathonu)
+# Prompt Book & Sürüm Günlüğü — EkoFatura (COP31 Öğrenci Hackathonu)
 
-> **Kural:** En az 5 önemli prompt; her kayıtta kullanılan araç, amaç, prompt metni, çıktı özeti ve çıktının takım tarafından nasıl doğrulandığı / neden değiştirildiği yer alır. Kişisel veri içermez.
+> **Kural:** En az 5 önemli prompt; her kayıtta kullanılan araç, amaç, prompt metni, çıktı özeti, doğrulama/değişiklik notu ve karşılık gelen **Git sürüm etiketi (tag)** yer alır. Kişisel veri içermez.
+
+## Git Sürüm & Prompt Eşleştirme Tablosu
+
+| Git Sürüm Etiketi | Commit | İlgili Prompt(lar) | Özet |
+| :--- | :--- | :--- | :--- |
+| `v0.1-cekirdek-ve-v2-liquid-glass` | `cea4b95` | Prompt 1–6 | Problem analizi, EPİAŞ (52.584 s) + OWID + ERA5 (8.760 s) açık veri, 2026 tarife motoru, v1 klasik + v2 Liquid Glass + soft e-Devlet demo girişi |
+| `v0.2-outfit-tipografi` | `a767f05` | Prompt 7 | Çevrimdışı yerel `Outfit` (300/400/500/600) geometrik font, anti-AI-slop tipografi hiyerarşisi ve emojisiz ince SVG ikonlar |
+| `v0.3-cihaz-enerji-sinifi` | `68d4fbb` | Prompt 8 | Yeşil Saat sekmesinde cihaz enerji sınıfı seçimi (`A+++` – `D`), A+++ yükseltme tasarruf motoru ve 8/8 birim testi |
+| `v0.4-baloncuk-ve-uyari-ikonlari` | `5d639d3` | Prompt 9 | Fatura dağılımında hover renk karışımı, Genel Bakış'tan iklim kartının kaldırılması, soft kırmızı/yeşil ünlem uyarıları |
+| `v0.5-sade-liquid-glass-v3` | `23d9237` | Prompt 10 | `app_glass` yedek korunarak daha sade 3 sekmeli Liquid Glass v3 (`app_simple/` — yüzen üst menü, açılır sayaç/tersine bütçe çekmeceleri) |
+| `v0.6-karbon-birlesik-baloncuk-kayma` | `0a5c696` | Prompt 11–12 | `8081`'de detaylı Karbon Ayak İzi kartı (`Kişi Başı Pay` kaldırıldı); her iki sürümde birleşik renk karıştıran baloncuklar + TL tutarları + dikey ayrımlı Kademe Radarı; `8082`'de kayan sekme animasyonu ve `Kaç Kez` başlığı |
+| `v0.7-promptbook-ve-sunum` | *(bu sürüm)* | Prompt 13 | Tüm promptların Git sürüm etiketleriyle eşlenmesi, 5 slaytlık sunum planı + konuşma metni + yazdırılabilir 5 slayt PDF taslağı |
 
 ---
 
-## Prompt 1 — Problem Analizi, Kategori Seçimi ve Jüri Risk Analizi
+## Prompt 1 — Problem Analizi, Kategori Seçimi ve Jüri Risk Analizi (`v0.1-cekirdek-ve-v2-liquid-glass`)
 - **Aşama:** Faz 1 (Problem analizi ve kapsam belirleme)
 - **Kullanılan Araç / Model:** Antigravity (Gemini)
 - **Amaç:** Hanehalkı elektrik/su/doğalgaz fatura ve bütçe takip fikrimizin COP31 tematik alanlarından hangisine en iyi uyduğunu ve jüri ölçütlerine göre zayıf noktalarını nesnel biçimde analiz etmek.
 - **Prompt Metni:**
   > *"Her evin elektrik, su, doğalgaz fatura sistemlerini kontrol ve takip edecek, anlık olarak faturanın kaç TL olduğunu ve maksimum ne kadar harcayabileceğimizi belirleyeceğimiz bir proje yapacağız. Şartname ve belgeleri inceleyerek hangi kategoriye girmemiz gerektiğini, projeyi nesnel olarak değerlendirmeyi ve plan çizmeyi sağlar mısın?"*
-- **Çıktı Özeti:** Projenin **TA-1 Temiz Enerji Dönüşümü** temasına en uygun olduğu belirlendi. 4 kritik risk tespit edildi: (1) Sadece bütçe uygulaması gibi görünme riski → CO₂ ayak izi + "Yeşil Saat" eklenmesi önerildi; (2) Anlık sayaç verisi gerçekçiliği → gerçek açık veri + kullanıcı girişi + "örnek/sentetik veri" etiketli canlı simülasyon; (3) 3 faturada kapsam dengesi; (4) İstanbul ölçek etkisi.
+- **Çıktı Özeti:** Projenin **TA-1 Temiz Enerji Dönüşümü** temasına en uygun olduğu belirlendi. 4 kritik risk tespit edildi: (1) Sadece bütçe uygulaması gibi görünme riski → CO₂ ayak izi + "Yeşil Saat" eklenmesi; (2) Anlık sayaç verisi gerçekçiliği → gerçek açık veri + kullanıcı sayaç girişi + "örnek/sentetik veri" etiketli simülasyon; (3) 3 faturada kapsam dengesi; (4) İstanbul ölçek etkisi.
 - **Nasıl Doğruladık / Neden Değiştirdik:** Resmî jüri kriterlerini (`iklim-hackathon-mcp.mjs` v1.3.4) ve şartname Madde 8.2'yi kontrol ettik. Kişisel belgelerin GitHub'a gitmemesi için ayrı temiz klasörde (`ekofatura/`) repo kurduk.
 
 ---
 
-## Prompt 2 — Resmî Tarife, Emisyon Faktörleri ve Açık Veri Kaynaklarının İndirilmesi
+## Prompt 2 — Resmî Tarife, Emisyon Faktörleri ve Açık Veri Kaynaklarının İndirilmesi (`v0.1-cekirdek-ve-v2-liquid-glass`)
 - **Aşama:** Faz 1 → Faz 2a (Veri keşfi ve indirme)
 - **Kullanılan Araç / Model:** Antigravity (Gemini + Web Arama)
 - **Amaç:** Kılavuzun TA-1 için önerdiği Kaggle/EPİAŞ saatlik Türkiye verisi (`Hourly energy data, Türkiye 2018-2023`), OWID/Ember 2000–2025 Türkiye verisi, Open-Meteo İstanbul iklim verisi ve 2026 EPDK/İSKİ/İGDAŞ kademeli tarifelerini indirmek.
@@ -26,7 +38,7 @@
 
 ---
 
-## Prompt 3 — 52.584 Saatlik EPİAŞ ve 8.760 Saatlik İstanbul İklim Verisi Analizi
+## Prompt 3 — 52.584 Saatlik EPİAŞ ve 8.760 Saatlik İstanbul İklim Verisi Analizi (`v0.1-cekirdek-ve-v2-liquid-glass`)
 - **Aşama:** Faz 2a (Veri temizleme ve analiz)
 - **Kullanılan Araç / Model:** Antigravity (Gemini)
 - **Amaç:** İndirilen gerçek CSV dosyalarını temizlemek, saatlik PTF toptan fiyat, yenilenebilir payı, yakıt bazlı şebeke karbon yoğunluğu ve İstanbul ısıtma/soğutma derece günü (HDD/CDD) özetini üretmek.
@@ -37,34 +49,102 @@
 
 ---
 
-## Prompt 4 — 2026 Kademeli Fatura, Bütçe Kotası, CO₂ ve İstanbul Ölçek Hesap Motoru
+## Prompt 4 — 2026 Kademeli Fatura, Tersine Bütçe, CO₂ ve İstanbul Ölçek Motoru (`v0.1-cekirdek-ve-v2-liquid-glass`)
 - **Aşama:** Faz 2a → Faz 2b (Çekirdek algoritma geliştirme)
 - **Kullanılan Araç / Model:** Antigravity (Gemini)
-- **Amaç:** Elektrik (EPDK tek/3 zamanlı), doğalgaz (İGDAŞ tüm faturaya yansıyan kademe uçurumu), su (İSKİ 3 kademeli), günlük bütçe kotası, CO₂ ayak izi ve İstanbul ölçek etkisini hesaplayan test edilmiş Python modülü yazmak.
+- **Amaç:** Elektrik (EPDK tek/3 zamanlı), doğalgaz (İGDAŞ tüm faturaya yansıyan kademe uçurumu), su (İSKİ 3 kademeli), tersine bütçe kota çözücüsü, günlük harcama kotası, CO₂ ayak izi ve İstanbul ölçek etkisini hesaplayan test edilmiş Python modülü yazmak.
 - **Prompt Metni:**
-  > *"2026 EPDK elektrik, İGDAŞ doğalgaz ve İSKİ su kademeli tarifelerini, aylık bütçe limitine göre kalan günlük harcama kotasını, CO₂ ayak izini ve İstanbul 5 milyon hane ölçek etkisini hesaplayan Python motorunu ve doğrulama testlerini oluştur."*
+  > *"2026 EPDK elektrik, İGDAŞ doğalgaz ve İSKİ su kademeli tarifelerini, tersine bütçe maksimum harcama çözücüsünü, sayaç endeksi projeksiyonunu, CO₂ ayak izini ve İstanbul ölçek etkisini hesaplayan Python motorunu ve doğrulama testlerini oluştur."*
 - **Çıktı Özeti:** `engine/fatura_motoru.py` ve `engine/test_motor.py` oluşturuldu.
-- **Nasıl Doğruladık / Neden Değiştirdik:** `python engine/test_motor.py` çalıştırılarak 4/4 birim testi doğrulandı (ör. 300 kWh elektrik = 240×3,24 + 60×4,86 = 1.069,20 TL; 265 Sm³ Aralık doğalgaz = 265×26,33 = 6.977,45 TL kademe sıçraması).
+- **Nasıl Doğruladık / Neden Değiştirdik:** İlk tersine bütçe testinde `259.35` Sm³ yuvarlama farkı (`259.4`) yakalandı; `round(max_sm3, 2)` düzeltmesi sonrası `python engine/test_motor.py` ile tüm birim testleri geçti (ör. 258 → 265 Sm³ sadece +7 Sm³ artışta +2.534,69 TL kademe uçurumu doğrulandı).
 
 ---
 
-## Prompt 5 — Çevrimdışı Çalışan Tek Ekranlı Etkileşimli Web Panosu ve Grafikler
-- **Aşama:** Faz 2a → Faz 2b (Prototip arayüzü)
+## Prompt 5 — Çevrimdışı Çalışan İlk Web Panosu (v1 Yedek) (`v0.1-cekirdek-ve-v2-liquid-glass`)
+- **Aşama:** Faz 2a (İlk çalışan prototip)
 - **Kullanılan Araç / Model:** Antigravity (Gemini)
-- **Amaç:** Yavaş ağ ve Python 3.14 paket kısıtlamalarından etkilenmeden her bilgisayarda anında açılan, 3 gerçek veri grafiği, bütçe limiti kontrolü, 1 tıkla demo senaryoları ve açıkça etiketlenmiş sentetik canlı sayaç simülasyonu içeren tek ekranlı web arayüzü oluşturmak.
+- **Amaç:** Yavaş ağ ve Python 3.14 paket kısıtlamalarından etkilenmeden her bilgisayarda anında açılan, harici bağımlılıksız yerel web arayüzü kurmak.
 - **Prompt Metni:**
   > *"Harici ağır kütüphane gerektirmeden Python yerel sunucu ve çevrimdışı SVG grafiklerle çalışan, tüm KPI kartlarını, kademe uyarılarını, İstanbul ölçek hesaplayıcısını ve sentetik canlı sayaç simülasyonunu içeren tek ekranlı EkoFatura panosunu kodla."*
-- **Çıktı Özeti:** `app/server.py`, `app/index.html`, `app/styles.css` ve `app/app.js` oluşturuldu; tüm API uç noktaları (`/api/analiz`, `/api/tarifeler`, `/api/hesapla`) ve ön yüz 200 HTTP koduyla test edildi.
-- **Nasıl Doğruladık / Neden Değiştirdik:** İlk denemede `streamlit` + `matplotlib` Python 3.14 üzerinde kaynak derleme hatası verdiği için sıfır bağımlılıklı Python `ThreadingHTTPServer` + çevrimdışı SVG grafik mimarisine geçildi; canlı sayaç modu açıldığında üstte belirgin *"ÖRNEK / SENTETİK HANEHALKI SİMÜLASYONU"* uyarı bandı zorunlu kılındı.
+- **Çıktı Özeti:** `app/` klasöründe v1 klasik prototip (`http://127.0.0.1:8080`) oluşturuldu ve HTTP 200 ile test edildi.
+- **Nasıl Doğruladık / Neden Değiştirdik:** `streamlit` + `matplotlib` Python 3.14 üzerinde kaynak derleme hatası verdiği için sıfır bağımlılıklı `ThreadingHTTPServer` + çevrimdışı SVG mimarisine geçildi; canlı akışa açıkça *"ÖRNEK / SENTETİK SİMÜLASYON"* etiketi eklendi.
 
 ---
 
-## Prompt 6 — Liquid Glass v2 Arayüz Tasarımı ve KVKK Uyumlu e-Devlet Giriş Akışı
-- **Aşama:** Faz 2b (Arayüz yenileme ve kullanıcı deneyimi)
+## Prompt 6 — Liquid Glass v2 Arayüz Tasarımı ve KVKK Uyumlu Soft e-Devlet Girişi (`v0.1-cekirdek-ve-v2-liquid-glass`)
+- **Aşama:** Faz 2b (Arayüz yenileme)
 - **Kullanılan Araç / Model:** Antigravity (Gemini)
-- **Amaç:** İlk sürümü (`app/`) yedek olarak koruyarak takımın seçtiği UI tasarım referanslarına (`ui1` + `ui2`) uygun Apple Liquid Glass + Bento estetiğinde yeni bir arayüz (`app_glass/`) ve yumuşak bir e-Devlet abonelik bağlama giriş ekranı oluşturmak.
+- **Amaç:** İlk sürümü (`app/`) yedek bırakarak takımın seçtiği UI tasarım referanslarına (`ui1` + `ui2`) uygun Apple Liquid Glass + Bento estetiğinde yeni bir arayüz (`app_glass/`) ve yumuşak e-Devlet demo giriş ekranı tasarlamak.
 - **Prompt Metni:**
-  > *"Önceki site yedek olarak kalsın; Liquid Glass üzerinden ve seçtiğimiz UI tasarımlarına uygun yeni bir site tasarla. Kullanıcılar önce soft bir e-Devlet giriş sekmesinden hesabını bağlayıp abonelik verilerini alabilsin; gerçek sayaç endeksi, tersine bütçe ve cihaz/yeşil saat modülleri birlikte çalışsın."*
-- **Çıktı Özeti:** `app_glass/` klasöründe (`server.py`, `index.html`, `styles.css`, `app.js`) tam çalışan Liquid Glass v2 uygulaması oluşturuldu. Soft e-Devlet demo giriş ekranı, dinamik renk değiştiren 3D cam enerji küresi, üst üste binen fatura baloncukları, nokta-sütun (dot-matrix) EPİAŞ grafiği, taralı koyu iklim kartı ve 5 tam etkileşimli sekme eklendi.
-- **Nasıl Doğruladık / Neden Değiştirdik:** Şartname Madde 8.2.ç (kişisel veri yasağı) ve 11.3 (T.C. kimlik numarası işlenmez) gereği giriş ekranında **hiçbir gerçek T.C. Kimlik No veya şifre alanı** konulmadı; 3 kurgusal demo hanehalkı profili üzerinden OAuth2 simülasyonu ve şeffaf KVKK/sentetik veri beyanı eklendi. Tüm GET/POST uç noktaları HTTP 200 ile test edildi.
+  > *"Önceki site yedek olarak kalsın; Liquid Glass üzerinden ve seçtiğimiz UI tasarımlarına uygun yeni bir site tasarla. Kullanıcılar önce soft bir e-Devlet giriş sekmesinden hesabını bağlayıp abonelik verilerini alabilsin."*
+- **Çıktı Özeti:** `app_glass/` (`http://127.0.0.1:8081`) oluşturuldu: soft e-Devlet demo OAuth2 ekranı, dinamik 3D cam enerji küresi, üst üste binen fatura baloncukları, nokta-sütun EPİAŞ grafiği ve 5 sekme eklendi.
+- **Nasıl Doğruladık / Neden Değiştirdik:** Şartname Madde 8.2.ç ve 11.3 gereği gerçek T.C. Kimlik No / şifre alanı eklenmedi; 3 kurgusal demo profil ve şeffaf KVKK uyarısı kullanıldı.
 
+---
+
+## Prompt 7 — Yerel `Outfit` Geometrik Font ve Anti-AI-Slop Tipografi (`v0.2-outfit-tipografi`)
+- **Aşama:** Faz 2b (Görsel kalite ve tipografi)
+- **Kullanılan Araç / Model:** Antigravity (Gemini)
+- **Amaç:** Referans tasarımdaki (`media_1797241254110.png`) temiz geometrik tipografiyi çevrimdışı yerel fontlarla birebir uygulamak ve "AI slop" aşırı kalın yazı/emoji kalabalığını temizlemek.
+- **Prompt Metni:**
+  > *"Aynı bu uygulamanın fontu olsun, fontlar çok AI slop olmasın."*
+- **Çıktı Özeti:** `Outfit` (300/400/500/600) `.woff2` dosyaları yerel olarak `app_glass/fonts/` içine alındı; tüm emojiler kaldırılıp ince çizgili minimal SVG ikonlara geçildi; rakamlar `400`, birimler soluk gri `300` ağırlıkta hizalandı.
+- **Nasıl Doğruladık / Neden Değiştirdik:** Yerel `/fonts/outfit.css` ve `.woff2` isteklerinin internet kapalıyken de `200 OK` döndüğünü doğruladık.
+
+---
+
+## Prompt 8 — Yeşil Saat Sekmesinde Cihaz Enerji Verimliliği Sınıfı (`A+++` – `D`) (`v0.3-cihaz-enerji-sinifi`)
+- **Aşama:** Faz 2b (Özellik geliştirme)
+- **Kullanılan Araç / Model:** Antigravity (Gemini)
+- **Amaç:** Kullanıcıların evlerindeki cihazların enerji performans etiketini (`A+++`, `A++`, `A+`, `A`, `B`, `C`, `D`) seçerek hem gerçek kWh/TL tüketimini hem de `A+++` sınıfına geçiş tasarrufunu anlık hesaplayabilmesi.
+- **Prompt Metni:**
+  > *"Yeşil saat kısmında cihazların elektrik performansını kullanıcı seçsin, A+ B filan işte onu ekle."*
+- **Çıktı Özeti:** `engine/fatura_motoru.py` içine `ENERJI_SINIFLARI` çarpan tablosu (`A+++` ×0.72 → `D` ×1.70) ve `verimlilik_yukseltme` hesaplayıcısı eklendi; `test_motor.py` **8/8** teste yükseltildi; arayüze renk kodlu sınıf seçici ve *"Tümünü A+++ Simüle Et"* butonu eklendi.
+- **Nasıl Doğruladık / Neden Değiştirdik:** `test_cihaz_enerji_sinifi_ve_yesil_saat` birim testiyle D sınıfı tüketimin A+++'tan yüksek olduğu ve A+++ yükseltme kazancının pozitif olduğu doğrulandı; Python sunucusu yeniden başlatılarak POST `/api/cihazlar` canlı test edildi.
+
+---
+
+## Prompt 9 — Akışkan Renk Karıştıran Baloncuklar ve Soft Kırmızı/Yeşil Ünlemler (`v0.4-baloncuk-ve-uyari-ikonlari`)
+- **Aşama:** Faz 2b (Etkileşim ve görsel sadeleştirme)
+- **Kullanılan Araç / Model:** Antigravity (Gemini)
+- **Amaç:** Fatura dağılımında hover etkileşimini canlandırmak, Genel Bakış'taki bilgi yoğunluğunu azaltmak ve kademe uyarılarını ciddiyetine göre yumuşak ikonlarla ayırmak.
+- **Prompt Metni:**
+  > *"Fatura dağılımında topların üstüne imleç gelince renkleri birbirine karıştır, bir de İstanbul İklim Analizi kısmını kaldır; kademe radarı ve öneriler kısmında ciddi uyarılara soft kırmızı ünlem, ciddi olmayanlara soft yeşil ünlem ekle."*
+- **Çıktı Özeti:** `bubble-stage:hover` için `mix-blend-mode` + çoklu radyal akışkan geçiş eklendi; Genel Bakış'taki koyu iklim kartı kaldırılarak `Veri Analizi` sekmesinde tutuldu; uyarılara soft kırmızı/yeşil SVG ünlem rozetleri eklendi.
+- **Nasıl Doğruladık / Neden Değiştirdik:** JS içinden silinen kartın DOM referansı temizlenerek sıfır konsol hatası sağlandı.
+
+---
+
+## Prompt 10 — Daha Sade Liquid Glass v3 Arayüzü (`app_simple/`, `v0.5-sade-liquid-glass-v3`)
+- **Aşama:** Faz 2b (Alternatif sade UX)
+- **Kullanılan Araç / Model:** Antigravity (Gemini)
+- **Amaç:** `app_glass/` (v2) sürümünü yedek tutarak günlük kullanıcıların ve jürinin tek bakışta kavrayabileceği daha ferah, sol menüsüz 3 sekmeli yeni bir Liquid Glass arayüzü üretmek.
+- **Prompt Metni:**
+  > *"Bu siteyi yedek olarak tut ve yeni bir site yap; bununla yakın tasarımlarda olsun ama daha basit bir arayüzü olsun."*
+- **Çıktı Özeti:** `app_simple/` (`http://127.0.0.1:8082`) oluşturuldu: yüzen üst cam navigasyon (3 sekme: `Ev Özeti`, `Yeşil Saat ve Cihazlar`, `Veri ve Etki`), sade merkezli soft e-Devlet girişi ve istendiğinde açılan Sayaç Endeksi / Tersine Bütçe çekmeceleri.
+- **Nasıl Doğruladık / Neden Değiştirdik:** 3 sürümün (`8080`, `8081`, `8082`) aynı hesap motorunu (`engine/fatura_motoru.py`) paylaşarak birbirini bozmadan eşzamanlı çalıştığı doğrulandı.
+
+---
+
+## Prompt 11 & 12 — Detaylı Karbon Kartı, Birleşik Baloncuklar + TL, Dikey Ayrımlı Radar ve Kayan Sekme Animasyonu (`v0.6-karbon-birlesik-baloncuk-kayma`)
+- **Aşama:** Faz 2b (Son UX ince ayarları)
+- **Kullanılan Araç / Model:** Antigravity (Gemini)
+- **Amaç:** İki aktif sürümde (`8081` ve `8082`) fatura dağılımı kürelerini her ekran genişliğinde birleşik tutmak, TL tutarlarını görünür kılmak, `8081`'de karbon analizini derinleştirmek ve `8082`'de sekme geçişlerini akıcı kayma animasyonuyla güçlendirmek.
+- **Prompt Metni:**
+  > *"8081'de Genel Bakış'taki Kişi Başı Pay'ı kaldır, Karbon Ayak İzi'ni detaylandır, toplar birleşik olsun renkler karışsın, Kademe Radarı'nı güzelleştir. 8082'de de toplar birleşik ve renk karıştırmalı olsun, elektrik/su/doğalgaz TL değerlerini ver, Kademe Radarı'nda ünlemi sola ekleyip arada dikey ayrım yap, üst sekmeler arası geçişe kayma animasyonu ekle ve Hafta başlığını Kaç Kez yap."*
+- **Çıktı Özeti:**
+  - `8081`: Kişi Başı Pay kaldırıldı; tam genişlikli **Karbon Ayak İzi** kartı (yığılmış 3 kaynak çubuğu, Doğalgaz/Elektrik/Su kg & %, araç km ve ağaç eşdeğeri, önlenebilir CO₂) eklendi.
+  - `8081` & `8082`: 3 küre `calc(50% - ...px)` ile merkeze kilitlenip birleştirildi, TL değerleri eklendi; Kademe Radarı'na 3'lü mini kademe göstergesi + sol ünlem + dikey ayrım çizgisi (`.alert-sep`) tasarlandı.
+  - `8082`: Kayan aktif hap göstergesi (`.seg-indicator`) + yönlü panel kayma animasyonu (`slideFromLeft`/`slideFromRight`) ve `Kaç Kez` sütunu eklendi.
+- **Nasıl Doğruladık / Neden Değiştirdik:** `node --check` ile sözdizimi, otomatik Python betiğiyle tüm DOM ID eşleşmeleri (`app_simple` 89/89, `app_glass` 133/133, 0 eksik) ve canlı HTTP 200 API yanıtları doğrulandı.
+
+---
+
+## Prompt 13 — GitHub Sürümleme (Tag), Tam Prompt Book ve 5 Slaytlık Sunum Planı (`v0.7-promptbook-ve-sunum`)
+- **Aşama:** Faz 3 (Paketleme ve Sunum Hazırlığı)
+- **Kullanılan Araç / Model:** Antigravity (Gemini)
+- **Amaç:** Her promptu Git sürüm etiketiyle (tag) izlenebilir biçimde GitHub deposuna aktarmak, Prompt Book'u güncellemek ve en fazla 5 slaytlık jüri sunum metni + zaman planı + yazdırılabilir PDF taslağı üretmek.
+- **Prompt Metni:**
+  > *"Bundan sonra yaptığımız her şeyi repo olarak GitHub'a ekle ve her promptu repo versiyonu olarak kaydet, en sonda da slayt metni ve planı çıkar."*
+- **Çıktı Özeti:** Tüm geçmiş ve yeni commit'lere anlamlı Git sürüm etiketleri (`v0.1`–`v0.7`) eklendi; `docs/SUNUM_SLAYT_PLANI.md` (5 slayt metni, 3 dakikalık rol paylaşımlı konuşma senaryosu, canlı demo akışı ve jüri soru-cevap rehberi) ile yazdırılabilir `docs/sunum_5_slayt.html` PDF sunum taslağı oluşturuldu.
+- **Nasıl Doğruladık / Neden Değiştirdik:** Sunumun tam 5 slayt sınırına uyduğu, tüm rakamların canlı hesap motoru ve gerçek CSV dosyalarından doğrulandığı ve repoda kişisel veri bulunmadığı kontrol edildi.

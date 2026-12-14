@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EkoFatura — COP31 TA-1 5 Slaytlık Sunum (PDF Yazdırılabilir)</title>
+  <link rel="stylesheet" href="../app_simple/fonts/outfit.css" />
+  <style>
+    :root {
+      --font: "Outfit", -apple-system, BlinkMacSystemFont, sans-serif;
+      --bg: #eceef1;
+      --glass: rgba(255, 255, 255, 0.72);
+      --glass-strong: rgba(255, 255, 255, 0.9);
+      --border: rgba(255, 255, 255, 0.95);
+      --hairline: rgba(17, 20, 24, 0.08);
+      --text: #121417;
+      --text-soft: #3d444d;
+      --muted: #78808a;
+      --lime: #d5f658;
+      --lavender: #b9afff;
+      --coral: #ee6a33;
+      --green: #10a37f;
+      --red: #dc2626;
+      --dark: #15171b;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font);
+      background: #1b1e24;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 28px;
+      padding: 28px 16px 48px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .toolbar {
+      width: 1280px;
+      max-width: 100%;
+      background: rgba(255, 255, 255, 0.1);
+      color: #f3f4f6;
+      padding: 12px 20px;
+      border-radius: 999px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      backdrop-filter: blur(12px);
+    }
+    .toolbar button {
+      border: none;
+      background: var(--lime);
+      color: #121417;
+      font-family: var(--font);
+      font-weight: 500;
+      padding: 8px 18px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 13px;
+    }
+
+    .slide {
+      width: 1280px;
+      height: 720px;
+      border-radius: 28px;
+      padding: 46px 56px 38px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background:
+        radial-gradient(50% 48% at 10% 10%, rgba(255, 255, 255, 0.94), transparent 68%),
+        radial-gradient(45% 42% at 90% 14%, rgba(238, 106, 51, 0.09), transparent 62%),
+        radial-gradient(48% 45% at 84% 88%, rgba(185, 175, 255, 0.2), transparent 64%),
+        radial-gradient(45% 42% at 14% 88%, rgba(213, 246, 88, 0.17), transparent 62%),
+        var(--bg);
+      box-shadow: 0 28px 64px rgba(0, 0, 0, 0.38);
+      page-break-after: always;
+      break-after: page;
+    }
+
+    .s-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 15px;
+      border-radius: 999px;
+      background: var(--glass-strong);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-soft);
+      letter-spacing: 0.01em;
+    }
+    .chip .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--coral); }
+    .chip-lime { background: var(--lime); color: var(--dark); border-color: transparent; }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--text);
+    }
+    .brand-b {
+      width: 28px; height: 28px; border-radius: 50%;
+      background: var(--dark); color: var(--lime);
+      display: grid; place-items: center; font-weight: 600; font-size: 14px;
+    }
+
+    h1 {
+      font-size: 48px;
+      font-weight: 400;
+      line-height: 1.09;
+      letter-spacing: -0.035em;
+      color: var(--text);
+    }
+    h1 strong { font-weight: 500; }
+    h2 {
+      font-size: 36px;
+      font-weight: 400;
+      line-height: 1.13;
+      letter-spacing: -0.03em;
+    }
+    .lead {
+      font-size: 18px;
+      font-weight: 300;
+      color: var(--text-soft);
+      margin-top: 10px;
+      line-height: 1.5;
+    }
+
+    .glass {
+      background: var(--glass);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 24px 26px;
+      box-shadow: 0 12px 30px rgba(17, 20, 24, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    }
+    .dark-box {
+      background: var(--dark);
+      color: #f3f4f6;
+      border-radius: 24px;
+      padding: 24px 26px;
+      box-shadow: 0 18px 36px rgba(17, 20, 24, 0.18);
+    }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+    .grid-12 { display: grid; grid-template-columns: 1.12fr 0.88fr; gap: 22px; }
+
+    .big-num {
+      font-size: 44px;
+      font-weight: 400;
+      letter-spacing: -0.035em;
+      line-height: 1.02;
+      font-variant-numeric: tabular-nums;
+      margin: 8px 0 6px;
+    }
+    .big-num span { font-size: 20px; font-weight: 300; color: var(--muted); margin-left: 4px; }
+    .dark-box .big-num span { color: #9ca3af; }
+
+    .k-label { font-size: 12.5px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+    .k-desc { font-size: 14.5px; font-weight: 300; color: var(--text-soft); line-height: 1.5; }
+    .dark-box .k-desc { color: #cbd5e1; }
+
+    .badge-red { display: inline-block; padding: 4px 11px; border-radius: 999px; font-size: 12px; font-weight: 500; background: rgba(220, 38, 38, 0.12); color: var(--red); }
+    .badge-green { display: inline-block; padding: 4px 11px; border-radius: 999px; font-size: 12px; font-weight: 500; background: rgba(16, 163, 127, 0.14); color: var(--green); }
+    .badge-coral { display: inline-block; padding: 4px 11px; border-radius: 999px; font-size: 12px; font-weight: 500; background: rgba(238, 106, 51, 0.14); color: var(--coral); }
+
+    .step-list { display: flex; flex-direction: column; gap: 12px; }
+    .step-row {
+      display: flex; align-items: stretch; gap: 14px;
+      padding: 14px 16px; border-radius: 18px;
+      background: var(--glass-strong); border: 1px solid var(--hairline);
+    }
+    .step-no {
+      width: 34px; height: 34px; border-radius: 11px;
+      background: var(--dark); color: var(--lime);
+      display: grid; place-items: center; font-weight: 500; font-size: 15px; flex-shrink: 0; align-self: center;
+    }
+    .sep {
+      width: 1px; background: linear-gradient(180deg, transparent, rgba(17, 20, 24, 0.18), transparent); flex-shrink: 0;
+    }
+    .step-body b { display: block; font-size: 15.5px; font-weight: 500; margin-bottom: 3px; }
+    .step-body p { font-size: 13.5px; font-weight: 300; color: var(--text-soft); line-height: 1.45; }
+
+    .s-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.5px;
+      font-weight: 300;
+      color: var(--muted);
+      padding-top: 8px;
+      border-top: 1px solid var(--hairline);
+    }
+
+    @page { size: 1280px 720px; margin: 0; }
+    @media print {
+      body { background: none; padding: 0; gap: 0; }
+      .toolbar { display: none !important; }
+      .slide { border-radius: 0; box-shadow: none; width: 1280px; height: 720px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <span>EkoFatura · COP31 TA-1 — Tam 5 Slayt PDF Sunumu (Ctrl + P → Yatay → Arka Plan Grafikleri Açık → PDF Kaydet)</span>
+    <button onclick="window.print()">5 Slayt PDF Olarak Kaydet</button>
+  </div>
+
+  <!-- ==================== SLAYT 1: PROBLEM & KADEME UÇURUMU ==================== -->
+  <section class="slide">
+    <div class="s-top">
+      <span class="chip"><span class="dot"></span>COP31 ANTALYA · TA-1 TEMİZ ENERJİ DÖNÜŞÜMÜ</span>
+      <span class="brand"><span class="brand-b">e</span>ekofatura</span>
+    </div>
+
+    <div>
+      <h1><strong>EkoFatura:</strong> Faturayı Ay Sonunda Değil,<br />Harcarken Yöneten İklim &amp; Bütçe Radarı</h1>
+      <p class="lead">
+        Hanehalkları elektrik, doğalgaz ve su kademe sınırlarını aştığını ancak fatura kesildikten sonra fark ediyor.
+        2026 resmî tarifeleri, anlık takip edilmediğinde hem aile bütçesini hem de emisyonları hızla büyütüyor.
+      </p>
+    </div>
+
+    <div class="grid-3">
+      <div class="glass">
+        <span class="badge-red">İGDAŞ Kademe Uçurumu</span>
+        <div class="big-num" style="color:var(--red);">+2.535<span>TL</span></div>
+        <p class="k-desc">
+          Aralık ayında <strong>259,35 Sm³</strong> sınırı sadece <strong>+7 Sm³</strong> aşılırsa (258 → 265 Sm³), tüm fatura 17,22 yerine 26,33 TL/Sm³'ten hesaplanır.
+        </p>
+      </div>
+
+      <div class="glass">
+        <span class="badge-coral">EPDK Elektrik &amp; Puant</span>
+        <div class="big-num">2,15<span>kat</span></div>
+        <p class="k-desc">
+          Tek zamanlıda <strong>240 kWh</strong> üstü +%50 zamlı (3,24 → 4,86 TL). 3 zamanlıda akşam puantı (<strong>7,00 TL</strong>), gece tarifesinin (3,26 TL) iki katından fazla.
+        </p>
+      </div>
+
+      <div class="glass">
+        <span class="badge-green">İSKİ Su Kademesi</span>
+        <div class="big-num">+%52<span>artış</span></div>
+        <p class="k-desc">
+          Aylık <strong>15 m³</strong> sınırı geçildiğinde su birim fiyatı 64,26 TL'den 97,91 TL/m³'e çıkar; 30 m³ üstünde 141,63 TL/m³'e ulaşır.
+        </p>
+      </div>
+    </div>
+
+    <div class="s-foot">
+      <span>Slayt 1 / 5 · Problem ve COP31 TA-1 Bağlantısı</span>
+      <span>14 Aralık 2026 · İstinye Üniversitesi İklim Hackathonu</span>
+    </div>
+  </section>
+
+  <!-- ==================== SLAYT 2: GERÇEK VERİ ANALİZİ ==================== -->
+  <section class="slide">
+    <div class="s-top">
+      <span class="chip"><span class="dot" style="background:var(--green);"></span>GERÇEK AÇIK VERİ ANALİZİ · 61.370 SATIR</span>
+      <span class="brand"><span class="brand-b">e</span>ekofatura</span>
+    </div>
+
+    <div>
+      <h2>Tahmine Değil, <strong>Gerçek Türkiye Enerji &amp; İklim Verilerine</strong> Dayalı Motor</h2>
+      <p class="lead">Kaggle/EPİAŞ (52.584 saat), OWID/Ember (2000–2025) ve Open-Meteo ERA5 İstanbul (8.760 saat) CSV verilerini Python'da temizleyip analiz ettik.</p>
+    </div>
+
+    <div class="grid-12" style="align-items:stretch;">
+      <div class="glass" style="display:flex; flex-direction:column; justify-content:space-between;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <strong style="font-size:16px; font-weight:500;">EPİAŞ 2023 Saatlik Toptan Fiyat (PTF) &amp; Puant Sıçraması</strong>
+          <span class="chip chip-lime" style="padding:3px 10px; font-size:11.5px;">CC BY-SA 4.0</span>
+        </div>
+        <!-- Gerçek 2023 EPİAŞ 24 saatlik PTF profili (12:00=1731, 20:00=2681 TL/MWh) -->
+        <svg viewBox="0 0 560 190" style="width:100%; height:185px; display:block;">
+          <line x1="42" y1="24" x2="544" y2="24" stroke="rgba(17,20,24,0.08)" />
+          <line x1="42" y1="88" x2="544" y2="88" stroke="rgba(17,20,24,0.08)" />
+          <line x1="42" y1="152" x2="544" y2="152" stroke="rgba(17,20,24,0.08)" />
+          <text x="36" y="28" text-anchor="end" font-size="11" fill="#78808a">2.700</text>
+          <text x="36" y="92" text-anchor="end" font-size="11" fill="#78808a">2.200</text>
+          <text x="36" y="156" text-anchor="end" font-size="11" fill="#78808a">1.700</text>
+          <!-- Puant bölgesi vurgusu (17-22) -->
+          <rect x="400" y="16" width="108" height="142" rx="10" fill="rgba(238,106,51,0.11)" />
+          <text x="454" y="34" text-anchor="middle" font-size="10.5" font-weight="500" fill="#ee6a33">Puant 17–22</text>
+          <!-- Öğle güneşi vurgusu (11-14) -->
+          <rect x="268" y="16" width="76" height="142" rx="10" fill="rgba(16,163,127,0.1)" />
+          <text x="306" y="34" text-anchor="middle" font-size="10.5" font-weight="500" fill="#10a37f">12:00 En Ucuz</text>
+          <polyline fill="none" stroke="#ee6a33" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"
+            points="48,82 70,100 92,122 114,134 136,132 158,125 180,118 202,125 224,64 246,60 268,85 290,93 312,148 334,130 356,112 378,94 400,72 422,50 444,36 466,28 488,27 510,44 532,64 544,74" />
+          <circle cx="312" cy="148" r="6" fill="#10a37f" />
+          <text x="312" y="169" text-anchor="middle" font-size="11" font-weight="500" fill="#10a37f">1.731 TL/MWh</text>
+          <circle cx="488" cy="27" r="6" fill="#dc2626" />
+          <text x="488" y="15" text-anchor="middle" font-size="11" font-weight="500" fill="#dc2626">2.681 (+%55)</text>
+          <text x="48" y="182" font-size="10.5" fill="#78808a">00:00</text>
+          <text x="180" y="182" text-anchor="middle" font-size="10.5" fill="#78808a">06:00</text>
+          <text x="312" y="182" text-anchor="middle" font-size="10.5" fill="#78808a">12:00</text>
+          <text x="444" y="182" text-anchor="middle" font-size="10.5" fill="#78808a">18:00</text>
+          <text x="538" y="182" text-anchor="end" font-size="10.5" fill="#78808a">23:00</text>
+        </svg>
+        <p class="k-desc" style="font-size:13.5px;">
+          <strong>Doğrulanan Sürpriz Bulgu:</strong> Akşam 20:00'da barajlı hidroelektrik devreye girdiği için en kirli saat 20:00 değil, baz yük linyit/kömür ağırlıklı <strong>06:00 (486,1 gCO₂/kWh)</strong> çıkmıştır.
+        </p>
+      </div>
+
+      <div style="display:flex; flex-direction:column; gap:14px;">
+        <div class="dark-box" style="flex:1; display:flex; flex-direction:column; justify-content:space-between;">
+          <span class="k-label" style="color:var(--lime);">OWID / Ember (2000–2025 · CC BY 4.0)</span>
+          <div class="big-num" style="color:#fff;">%43,26<span>yenilenebilir</span></div>
+          <p class="k-desc">Türkiye'de güneşin elektrik payı 2021–2025 arasında <strong>%4,05'ten %10,53'e (+2,6 kat)</strong> yükseldi; öğle saatleri daha ucuz ve temiz hale geldi.</p>
+        </div>
+        <div class="glass" style="flex:1; display:flex; flex-direction:column; justify-content:space-between;">
+          <span class="k-label">Open-Meteo ERA5 İstanbul (8.760 Saat · CC BY 4.0)</span>
+          <div class="big-num">Aralık–Ocak<span>zirve HDD</span></div>
+          <p class="k-desc">İstanbul kış ısıtma derece günü (HDD) zirvesi tam İGDAŞ <strong>259,35 Sm³</strong> eşiğiyle çakışır; hanehalkı karbonunun ~%75'i doğalgazdan gelir.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="s-foot">
+      <span>Slayt 2 / 5 · Veri Analizi ve Temel Bulgular</span>
+      <span>Kaynaklar: Kaggle/EPİAŞ · OWID/Ember · Open-Meteo ERA5 · ETKB 2024</span>
+    </div>
+  </section>
+
+  <!-- ==================== SLAYT 3: ÇÖZÜM VE CANLI PROTOTİP ==================== -->
+  <section class="slide">
+    <div class="s-top">
+      <span class="chip"><span class="dot" style="background:var(--lavender);"></span>ÇALIŞAN PROTOTİP · 8/8 BİRİM TESTİ</span>
+      <span class="brand"><span class="brand-b">e</span>ekofatura</span>
+    </div>
+
+    <div>
+      <h2>4 Akıllı Modül ile <strong>Anlık Kontrol ve Canlı Demo</strong></h2>
+      <p class="lead">Sıfır dış bağımlılıklı Python motoru + Liquid Glass arayüzü; her bilgisayarda çevrimdışı ve anlık çalışır.</p>
+    </div>
+
+    <div class="grid-2">
+      <div class="step-list">
+        <div class="step-row">
+          <div class="step-no">1</div>
+          <div class="sep"></div>
+          <div class="step-body">
+            <b>KVKK Uyumlu Soft e-Devlet Girişi + Sayaç Okuyucu</b>
+            <p>Gerçek T.C. Kimlik No istemeden demo abonelik akışı veya manuel ilk/güncel sayaç endeksiyle 30 günlük ay sonu fatura projeksiyonu.</p>
+          </div>
+        </div>
+        <div class="step-row">
+          <div class="step-no">2</div>
+          <div class="sep"></div>
+          <div class="step-body">
+            <b>Tersine Bütçe Çözücü (Maksimum Harcama Kotası)</b>
+            <p>Aylık maksimum TL limitini gir → kademeli tarifeyi tersine çözerek harcayabileceğin max <strong>kWh, Sm³, m³</strong> ve günlük TL kotanı hesaplar.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="step-list">
+        <div class="step-row">
+          <div class="step-no">3</div>
+          <div class="sep"></div>
+          <div class="step-body">
+            <b>Kademe Radarı &amp; Detaylı Karbon Ayak İzi</b>
+            <p>Birleşik renk karıştıran TL fatura dağılımı, İGDAŞ/EPDK/İSKİ canlı kademe çubukları, soft kırmızı/yeşil uyarılar, araç km &amp; ağaç eşdeğeri.</p>
+          </div>
+        </div>
+        <div class="step-row">
+          <div class="step-no">4</div>
+          <div class="sep"></div>
+          <div class="step-body">
+            <b>Yeşil Saat &amp; Cihaz Enerji Sınıfı (A+++ – D)</b>
+            <p>Cihazların enerji sınıfını ve çalıştığı saati seç → geceye kaydırma + kombi -1°C + duş -2 dk ile <strong>+10.211 TL/yıl</strong>, A+++ ile ek <strong>+4.838 TL/yıl</strong>!</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="dark-box" style="padding:18px 26px; display:flex; justify-content:space-between; align-items:center; gap:20px;">
+      <div>
+        <span class="k-label" style="color:var(--lime);">CANLI DEMO AKIŞI (45 SANİYE)</span>
+        <p style="font-size:15px; font-weight:300; color:#e5e7eb; margin-top:4px;">
+          e-Devlet Demo Girişi → Doğalgaz 245→265 Sm³ Kademe Alarmı → Tersine Bütçe Kotası → Yeşil Saat + A+++ Kaydırma
+        </p>
+      </div>
+      <span class="chip chip-lime" style="white-space:nowrap;">http://127.0.0.1:8082 &amp; :8081</span>
+    </div>
+
+    <div class="s-foot">
+      <span>Slayt 3 / 5 · Prototip Mimarisi ve Canlı Demo</span>
+      <span>3 İteratif Sürüm (v1 Yedek · v2 Detaylı · v3 Sade) · Aynı Doğrulanmış Motor</span>
+    </div>
+  </section>
+
+  <!-- ==================== SLAYT 4: İSTANBUL ÖLÇEK ETKİSİ ==================== -->
+  <section class="slide">
+    <div class="s-top">
+      <span class="chip"><span class="dot" style="background:var(--green);"></span>ÖLÇÜLEBİLİR ETKİ &amp; UYGULANABİLİRLİK</span>
+      <span class="brand"><span class="brand-b">e</span>ekofatura</span>
+    </div>
+
+    <div>
+      <h2>Apartmandan İstanbul'a: <strong>%5 Katılımla 12,3 Milyon Ağaç Eşdeğeri</strong></h2>
+      <p class="lead">4 kişilik bir ailede yalnızca <strong>%15 tasarruf</strong> yılda <strong>11.378 TL</strong> ve <strong>1.081 kg CO₂e</strong> kurtarır. İstanbul'daki 5 milyon hanenin sadece %5'i (250.000 hane) katılırsa:</p>
+    </div>
+
+    <div class="grid-4">
+      <div class="dark-box">
+        <span class="k-label" style="color:var(--lime);">ÖNlenen KARBON</span>
+        <div class="big-num" style="color:#fff; font-size:38px;">270.175<span>ton</span></div>
+        <p class="k-desc">~<strong>12,3 milyon ağaç</strong> / yıl emilimine eşdeğer azaltım.</p>
+      </div>
+      <div class="glass">
+        <span class="k-label">YILLIK ELEKTRİK</span>
+        <div class="big-num" style="font-size:38px;">119.250<span>MWh</span></div>
+        <p class="k-desc">Akşam puant yükünü kırparak fosil santral ihtiyacını düşürür.</p>
+      </div>
+      <div class="glass">
+        <span class="k-label">YILLIK DOĞALGAZ</span>
+        <div class="big-num" style="font-size:38px;">110,25<span>M Sm³</span></div>
+        <p class="k-desc">Kış aylarında İGDAŞ kademe aşımını ve yakıt ithalatını azaltır.</p>
+      </div>
+      <div class="glass">
+        <span class="k-label">YILLIK SU (İSKİ)</span>
+        <div class="big-num" style="font-size:38px;">6,75<span>M m³</span></div>
+        <p class="k-desc">İstanbul baraj doluluk ve kuraklık direncine doğrudan katkı.</p>
+      </div>
+    </div>
+
+    <div class="grid-3">
+      <div class="glass" style="padding:18px 20px;">
+        <span class="badge-green">Faz 1 · Bugün (0 TL Maliyet)</span>
+        <p class="k-desc" style="margin-top:8px; font-size:13.5px;">Sensörsüz manuel sayaç endeksiyle okul ve apartman topluluklarında (25–500 hane) hemen kullanılabilir.</p>
+      </div>
+      <div class="glass" style="padding:18px 20px;">
+        <span class="badge-coral">Faz 2 · 6 Ay (Belediye / QR)</span>
+        <p class="k-desc" style="margin-top:8px; font-size:13.5px;">İBB / İSKİ / İGDAŞ fatura QR kod okuma ve gönüllü e-Devlet OAuth2 abonelik senkronizasyonu.</p>
+      </div>
+      <div class="glass" style="padding:18px 20px;">
+        <span class="chip chip-lime" style="padding:3px 10px; font-size:11.5px;">Faz 3 · 12+ Ay (Otomasyon)</span>
+        <p class="k-desc" style="margin-top:8px; font-size:13.5px;">Akıllı priz (Matter/MQTT) + canlı EPİAŞ PTF API ile cihazları otomatik en ucuz ve temiz saatte başlatma.</p>
+      </div>
+    </div>
+
+    <div class="s-foot">
+      <span>Slayt 4 / 5 · Ölçeklenebilir COP31 İklim Etkisi ve Yayılım Yol Haritası</span>
+      <span>Kaynak: 2026 EPDK · İGDAŞ · İSKİ · ETKB 2024 (0,462 kg CO₂e/kWh)</span>
+    </div>
+  </section>
+
+  <!-- ==================== SLAYT 5: SORUMLU YZ, KVKK & KAPANIŞ ==================== -->
+  <section class="slide">
+    <div class="s-top">
+      <span class="chip"><span class="dot"></span>SORUMLU YAPAY ZEKÂ · ŞEFFAFLIK &amp; AÇIK KAYNAK</span>
+      <span class="brand"><span class="brand-b">e</span>ekofatura</span>
+    </div>
+
+    <div>
+      <h2>Güvenilir, <strong>KVKK Uyumlu</strong> ve Tam Sürüm İzlenebilir Mühendislik</h2>
+      <p class="lead">Yapay zekâyı hızlandırıcı olarak kullandık; her sayıyı gerçek açık veriler ve otomatik birim testleriyle kendimiz doğruladık.</p>
+    </div>
+
+    <div class="grid-3">
+      <div class="glass">
+        <span class="badge-green">KVKK &amp; Veri Dürüstlüğü</span>
+        <h3 style="font-size:19px; font-weight:500; margin:12px 0 8px;">Gerçek Kişisel Veri Yok</h3>
+        <p class="k-desc">
+          Gerçek T.C. Kimlik No, şifre veya abonelik bilgisi <strong>asla alınmaz</strong>. Kurgusal demo profilleri açıkça <em>"Örnek/Sentetik"</em> etiketlidir; tüm tarifeler ve 61.370 satır veri gerçektir.
+        </p>
+      </div>
+
+      <div class="glass">
+        <span class="badge-coral">Prompt Book &amp; Git Sürümleri</span>
+        <h3 style="font-size:19px; font-weight:500; margin:12px 0 8px;">Her Prompt = Bir Sürüm</h3>
+        <p class="k-desc">
+          Geliştirme boyunca tüm <strong>13 kritik istem</strong>, yakalanan YZ hataları (06:00 karbon düzeltmesi, 259,35 yuvarlama testi) ve doğrulamalar Git etiketleriyle (`v0.1`–`v0.7`) kayıtlıdır.
+        </p>
+      </div>
+
+      <div class="glass">
+        <span class="chip chip-lime" style="padding:4px 11px; font-size:12px;">Açık Kaynak &amp; Çevrimdışı</span>
+        <h3 style="font-size:19px; font-weight:500; margin:12px 0 8px;">Sıfır Bağımlılık · 8/8 Test</h3>
+        <p class="k-desc">
+          Saf Python 3 + çevrimdışı SVG grafikler + yerel Outfit font ile internetsiz ortamda bile saniyeler içinde açılır; MIT lisansıyla herkesin kullanımına açıktır.
+        </p>
+      </div>
+    </div>
+
+    <div class="dark-box" style="padding:26px 32px; display:flex; justify-content:space-between; align-items:center;">
+      <div>
+        <div style="font-size:28px; font-weight:400; letter-spacing:-0.03em; color:#fff;">
+          Bütçeni koru, <span style="color:var(--lime);">gezegeni soğut.</span>
+        </div>
+        <div style="font-size:14px; font-weight:300; color:#9ca3af; margin-top:4px;">
+          GitHub: github.com/Zranex/ekofatura-cop31 · Prompt Book · YZ Kullanım Beyanı · Veri Kaynakları Listesi
+        </div>
+      </div>
+      <div style="text-align:right;">
+        <div style="font-size:18px; font-weight:500; color:var(--lime);">Teşekkürler!</div>
+        <div style="font-size:13px; color:#cbd5e1; margin-top:2px;">Sorularınızı bekliyoruz</div>
+      </div>
+    </div>
+
+    <div class="s-foot">
+      <span>Slayt 5 / 5 · Sorumlu YZ, KVKK ve Kapanış</span>
+      <span>EkoFatura · COP31 Antalya TA-1 Öğrenci Hackathonu</span>
+    </div>
+  </section>
+</body>
+</html>

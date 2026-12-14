@@ -31,11 +31,12 @@ Tüm kaynaklar, indirme tarihleri ve lisans bilgileri [`docs/VERI_KAYNAKLARI.md`
 - **Open-Meteo ERA5 İstanbul Saatlik İklim Verisi** (`data/istanbul_saatlik_iklim_2025_2026.csv`, 8.760 saat) — CC BY 4.0 — https://open-meteo.com/en/docs/historical-weather-api
 - **EPDK, İSKİ, İGDAŞ (2026) & ETKB/EVÇED (2024)** (`data/tarifeler_2026.json`) — Kamu Açık Resmî Bilgi
 
-## 5. Teknolojiler
-- **Dil:** Python 3 (harici ağır bağımlılık gerektirmez; saf standart kütüphane) + HTML5 / CSS3 (Liquid Glass) / JavaScript (çevrimdışı SVG grafikler)
-- **Veri İşleme & Hesap Motoru:** `analysis/iklim_enerji_analiz.py`, `engine/fatura_motoru.py`, `engine/test_motor.py` (7/7 birim testi)
-- **Ana Arayüz (v2 Liquid Glass + Soft e-Devlet Demo Girişi):** `app_glass/server.py`, `app_glass/index.html`, `app_glass/styles.css`, `app_glass/app.js`
-- **Yedek Arayüz (v1 Klasik):** `app/server.py`
+## 5. Teknolojiler ve Sürümler
+- **Dil:** Python 3 (harici bağımlılık gerektirmez; saf standart kütüphane) + HTML5 / CSS3 (Liquid Glass, yerel `Outfit` tipografi) / JavaScript (çevrimdışı SVG grafikler)
+- **Veri İşleme & Hesap Motoru:** `analysis/iklim_enerji_analiz.py`, `engine/fatura_motoru.py`, `engine/test_motor.py` (**8/8 birim testi**)
+- **Sürüm 3 — Sade Liquid Glass (`app_simple/`, `http://127.0.0.1:8082`):** 3 sekmeli yüzen üst menü (kayan geçiş animasyonu), soft e-Devlet demo girişi, birleşik renk karıştıran TL baloncukları, dikey ayrımlı Kademe Radarı, açılır Sayaç/Tersine Bütçe çekmeceleri ve A+++–D cihaz verimliliği.
+- **Sürüm 2 — Detaylı Liquid Glass Bento (`app_glass/`, `http://127.0.0.1:8081`):** 5 sekmeli kapsamlı pano, 3D enerji küresi, detaylı Karbon Ayak İzi kırılımı, birleşik baloncuklar, dikey ayrımlı Kademe Radarı ve 3 gerçek veri grafiği.
+- **Sürüm 1 — Klasik Yedek (`app/`, `http://127.0.0.1:8080`):** İlk çalışan çevrimdışı pano (yedek olarak korunur).
 
 ## 6. Kurulum ve Çalıştırma
 ```bash
@@ -47,24 +48,26 @@ cd ekofatura-cop31
 python data/fetch_open_data.py
 python analysis/iklim_enerji_analiz.py
 
-# 3. Hesap motoru doğrulama testlerini çalıştırın (7/7 test)
+# 3. Hesap motoru doğrulama testlerini çalıştırın (8/8 test)
 python engine/test_motor.py
 
-# 4. Ana Liquid Glass web uygulamasını başlatın (http://127.0.0.1:8081)
-python app_glass/server.py
+# 4. Sade Liquid Glass v3 uygulamasını başlatın (http://127.0.0.1:8082)
+python app_simple/server.py 8082
 
-# (Yedek v1 arayüzü için: python app/server.py -> http://127.0.0.1:8080)
+# (Alternatif Detaylı v2 için: python app_glass/server.py 8081 | Klasik v1 yedek için: python app/server.py 8080)
 ```
 
-## 7. Örnek Çıktı / Ekran Görüntüsü
-*(Faz 3'te prototip tamamlandığında ekran görüntüsü ve isteğe bağlı 60 saniyelik demo video bağlantısı eklenecektir.)*
+## 7. Sunum, Demo ve Sürüm Geçmişi
+- **5 Slaytlık Sunum Planı, Konuşma Senaryosu ve Jüri Q&A:** [`docs/SUNUM_SLAYT_PLANI.md`](docs/SUNUM_SLAYT_PLANI.md)
+- **PDF Yazdırılabilir 5 Slayt Görsel Sunum:** [`docs/sunum_5_slayt.html`](docs/sunum_5_slayt.html) *(Chrome/Edge'de aç → `Ctrl+P` → Yatay → Arka Plan Grafikleri Açık → PDF Kaydet)*
+- **Git Sürüm Etiketleri (Her Prompt = Bir Repo Versiyonu):** `v0.1-cekirdek-ve-v2-liquid-glass` → `v0.2-outfit-tipografi` → `v0.3-cihaz-enerji-sinifi` → `v0.4-baloncuk-ve-uyari-ikonlari` → `v0.5-sade-liquid-glass-v3` → `v0.6-karbon-birlesik-baloncuk-kayma` → `v0.7-promptbook-ve-sunum`
 
 ## 8. Yapay Zekâ Kullanımı
-Yapay zekâ kullanımının tüm detayları [`docs/YZ_KULLANIM_BEYANI.md`](docs/YZ_KULLANIM_BEYANI.md) ve en az 5 doğrulanmış istemi içeren [`docs/PROMPT_BOOK.md`](docs/PROMPT_BOOK.md) dosyalarında şeffaf biçimde beyan edilmiştir.
+Yapay zekâ kullanımının tüm detayları [`docs/YZ_KULLANIM_BEYANI.md`](docs/YZ_KULLANIM_BEYANI.md) ve her biri Git sürüm etiketleriyle eşlenmiş 13 doğrulanmış istemi içeren [`docs/PROMPT_BOOK.md`](docs/PROMPT_BOOK.md) dosyalarında şeffaf biçimde beyan edilmiştir.
 
 ## 9. Sınırlılıklar ve Gelecek Adımlar
-- **Sınırlılık:** Türkiye'de konut elektrik/su/doğalgaz dağıtım şirketlerinin bireysel tüketicilere açık anlık sayaç API'si bulunmadığından, anlık akış modunda açıkça etiketlenmiş *"Örnek / Sentetik Veri"* simülasyonu kullanılmıştır; gerçek kullanım sayaç endeksi/fatura girişi üzerinden çalışır.
-- **Gelecek Adımlar:** Akıllı priz (MQTT/Matter) ve akıllı sayaç optik okuyucu entegrasyonu, WhatsApp/mobil kademe aşımı bildirimi, EPİAŞ canlı PTF/üretim API bağlantısı.
+- **Sınırlılık:** Türkiye'de konut elektrik/su/doğalgaz dağıtım şirketlerinin bireysel tüketicilere açık anlık sayaç API'si bulunmadığından, e-Devlet girişi ve örnek profiller açıkça *"Örnek / Sentetik Veri"* olarak etiketlenmiştir; gerçek kullanım sensör gerektirmeyen sayaç endeksi ve fatura girişi üzerinden çalışır.
+- **Gelecek Adımlar:** Akıllı priz (MQTT/Matter) ve fatura QR kod okuyucu entegrasyonu, WhatsApp/mobil kademe aşımı bildirimi, EPİAŞ canlı PTF/üretim API bağlantısı.
 
 ## 10. Takım Üyeleri ve Lisans
 - [DOLDURULACAK — Yalnızca Ad ve Rol, ör. "Ad — Veri ve Analiz"]
