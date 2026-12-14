@@ -353,26 +353,26 @@
 
       <div class="dark-box" style="display:flex; flex-direction:column; justify-content:space-between; gap:10px;">
         <div>
-          <span class="k-label" style="color:var(--lime);">SİSTEM VERİYİ NASIL ÇEKİYOR VE İŞLİYOR?</span>
-          <p style="font-size:12.6px; color:#cbd5e1; margin-top:4px; font-weight:300;">9/9 otomatik birim testiyle doğrulanmış 3 katmanlı mimari:</p>
+          <span class="k-label" style="color:var(--lime);">SİSTEM VERİYİ SAATLERDEN DEĞİL, KURUMLARDAN ÇEKER</span>
+          <p style="font-size:12.6px; color:#cbd5e1; margin-top:4px; font-weight:300;">Evdeki elektrik/su/gaz saatine bakmadan çalışan 3 katmanlı kurum mimarisi:</p>
         </div>
         <div class="arch-step">
-          <b>1. Bugün Gerçek Veri Girişi (0 TL · Sensörsüz)</b>
-          <p>Evdeki sayaçtan ilk ve güncel endeks girilir; motor gerçek 2026 EPDK/İGDAŞ/İSKİ tarifeleri ve ETKB katsayısı ile ay sonu faturasını hesaplar.</p>
+          <b>1. Hedef Ürün: Doğrudan Kurum API &amp; e-Devlet (OAuth2)</b>
+          <p>Kullanıcı gönüllü e-Devlet izniyle BEDAŞ/EPDK, İGDAŞ ve İSKİ (OSOS / dijital fatura) servislerine bağlanır; güncel tüketim doğrudan kurumdan çekilir.</p>
         </div>
         <div class="arch-step">
-          <b>2. Canlı Anlık Sayaç Akışı (Örnek / Sentetik Prototip)</b>
-          <p>Toplam TL + elektrik (W/kWh), doğalgaz (Sm³) ve su (L/m³) anlık ayrı ayrı canlı akar; kılavuz gereği açıkça <em>"Örnek/Sentetik"</em> etiketlidir.</p>
+          <b>2. Bugün Canlı Açık Kurum Verileri (Gerçek Veri)</b>
+          <p>Şebeke fiyatları doğrudan EPİAŞ Şeffaflık Platformu'ndan (52.584 saat), kademeler 2026 EPDK · İGDAŞ · İSKİ resmî tablolarından ve ETKB 2024'ten alınır.</p>
         </div>
         <div class="arch-step">
-          <b>3. Yarın Otomatik Entegrasyon (e-Devlet &amp; IoT)</b>
-          <p>Gönüllü e-Devlet OAuth2 (BEDAŞ · İGDAŞ · İSKİ), fatura QR okutma ve Matter akıllı priz bağlantısına hazır açık kaynak altyapı.</p>
+          <b>3. Hackathon Prototipi: KVKK Uyumlu Kurum API Simülasyonu</b>
+          <p>Yarışmada gerçek T.C. ve kurum şifresi yasak olduğu için canlı akış açıkça <em>"Örnek/Sentetik Kurum API"</em> etiketiyle çalışır; kurum onayıyla tek uç noktadan canlıya geçer.</p>
         </div>
       </div>
     </div>
 
     <div class="s-foot">
-      <span>Slayt 3 / 5 · Veri Analizi ve Sistem Mimarisi</span>
+      <span>Slayt 3 / 5 · Veri Analizi ve Doğrudan Kurum Entegrasyon Mimarisi</span>
       <span>Kaynaklar: Kaggle/EPİAŞ · OWID/Ember · Open-Meteo ERA5 · EPDK/İGDAŞ/İSKİ 2026</span>
     </div>
   </section>
@@ -413,8 +413,8 @@
           <span>Çamaşır/bulaşık/fırını geceye almak + kombi -1°C + duş -2 dk yılda <strong>10.211 TL</strong>, A+++ dönüşüm ek <strong>4.838 TL/yıl</strong> kazandırır.</span>
         </div>
         <div class="pill-item">
-          <b>Sıfır Maliyetli, KVKK Uyumlu ve Herkese Açık</b>
-          <span>Sensör gerekmez; gerçek T.C. istenmez. Bugün Nişantaşı Nuri Akın AL velilerinden apartmanlara anında kullanılabilir.</span>
+          <b>Saat Okumadan, KVKK Uyumlu ve Herkese Açık</b>
+          <span>Ek donanım gerekmez; gerçek T.C. istenmez. e-Devlet/kurum entegrasyonuyla okullardan apartmanlara anında ölçeklenir.</span>
         </div>
       </div>
 
@@ -462,23 +462,23 @@
 
     <div>
       <h2>EkoFatura'nın Son Hâli: <strong>Şimdi Telefonunuzdan Canlı Deneyin</strong></h2>
-      <p class="lead"><strong>Takım Nexus 2</strong> · Nişantaşı Nuri Akın Anadolu Lisesi · <strong>Muhammed, Efe, Devrim</strong></p>
+      <p class="lead"><strong>Takım Nexus 2</strong> · Nişantaşı Nuri Akın Anadolu Lisesi · <strong>Muhammed, Devrim, Efe</strong></p>
     </div>
 
     <div class="grid-qr">
       <div style="display:flex; flex-direction:column; gap:11px; justify-content:space-between;">
         <div class="mini-feat-grid">
           <div class="mf">
-            <b>1. Canlı Toplam + Ayrı Sayaç Akışı</b>
-            <small>Toplam TL + Elektrik (TL/W), Doğalgaz (TL/Sm³) ve Su (TL/L) ayrı ayrı anlık akar.</small>
+            <b>1. Doğrudan Kurum Canlı Fatura Akışı</b>
+            <small>Saat okumadan: e-Devlet/Kurum API (Demo) ile Toplam TL + Elektrik, Doğalgaz ve Su anlık ayrı akar.</small>
           </div>
           <div class="mf">
             <b>2. Tek Tıkla Canlı Kademe Radarı</b>
             <small>Dengeli renk karıştıran TL baloncukları, kırmızı/yeşil uyarılar, tek tıkla uygula + Geri Al.</small>
           </div>
           <div class="mf">
-            <b>3. Tersine Bütçe &amp; Sayaç Okuyucu</b>
-            <small>Maksimum TL gir → max kWh/Sm³/m³ kotan çıksın; manuel sayaçtan 30 günlük tahmin.</small>
+            <b>3. Tersine Bütçe &amp; Kurum Tarife Motoru</b>
+            <small>Maksimum TL gir → max kWh/Sm³/m³ kotan çıksın; 2026 EPDK/İGDAŞ/İSKİ kurallarıyla 30 günlük tahmin.</small>
           </div>
           <div class="mf">
             <b>4. Yeşil Saat (A+++–D) &amp; Karbon</b>
@@ -488,7 +488,7 @@
 
         <div class="glass" style="padding:13px 18px; display:flex; justify-content:space-between; align-items:center; gap:14px;">
           <div style="font-size:12.6px; font-weight:300; color:var(--text-soft); line-height:1.45;">
-            <strong style="font-weight:500; color:var(--text);">Kılavuz &amp; Şartname Tam Uyumu:</strong> 0 gerçek kişisel veri (KVKK) · 19 istemlik Prompt Book · YZ Beyanı · 9/9 test · GitHub'da <strong>v0.1–v1.3</strong> arası 13 sürüm · MIT Lisansı.
+            <strong style="font-weight:500; color:var(--text);">Kılavuz &amp; Şartname Tam Uyumu:</strong> 0 gerçek kişisel veri (KVKK) · 20 istemlik Prompt Book · YZ Beyanı · 9/9 test · GitHub'da <strong>v0.1–v1.4</strong> arası 14 sürüm · MIT Lisansı.
           </div>
           <span class="badge-green" style="white-space:nowrap;">9/9 Test · 0 Hata</span>
         </div>

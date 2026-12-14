@@ -18,7 +18,8 @@
 | `v1.0-veri-kaynaklari-sartname-ve-sunum` | `1e1ea21` | Prompt 16 | Veri analiz izlenebilirlik tablosu, YZ Kullanım Beyanı güncellemesi, şartname kontrolü ve saf metin 5 slayt sunum planı |
 | `v1.1-github-pages-canli-site` | `cb85e94` | Prompt 17 | Herkesin erişebileceği canlı GitHub Pages statik yayını (`docs/` v3 + `docs/v2/` + 5 slayt sunum) ve %100 Python-uyumlu JS motoru (9/9 doğrulama) |
 | `v1.2-canli-anlik-akis-nexus2-qr` | `0b01da9` | Prompt 18 | Canlı anlık fatura toplamı + elektrik/doğalgaz/su ayrı canlı akış paneli, Takım Nexus 2 bilgileri (0 yer tutucu), 3 katmanlı veri mimarisi ve QR kodlu 5 slayt sunum |
-| `v1.3-slayt-duzeni-final` | *(bu sürüm)* | Prompt 19 | 5 slayt akışının istenen tam sıraya göre yeniden düzenlenmesi: 1. Sorun/Proje/Hedef Kitle · 2. COP31 Uyumu · 3. Veri Kullanımı · 4. Çevre & İnsan Katkısı · 5. Son Hâl & Canlı QR Kod |
+| `v1.3-slayt-duzeni-final` | `a14dddc` | Prompt 19 | 5 slayt akışının istenen tam sıraya göre yeniden düzenlenmesi: 1. Sorun/Proje/Hedef Kitle · 2. COP31 Uyumu · 3. Veri Kullanımı · 4. Çevre & İnsan Katkısı · 5. Son Hâl & Canlı QR Kod |
+| `v1.4-kurum-api-mimarisi` | *(bu sürüm)* | Prompt 20 | Fiziksel saat/sayaç okuma yerine doğrudan kurum entegrasyonu (e-Devlet · BEDAŞ · İGDAŞ · İSKİ · EPİAŞ · OSOS) mimarisi, KVKK uyumlu "Örnek/Sentetik Kurum API" şeffaflığı ve jüri Q&A yanıtı |
 
 ---
 
@@ -220,3 +221,14 @@
   > *"Slaytı baştan aynı düzende ilk başta sorunu, projenin ne olduğunu, hedef kitlesini, COP31'e uyumunu, verilerin nasıl kullanıldığını, projemizin çevreye ve insanlara nasıl bir katkısı olduğunu ve en sonda da uygulamamızın son hâlinin QR kodunu koyarak düzenle."*
 - **Çıktı Özeti:** `docs/sunum_5_slayt.html` ve `docs/SUNUM_SLAYT_PLANI.md` tam bu 5 slaytlık sıraya göre güncellendi, konuşma rolleri `README.md`'deki güncel dağılıma (Muhammed 1–2, Devrim 3–4, Efe 5 + 45 sn canlı demo) senkronize edildi.
 - **Nasıl Doğruladık / Neden Değiştirdik:** HTML içinde tam 5 slayt (`<section class="slide">`), yerel `Outfit` font bağlantısı ve `qr_ekofatura.svg` taranabilir QR kodu doğrulandı (`v1.3-slayt-duzeni-final`).
+
+---
+
+## Prompt 20 — Saat/Sayaç Okuma Yerine Doğrudan Kurum Entegrasyonu Mimarisi (`v1.4-kurum-api-mimarisi`)
+- **Aşama:** Faz 3 (Mimari netleştirme ve jüri savunması)
+- **Kullanılan Araç / Model:** Antigravity (Gemini)
+- **Amaç:** Kullanıcının evdeki elektrik/su/doğalgaz saatlerini (sayaçlarını) manuel okuması yerine güncel tüketim verilerinin doğrudan kurum sistemlerinden (gönüllü e-Devlet OAuth2 + BEDAŞ/EPDK, İGDAŞ, İSKİ, OSOS ve açık EPİAŞ verileri) çekilmesi vizyonunu hem canlı arayüze hem de 5 slayt sunum + konuşma metnine dürüst ve KVKK uyumlu biçimde yansıtmak.
+- **Prompt Metni:**
+  > *"Güncel verileri direkt saatlerden değil de direkt bir kurumdan almayacak mıyız? Saatlerden almak istemiyoruz çünkü."*
+- **Çıktı Özeti:** `app_simple/` (v3), `app_glass/` (v2), GitHub Pages (`docs/`), `docs/sunum_5_slayt.html`, `docs/SUNUM_SLAYT_PLANI.md` ve `README.md` güncellendi: canlı akış kartları *"Canlı Kurum Fatura Akışı"* ve *"Örnek / Sentetik Kurum API · BEDAŞ · İGDAŞ · İSKİ"* etiketine taşındı; Slayt 3 ve konuşma metni doğrudan kurum entegrasyonu mimarisine (gerçek açık kurum verisi + KVKK uyumlu prototip simülasyonu + kurum protokolüyle tek uç noktadan canlıya geçiş) çevrildi; jüri Q&A yanıtı eklendi.
+- **Nasıl Doğruladık / Neden Değiştirdik:** `scripts/build_github_pages.py` yeniden çalıştırıldı, 9/9 Python testi ve 9/9 JS=Python eşitlik doğrulaması geçti, 5 slayt HTML kontrolü doğrulandı (`v1.4-kurum-api-mimarisi`).
