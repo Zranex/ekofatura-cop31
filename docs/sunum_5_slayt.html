@@ -180,9 +180,29 @@
 
     @page { size: 1280px 720px; margin: 0; }
     @media print {
-      body { background: none; padding: 0; gap: 0; }
+      html, body {
+        background: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        gap: 0 !important;
+        display: block !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
       .toolbar { display: none !important; }
-      .slide { border-radius: 0; box-shadow: none; width: 1280px; height: 720px; }
+      .slide {
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        width: 1280px !important;
+        height: 720px !important;
+        margin: 0 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      .slide:last-of-type {
+        page-break-after: auto !important;
+        break-after: auto !important;
+      }
     }
   </style>
 </head>
@@ -195,7 +215,7 @@
   <!-- ==================== SLAYT 1: SORUN, PROJEMİZ NEDİR VE HEDEF KİTLE ==================== -->
   <section class="slide">
     <div class="s-top">
-      <span class="chip"><span class="dot"></span>TAKIM NEXUS 2 · NİŞANTAŞI NURİ AKIN ANADOLU LİSESİ · MUHAMMED, EFE, DEVRİM</span>
+      <span class="chip"><span class="dot"></span>TAKIM NEXUS 2 · NİŞANTAŞI NURİ AKIN ANADOLU LİSESİ · MUHAMMED, DEVRİM, EFE</span>
       <span class="brand"><span class="brand-b">e</span>ekofatura</span>
     </div>
 
@@ -324,25 +344,25 @@
           <strong style="font-size:15px; font-weight:500;">EPİAŞ 2023 Saatlik Fiyat Nabzı (52.584 Saat · CC BY-SA 4.0)</strong>
           <span class="badge-green">Gerçek CSV</span>
         </div>
-        <svg viewBox="0 0 560 154" style="width:100%; height:148px; display:block;">
-          <line x1="42" y1="20" x2="544" y2="20" stroke="rgba(17,20,24,0.08)" />
-          <line x1="42" y1="72" x2="544" y2="72" stroke="rgba(17,20,24,0.08)" />
-          <line x1="42" y1="124" x2="544" y2="124" stroke="rgba(17,20,24,0.08)" />
-          <text x="36" y="24" text-anchor="end" font-size="10.5" fill="#767e89">2.700</text>
-          <text x="36" y="76" text-anchor="end" font-size="10.5" fill="#767e89">2.200</text>
-          <text x="36" y="128" text-anchor="end" font-size="10.5" fill="#767e89">1.700</text>
-          <rect x="400" y="14" width="108" height="116" rx="10" fill="rgba(238,106,51,0.11)" />
-          <text x="454" y="29" text-anchor="middle" font-size="10" font-weight="500" fill="#ee6a33">Akşam Puant +%55</text>
-          <rect x="268" y="14" width="76" height="116" rx="10" fill="rgba(16,163,127,0.1)" />
-          <text x="306" y="29" text-anchor="middle" font-size="10" font-weight="500" fill="#10a37f">12:00 En Ucuz</text>
+        <svg viewBox="0 0 560 166" style="width:100%; height:152px; display:block;">
+          <line x1="42" y1="34" x2="544" y2="34" stroke="rgba(17,20,24,0.08)" />
+          <line x1="42" y1="84" x2="544" y2="84" stroke="rgba(17,20,24,0.08)" />
+          <line x1="42" y1="134" x2="544" y2="134" stroke="rgba(17,20,24,0.08)" />
+          <text x="36" y="38" text-anchor="end" font-size="10.5" fill="#767e89">2.700</text>
+          <text x="36" y="88" text-anchor="end" font-size="10.5" fill="#767e89">2.200</text>
+          <text x="36" y="138" text-anchor="end" font-size="10.5" fill="#767e89">1.700</text>
+          <rect x="400" y="24" width="108" height="116" rx="10" fill="rgba(238,106,51,0.11)" />
+          <text x="454" y="15" text-anchor="middle" font-size="10.5" font-weight="500" fill="#ee6a33">Akşam Puant +%55</text>
+          <rect x="268" y="24" width="76" height="116" rx="10" fill="rgba(16,163,127,0.1)" />
+          <text x="306" y="15" text-anchor="middle" font-size="10.5" font-weight="500" fill="#10a37f">12:00 En Ucuz</text>
           <polyline fill="none" stroke="#ee6a33" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"
-            points="48,68 70,84 92,102 114,112 136,110 158,104 180,98 202,104 224,52 246,48 268,70 290,76 312,120 334,106 356,92 378,76 400,58 422,40 444,28 466,22 488,21 510,36 532,52 544,60" />
-          <circle cx="312" cy="120" r="5.5" fill="#10a37f" />
-          <circle cx="488" cy="21" r="5.5" fill="#dc2626" />
-          <text x="48" y="146" font-size="10" fill="#767e89">00:00</text>
-          <text x="180" y="146" text-anchor="middle" font-size="10" fill="#767e89">06:00 (En Kirli)</text>
-          <text x="312" y="146" text-anchor="middle" font-size="10" fill="#10a37f">12:00 (1.731 TL)</text>
-          <text x="488" y="146" text-anchor="middle" font-size="10" fill="#dc2626">20:00 (2.681 TL)</text>
+            points="48,80 70,96 92,114 114,124 136,122 158,116 180,110 202,116 224,64 246,60 268,82 290,88 312,130 334,116 356,102 378,86 400,68 422,52 444,41 466,36 488,35 510,48 532,64 544,72" />
+          <circle cx="312" cy="130" r="5.5" fill="#10a37f" />
+          <circle cx="488" cy="35" r="5.5" fill="#dc2626" />
+          <text x="48" y="157" font-size="10" fill="#767e89">00:00</text>
+          <text x="180" y="157" text-anchor="middle" font-size="10" fill="#767e89">06:00 (En Kirli)</text>
+          <text x="312" y="157" text-anchor="middle" font-size="10" fill="#10a37f">12:00 (1.731 TL)</text>
+          <text x="488" y="157" text-anchor="middle" font-size="10" fill="#dc2626">20:00 (2.681 TL)</text>
         </svg>
         <div style="display:flex; flex-direction:column; gap:5px; font-size:12.8px; font-weight:300; color:var(--text-soft);">
           <div>• <strong style="font-weight:500; color:var(--text);">Öğle vs Akşam:</strong> 12:00 güneşle en ucuz (1.731 TL/MWh); 20:00 puant +%55 pahalı (2.681).</div>
@@ -488,7 +508,7 @@
 
         <div class="glass" style="padding:13px 18px; display:flex; justify-content:space-between; align-items:center; gap:14px;">
           <div style="font-size:12.6px; font-weight:300; color:var(--text-soft); line-height:1.45;">
-            <strong style="font-weight:500; color:var(--text);">Kılavuz &amp; Şartname Tam Uyumu:</strong> 0 gerçek kişisel veri (KVKK) · 20 istemlik Prompt Book · YZ Beyanı · 9/9 test · GitHub'da <strong>v0.1–v1.4</strong> arası 14 sürüm · MIT Lisansı.
+            <strong style="font-weight:500; color:var(--text);">Kılavuz &amp; Şartname Tam Uyumu:</strong> 0 gerçek kişisel veri (KVKK) · 21 istemlik Prompt Book · YZ Beyanı · 9/9 test · GitHub'da <strong>v0.1–v1.5</strong> arası 15 sürüm · MIT Lisansı.
           </div>
           <span class="badge-green" style="white-space:nowrap;">9/9 Test · 0 Hata</span>
         </div>
@@ -517,7 +537,7 @@
     </div>
 
     <div class="s-foot">
-      <span>Slayt 5 / 5 · Takım Nexus 2 (Muhammed, Efe, Devrim) · Nişantaşı Nuri Akın Anadolu Lisesi</span>
+      <span>Slayt 5 / 5 · Takım Nexus 2 (Muhammed, Devrim, Efe) · Nişantaşı Nuri Akın Anadolu Lisesi</span>
       <span>COP31 Antalya TA-1 Öğrenci Hackathonu · 14 Aralık 2026</span>
     </div>
   </section>

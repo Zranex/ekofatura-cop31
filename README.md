@@ -65,11 +65,12 @@ python app_simple/server.py 8082
 ## 7. Sunum, Canlı Demo ve Sürüm Geçmişi
 - **Canlı Uygulama (Herkese Açık GitHub Pages):** https://zranex.github.io/ekofatura-cop31/ *(QR kod: `docs/qr_ekofatura.svg`)*
 - **5 Slaytlık Sunum Planı, Konuşma Senaryosu ve Jüri Q&A:** [`docs/SUNUM_SLAYT_PLANI.md`](docs/SUNUM_SLAYT_PLANI.md)
-- **PDF Yazdırılabilir 5 Slayt Görsel Sunum (QR Kodlu):** [`docs/sunum_5_slayt.html`](docs/sunum_5_slayt.html) *(Chrome/Edge'de aç → `Ctrl+P` → Yatay → Arka Plan Grafikleri Açık → PDF Kaydet)*
-- **Git Sürüm Etiketleri (Her Prompt = Bir Repo Versiyonu):** `v0.1` → `v0.2` → `v0.3` → `v0.4` → `v0.5` → `v0.6` → `v0.7` → `v0.8` → `v0.9` → `v1.0` → `v1.1` → `v1.2` → `v1.3` → `v1.4-kurum-api-mimarisi`
+- **Final 5 Slaytlık PDF Sunumu (Hazır İndirilebilir & QR Kodlu):** [`docs/EkoFatura_Nexus2_Sunum_5Slayt.pdf`](docs/EkoFatura_Nexus2_Sunum_5Slayt.pdf) *(Canlı link: https://zranex.github.io/ekofatura-cop31/EkoFatura_Nexus2_Sunum_5Slayt.pdf)*
+- **HTML Yazdırılabilir 5 Slayt Kaynağı:** [`docs/sunum_5_slayt.html`](docs/sunum_5_slayt.html)
+- **Git Sürüm Etiketleri (Her Prompt = Bir Repo Versiyonu):** `v0.1` → `v0.2` → `v0.3` → `v0.4` → `v0.5` → `v0.6` → `v0.7` → `v0.8` → `v0.9` → `v1.0` → `v1.1` → `v1.2` → `v1.3` → `v1.4` → `v1.5-final-5-slayt-pdf`
 
 ## 8. Yapay Zekâ Kullanımı
-Yapay zekâ kullanımının tüm detayları [`docs/YZ_KULLANIM_BEYANI.md`](docs/YZ_KULLANIM_BEYANI.md) ve her biri Git sürüm etiketleriyle eşlenmiş 20 doğrulanmış istemi içeren [`docs/PROMPT_BOOK.md`](docs/PROMPT_BOOK.md) dosyalarında şeffaf biçimde beyan edilmiştir.
+Yapay zekâ kullanımının tüm detayları [`docs/YZ_KULLANIM_BEYANI.md`](docs/YZ_KULLANIM_BEYANI.md) ve her biri Git sürüm etiketleriyle eşlenmiş 21 doğrulanmış istemi içeren [`docs/PROMPT_BOOK.md`](docs/PROMPT_BOOK.md) dosyalarında şeffaf biçimde beyan edilmiştir.
 
 ## 9. Sınırlılıklar ve Gelecek Adımlar
 - **Sınırlılık:** EkoFatura, kullanıcıyı evdeki elektrik/su/doğalgaz saatlerini (sayaçlarını) manuel okumak zorunda bırakmayacak biçimde **doğrudan kurum entegrasyonu** (gönüllü e-Devlet OAuth2 + BEDAŞ/EPDK, İGDAŞ, İSKİ ve OSOS servisleri) üzerine tasarlanmıştır. Ancak bireysel abonelik API'leri resmî kurum protokolü gerektirdiği ve yarışmada gerçek T.C. Kimlik No toplamak KVKK gereği yasak olduğu için, canlı kurum akışı prototipte açıkça **"Örnek / Sentetik Kurum API"** etiketiyle simüle edilir; EPİAŞ (52.584 saat), OWID, ERA5 ve 2026 EPDK/İGDAŞ/İSKİ tarifeleri ise doğrudan gerçek kurumsal açık veridir.
