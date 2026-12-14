@@ -77,8 +77,8 @@ Yapay zekâ kullanımının tüm detayları [`docs/YZ_KULLANIM_BEYANI.md`](docs/
 
 ## 10. Takım Üyeleri ve Lisans
 **Takım:** Nexus 2 · **Okul:** Nişantaşı Nuri Akın Anadolu Lisesi *(Yalnızca ilk adlar — KVKK uyumlu)*
-- **Muhammed** — Problem Sahibi, Ürün Tasarımı ve COP31 Etki Analizi
-- **Efe** — Açık Veri Analizi, Tarife ve Karbon Hesap Motoru
-- **Devrim** — Yapay Zekâ Mühendisliği, Liquid Glass Arayüz ve Sunum
+- **Muhammed** — Problem Sahibi, Ürün Tasarımı ve COP31 Etki Analizi, Sunum
+- **Devrim** — Açık Veri Analizi, Tarife ve Karbon Hesap Motoru, Sunum
+- **Efe** — Yapay Zekâ Mühendisliği, Liquid Glass Arayüz ve Sunum
 
 **Lisans:** MIT Lisansı (Eğitim ve açık kaynak kullanımına açıktır.)
